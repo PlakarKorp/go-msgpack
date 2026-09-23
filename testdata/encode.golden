@@ -293,7 +293,7 @@ bytes/empty	c400
 bytes/array4	c40401020304
 bytes/array0	c400
 bytes/named-slice	c403010203
-bytes/named-array	panic
+bytes/named-array	c403010203
 ints/nil	c0
 ints/empty	90
 ints/values	9301ffcd012c
