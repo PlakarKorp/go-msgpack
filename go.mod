@@ -1,4 +1,4 @@
-module github.com/vmihailenco/msgpack/v5
+module github.com/PlakarKorp/go-msgpack
 
 go 1.19
 

@@ -3,7 +3,7 @@ package msgpack_test
 import (
 	"fmt"
 
-	"github.com/vmihailenco/msgpack/v5"
+	"github.com/PlakarKorp/go-msgpack"
 )
 
 type customStruct struct {

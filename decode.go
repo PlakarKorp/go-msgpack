@@ -10,7 +10,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/vmihailenco/msgpack/v5/msgpcode"
+	"github.com/PlakarKorp/go-msgpack/msgpcode"
 )
 
 const (
