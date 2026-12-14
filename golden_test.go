@@ -8,9 +8,12 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"reflect"
 	"sort"
+	"strconv"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -109,4 +112,86 @@ func showResult(fn func() (string, error)) (s string) {
 		return "error: " + err.Error()
 	}
 	return out
+}
+
+// dump prints v deterministically: unlike %#v it never prints
+// addresses, sorts map entries and shows times in UTC with the name of
+// their location.  It reads values without Interface(), which panics on
+// the fields promoted from an unexported embedded struct.
+func dump(v reflect.Value) string {
+	if !v.IsValid() {
+		return "nil"
+	}
+	t := v.Type()
+
+	if t == reflect.TypeOf(time.Time{}) && v.CanInterface() {
+		tm := v.Interface().(time.Time)
+		loc := tm.Location().String()
+		if tm.Location() == time.Local {
+			loc = "Local"
+		}
+		return fmt.Sprintf("time(%s %s)", tm.UTC().Format(time.RFC3339Nano), loc)
+	}
+
+	switch v.Kind() {
+	case reflect.Ptr:
+		if v.IsNil() {
+			return t.String() + "(nil)"
+		}
+		return "&" + dump(v.Elem())
+	case reflect.Interface:
+		if v.IsNil() {
+			return "nil"
+		}
+		return dump(v.Elem())
+	case reflect.Struct:
+		var fields []string
+		for i := 0; i < t.NumField(); i++ {
+			if f := t.Field(i); f.IsExported() || f.Anonymous {
+				fields = append(fields, f.Name+":"+dump(v.Field(i)))
+			}
+		}
+		return t.String() + "{" + strings.Join(fields, ", ") + "}"
+	case reflect.Slice:
+		if v.IsNil() {
+			return t.String() + "(nil)"
+		}
+		fallthrough
+	case reflect.Array:
+		if t.Elem().Kind() == reflect.Uint8 {
+			b := make([]byte, v.Len())
+			for i := range b {
+				b[i] = byte(v.Index(i).Uint())
+			}
+			return fmt.Sprintf("%s(%s)", t, hex.EncodeToString(b))
+		}
+		elems := make([]string, v.Len())
+		for i := range elems {
+			elems[i] = dump(v.Index(i))
+		}
+		return t.String() + "{" + strings.Join(elems, ", ") + "}"
+	case reflect.Map:
+		if v.IsNil() {
+			return t.String() + "(nil)"
+		}
+		elems := make([]string, 0, v.Len())
+		iter := v.MapRange()
+		for iter.Next() {
+			elems = append(elems, dump(iter.Key())+": "+dump(iter.Value()))
+		}
+		sort.Strings(elems)
+		return t.String() + "{" + strings.Join(elems, ", ") + "}"
+	case reflect.Bool:
+		return fmt.Sprintf("%s(%t)", t, v.Bool())
+	case reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64:
+		return fmt.Sprintf("%s(%d)", t, v.Int())
+	case reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint64, reflect.Uintptr:
+		return fmt.Sprintf("%s(%d)", t, v.Uint())
+	case reflect.Float32, reflect.Float64:
+		return fmt.Sprintf("%s(%s)", t, strconv.FormatFloat(v.Float(), 'g', -1, t.Bits()))
+	case reflect.String:
+		return fmt.Sprintf("%s(%q)", t, v.String())
+	default:
+		return fmt.Sprintf("%s(%s)", t, v.Kind())
+	}
 }
