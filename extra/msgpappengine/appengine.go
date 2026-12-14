@@ -3,7 +3,7 @@ package msgpappengine
 import (
 	"reflect"
 
-	"github.com/vmihailenco/msgpack/v5"
+	"github.com/PlakarKorp/go-msgpack"
 	ds "google.golang.org/appengine/datastore"
 )
 

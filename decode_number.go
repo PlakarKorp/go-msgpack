@@ -5,7 +5,7 @@ import (
 	"math"
 	"reflect"
 
-	"github.com/vmihailenco/msgpack/v5/msgpcode"
+	"github.com/PlakarKorp/go-msgpack/msgpcode"
 )
 
 func (d *Decoder) skipN(n int) error {

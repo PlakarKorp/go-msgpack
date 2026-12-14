@@ -5,7 +5,7 @@ import (
 	"reflect"
 	"sort"
 
-	"github.com/vmihailenco/msgpack/v5/msgpcode"
+	"github.com/PlakarKorp/go-msgpack/msgpcode"
 )
 
 func encodeMapValue(e *Encoder, v reflect.Value) error {

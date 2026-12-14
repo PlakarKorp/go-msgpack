@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vmihailenco/msgpack/v5"
+	"github.com/PlakarKorp/go-msgpack"
 )
 
 func BenchmarkDiscard(b *testing.B) {

@@ -5,8 +5,8 @@ import (
 	"io"
 	"testing"
 
+	"github.com/PlakarKorp/go-msgpack"
 	"github.com/stretchr/testify/require"
-	"github.com/vmihailenco/msgpack/v5"
 )
 
 type NoIntern struct {
