@@ -1,0 +1,957 @@
+scalar/nil/any	c0 => nil
+scalar/nil/bool	c0 => bool(false)
+scalar/nil/int32	c0 => int32(0)
+scalar/nil/int8	c0 => int8(0)
+scalar/nil/int64	c0 => int64(0)
+scalar/nil/uint8	c0 => uint8(0)
+scalar/nil/uint64	c0 => uint64(0)
+scalar/nil/float32	c0 => float32(0)
+scalar/nil/float64	c0 => float64(0)
+scalar/nil/string	c0 => string("")
+scalar/nil/bytes	c0 => []uint8(nil)
+scalar/nil/duration	c0 => time.Duration(0)
+scalar/nil/ptr-int64	c0 => *int64(nil)
+scalar/true/any	c3 => bool(true)
+scalar/true/bool	c3 => bool(true)
+scalar/true/int32	c3 => error: msgpack: invalid code=c3 decoding int64
+scalar/true/int8	c3 => error: msgpack: invalid code=c3 decoding int64
+scalar/true/int64	c3 => error: msgpack: invalid code=c3 decoding int64
+scalar/true/uint8	c3 => error: msgpack: invalid code=c3 decoding uint64
+scalar/true/uint64	c3 => error: msgpack: invalid code=c3 decoding uint64
+scalar/true/float32	c3 => error: msgpack: invalid code=c3 decoding float32
+scalar/true/float64	c3 => error: msgpack: invalid code=c3 decoding float32
+scalar/true/string	c3 => error: msgpack: invalid code=c3 decoding string/bytes length
+scalar/true/bytes	c3 => error: msgpack: invalid code=c3 decoding string/bytes length
+scalar/true/duration	c3 => error: msgpack: invalid code=c3 decoding int64
+scalar/true/ptr-int64	c3 => error: msgpack: invalid code=c3 decoding int64
+scalar/false/any	c2 => bool(false)
+scalar/false/bool	c2 => bool(false)
+scalar/false/int32	c2 => error: msgpack: invalid code=c2 decoding int64
+scalar/false/int8	c2 => error: msgpack: invalid code=c2 decoding int64
+scalar/false/int64	c2 => error: msgpack: invalid code=c2 decoding int64
+scalar/false/uint8	c2 => error: msgpack: invalid code=c2 decoding uint64
+scalar/false/uint64	c2 => error: msgpack: invalid code=c2 decoding uint64
+scalar/false/float32	c2 => error: msgpack: invalid code=c2 decoding float32
+scalar/false/float64	c2 => error: msgpack: invalid code=c2 decoding float32
+scalar/false/string	c2 => error: msgpack: invalid code=c2 decoding string/bytes length
+scalar/false/bytes	c2 => error: msgpack: invalid code=c2 decoding string/bytes length
+scalar/false/duration	c2 => error: msgpack: invalid code=c2 decoding int64
+scalar/false/ptr-int64	c2 => error: msgpack: invalid code=c2 decoding int64
+scalar/fixint/5/any	05 => int8(5)
+scalar/fixint/5/bool	05 => error: msgpack: invalid code=5 decoding bool
+scalar/fixint/5/int32	05 => int32(5)
+scalar/fixint/5/int8	05 => int8(5)
+scalar/fixint/5/int64	05 => int64(5)
+scalar/fixint/5/uint8	05 => uint8(5)
+scalar/fixint/5/uint64	05 => uint64(5)
+scalar/fixint/5/float32	05 => float32(5)
+scalar/fixint/5/float64	05 => float64(5)
+scalar/fixint/5/string	05 => error: msgpack: invalid code=5 decoding string/bytes length
+scalar/fixint/5/bytes	05 => error: msgpack: invalid code=5 decoding string/bytes length
+scalar/fixint/5/duration	05 => time.Duration(5)
+scalar/fixint/5/ptr-int64	05 => &int64(5)
+scalar/negfixint/-1/any	ff => int8(-1)
+scalar/negfixint/-1/bool	ff => error: msgpack: invalid code=ff decoding bool
+scalar/negfixint/-1/int32	ff => int32(-1)
+scalar/negfixint/-1/int8	ff => int8(-1)
+scalar/negfixint/-1/int64	ff => int64(-1)
+scalar/negfixint/-1/uint8	ff => uint8(255)
+scalar/negfixint/-1/uint64	ff => uint64(18446744073709551615)
+scalar/negfixint/-1/float32	ff => float32(-1)
+scalar/negfixint/-1/float64	ff => float64(-1)
+scalar/negfixint/-1/string	ff => error: msgpack: invalid code=ff decoding string/bytes length
+scalar/negfixint/-1/bytes	ff => error: msgpack: invalid code=ff decoding string/bytes length
+scalar/negfixint/-1/duration	ff => time.Duration(-1)
+scalar/negfixint/-1/ptr-int64	ff => &int64(-1)
+scalar/negfixint/-32/any	e0 => int8(-32)
+scalar/negfixint/-32/bool	e0 => error: msgpack: invalid code=e0 decoding bool
+scalar/negfixint/-32/int32	e0 => int32(-32)
+scalar/negfixint/-32/int8	e0 => int8(-32)
+scalar/negfixint/-32/int64	e0 => int64(-32)
+scalar/negfixint/-32/uint8	e0 => uint8(224)
+scalar/negfixint/-32/uint64	e0 => uint64(18446744073709551584)
+scalar/negfixint/-32/float32	e0 => float32(-32)
+scalar/negfixint/-32/float64	e0 => float64(-32)
+scalar/negfixint/-32/string	e0 => error: msgpack: invalid code=e0 decoding string/bytes length
+scalar/negfixint/-32/bytes	e0 => error: msgpack: invalid code=e0 decoding string/bytes length
+scalar/negfixint/-32/duration	e0 => time.Duration(-32)
+scalar/negfixint/-32/ptr-int64	e0 => &int64(-32)
+scalar/uint8/200/any	ccc8 => uint8(200)
+scalar/uint8/200/bool	ccc8 => error: msgpack: invalid code=cc decoding bool
+scalar/uint8/200/int32	ccc8 => int32(200)
+scalar/uint8/200/int8	ccc8 => int8(-56)
+scalar/uint8/200/int64	ccc8 => int64(200)
+scalar/uint8/200/uint8	ccc8 => uint8(200)
+scalar/uint8/200/uint64	ccc8 => uint64(200)
+scalar/uint8/200/float32	ccc8 => float32(200)
+scalar/uint8/200/float64	ccc8 => float64(200)
+scalar/uint8/200/string	ccc8 => error: msgpack: invalid code=cc decoding string/bytes length
+scalar/uint8/200/bytes	ccc8 => error: msgpack: invalid code=cc decoding string/bytes length
+scalar/uint8/200/duration	ccc8 => time.Duration(200)
+scalar/uint8/200/ptr-int64	ccc8 => &int64(200)
+scalar/uint16/65535/any	cdffff => uint16(65535)
+scalar/uint16/65535/bool	cdffff => error: msgpack: invalid code=cd decoding bool
+scalar/uint16/65535/int32	cdffff => int32(65535)
+scalar/uint16/65535/int8	cdffff => int8(-1)
+scalar/uint16/65535/int64	cdffff => int64(65535)
+scalar/uint16/65535/uint8	cdffff => uint8(255)
+scalar/uint16/65535/uint64	cdffff => uint64(65535)
+scalar/uint16/65535/float32	cdffff => float32(65535)
+scalar/uint16/65535/float64	cdffff => float64(65535)
+scalar/uint16/65535/string	cdffff => error: msgpack: invalid code=cd decoding string/bytes length
+scalar/uint16/65535/bytes	cdffff => error: msgpack: invalid code=cd decoding string/bytes length
+scalar/uint16/65535/duration	cdffff => time.Duration(65535)
+scalar/uint16/65535/ptr-int64	cdffff => &int64(65535)
+scalar/uint32/max/any	ceffffffff => uint32(4294967295)
+scalar/uint32/max/bool	ceffffffff => error: msgpack: invalid code=ce decoding bool
+scalar/uint32/max/int32	ceffffffff => int32(-1)
+scalar/uint32/max/int8	ceffffffff => int8(-1)
+scalar/uint32/max/int64	ceffffffff => int64(4294967295)
+scalar/uint32/max/uint8	ceffffffff => uint8(255)
+scalar/uint32/max/uint64	ceffffffff => uint64(4294967295)
+scalar/uint32/max/float32	ceffffffff => float32(4.2949673e+09)
+scalar/uint32/max/float64	ceffffffff => float64(4.294967295e+09)
+scalar/uint32/max/string	ceffffffff => error: msgpack: invalid code=ce decoding string/bytes length
+scalar/uint32/max/bytes	ceffffffff => error: msgpack: invalid code=ce decoding string/bytes length
+scalar/uint32/max/duration	ceffffffff => time.Duration(4294967295)
+scalar/uint32/max/ptr-int64	ceffffffff => &int64(4294967295)
+scalar/uint64/2^63/any	cf8000000000000000 => uint64(9223372036854775808)
+scalar/uint64/2^63/bool	cf8000000000000000 => error: msgpack: invalid code=cf decoding bool
+scalar/uint64/2^63/int32	cf8000000000000000 => int32(0)
+scalar/uint64/2^63/int8	cf8000000000000000 => int8(0)
+scalar/uint64/2^63/int64	cf8000000000000000 => int64(-9223372036854775808)
+scalar/uint64/2^63/uint8	cf8000000000000000 => uint8(0)
+scalar/uint64/2^63/uint64	cf8000000000000000 => uint64(9223372036854775808)
+scalar/uint64/2^63/float32	cf8000000000000000 => float32(-9.223372e+18)
+scalar/uint64/2^63/float64	cf8000000000000000 => float64(-9.223372036854776e+18)
+scalar/uint64/2^63/string	cf8000000000000000 => error: msgpack: invalid code=cf decoding string/bytes length
+scalar/uint64/2^63/bytes	cf8000000000000000 => error: msgpack: invalid code=cf decoding string/bytes length
+scalar/uint64/2^63/duration	cf8000000000000000 => time.Duration(-9223372036854775808)
+scalar/uint64/2^63/ptr-int64	cf8000000000000000 => &int64(-9223372036854775808)
+scalar/uint64/max/any	cfffffffffffffffff => uint64(18446744073709551615)
+scalar/uint64/max/bool	cfffffffffffffffff => error: msgpack: invalid code=cf decoding bool
+scalar/uint64/max/int32	cfffffffffffffffff => int32(-1)
+scalar/uint64/max/int8	cfffffffffffffffff => int8(-1)
+scalar/uint64/max/int64	cfffffffffffffffff => int64(-1)
+scalar/uint64/max/uint8	cfffffffffffffffff => uint8(255)
+scalar/uint64/max/uint64	cfffffffffffffffff => uint64(18446744073709551615)
+scalar/uint64/max/float32	cfffffffffffffffff => float32(-1)
+scalar/uint64/max/float64	cfffffffffffffffff => float64(-1)
+scalar/uint64/max/string	cfffffffffffffffff => error: msgpack: invalid code=cf decoding string/bytes length
+scalar/uint64/max/bytes	cfffffffffffffffff => error: msgpack: invalid code=cf decoding string/bytes length
+scalar/uint64/max/duration	cfffffffffffffffff => time.Duration(-1)
+scalar/uint64/max/ptr-int64	cfffffffffffffffff => &int64(-1)
+scalar/int8/-128/any	d080 => int8(-128)
+scalar/int8/-128/bool	d080 => error: msgpack: invalid code=d0 decoding bool
+scalar/int8/-128/int32	d080 => int32(-128)
+scalar/int8/-128/int8	d080 => int8(-128)
+scalar/int8/-128/int64	d080 => int64(-128)
+scalar/int8/-128/uint8	d080 => uint8(128)
+scalar/int8/-128/uint64	d080 => uint64(18446744073709551488)
+scalar/int8/-128/float32	d080 => float32(-128)
+scalar/int8/-128/float64	d080 => float64(-128)
+scalar/int8/-128/string	d080 => error: msgpack: invalid code=d0 decoding string/bytes length
+scalar/int8/-128/bytes	d080 => error: msgpack: invalid code=d0 decoding string/bytes length
+scalar/int8/-128/duration	d080 => time.Duration(-128)
+scalar/int8/-128/ptr-int64	d080 => &int64(-128)
+scalar/int16/-32768/any	d18000 => int16(-32768)
+scalar/int16/-32768/bool	d18000 => error: msgpack: invalid code=d1 decoding bool
+scalar/int16/-32768/int32	d18000 => int32(-32768)
+scalar/int16/-32768/int8	d18000 => int8(0)
+scalar/int16/-32768/int64	d18000 => int64(-32768)
+scalar/int16/-32768/uint8	d18000 => uint8(0)
+scalar/int16/-32768/uint64	d18000 => uint64(18446744073709518848)
+scalar/int16/-32768/float32	d18000 => float32(-32768)
+scalar/int16/-32768/float64	d18000 => float64(-32768)
+scalar/int16/-32768/string	d18000 => error: msgpack: invalid code=d1 decoding string/bytes length
+scalar/int16/-32768/bytes	d18000 => error: msgpack: invalid code=d1 decoding string/bytes length
+scalar/int16/-32768/duration	d18000 => time.Duration(-32768)
+scalar/int16/-32768/ptr-int64	d18000 => &int64(-32768)
+scalar/int32/min/any	d280000000 => int32(-2147483648)
+scalar/int32/min/bool	d280000000 => error: msgpack: invalid code=d2 decoding bool
+scalar/int32/min/int32	d280000000 => int32(-2147483648)
+scalar/int32/min/int8	d280000000 => int8(0)
+scalar/int32/min/int64	d280000000 => int64(-2147483648)
+scalar/int32/min/uint8	d280000000 => uint8(0)
+scalar/int32/min/uint64	d280000000 => uint64(18446744071562067968)
+scalar/int32/min/float32	d280000000 => float32(-2.1474836e+09)
+scalar/int32/min/float64	d280000000 => float64(-2.147483648e+09)
+scalar/int32/min/string	d280000000 => error: msgpack: invalid code=d2 decoding string/bytes length
+scalar/int32/min/bytes	d280000000 => error: msgpack: invalid code=d2 decoding string/bytes length
+scalar/int32/min/duration	d280000000 => time.Duration(-2147483648)
+scalar/int32/min/ptr-int64	d280000000 => &int64(-2147483648)
+scalar/int64/min/any	d38000000000000000 => int64(-9223372036854775808)
+scalar/int64/min/bool	d38000000000000000 => error: msgpack: invalid code=d3 decoding bool
+scalar/int64/min/int32	d38000000000000000 => int32(0)
+scalar/int64/min/int8	d38000000000000000 => int8(0)
+scalar/int64/min/int64	d38000000000000000 => int64(-9223372036854775808)
+scalar/int64/min/uint8	d38000000000000000 => uint8(0)
+scalar/int64/min/uint64	d38000000000000000 => uint64(9223372036854775808)
+scalar/int64/min/float32	d38000000000000000 => float32(-9.223372e+18)
+scalar/int64/min/float64	d38000000000000000 => float64(-9.223372036854776e+18)
+scalar/int64/min/string	d38000000000000000 => error: msgpack: invalid code=d3 decoding string/bytes length
+scalar/int64/min/bytes	d38000000000000000 => error: msgpack: invalid code=d3 decoding string/bytes length
+scalar/int64/min/duration	d38000000000000000 => time.Duration(-9223372036854775808)
+scalar/int64/min/ptr-int64	d38000000000000000 => &int64(-9223372036854775808)
+scalar/int64/1/any	d30000000000000001 => int64(1)
+scalar/int64/1/bool	d30000000000000001 => error: msgpack: invalid code=d3 decoding bool
+scalar/int64/1/int32	d30000000000000001 => int32(1)
+scalar/int64/1/int8	d30000000000000001 => int8(1)
+scalar/int64/1/int64	d30000000000000001 => int64(1)
+scalar/int64/1/uint8	d30000000000000001 => uint8(1)
+scalar/int64/1/uint64	d30000000000000001 => uint64(1)
+scalar/int64/1/float32	d30000000000000001 => float32(1)
+scalar/int64/1/float64	d30000000000000001 => float64(1)
+scalar/int64/1/string	d30000000000000001 => error: msgpack: invalid code=d3 decoding string/bytes length
+scalar/int64/1/bytes	d30000000000000001 => error: msgpack: invalid code=d3 decoding string/bytes length
+scalar/int64/1/duration	d30000000000000001 => time.Duration(1)
+scalar/int64/1/ptr-int64	d30000000000000001 => &int64(1)
+scalar/float32/1.5/any	ca3fc00000 => float32(1.5)
+scalar/float32/1.5/bool	ca3fc00000 => error: msgpack: invalid code=ca decoding bool
+scalar/float32/1.5/int32	ca3fc00000 => error: msgpack: invalid code=ca decoding int64
+scalar/float32/1.5/int8	ca3fc00000 => error: msgpack: invalid code=ca decoding int64
+scalar/float32/1.5/int64	ca3fc00000 => error: msgpack: invalid code=ca decoding int64
+scalar/float32/1.5/uint8	ca3fc00000 => error: msgpack: invalid code=ca decoding uint64
+scalar/float32/1.5/uint64	ca3fc00000 => error: msgpack: invalid code=ca decoding uint64
+scalar/float32/1.5/float32	ca3fc00000 => float32(1.5)
+scalar/float32/1.5/float64	ca3fc00000 => float64(1.5)
+scalar/float32/1.5/string	ca3fc00000 => error: msgpack: invalid code=ca decoding string/bytes length
+scalar/float32/1.5/bytes	ca3fc00000 => error: msgpack: invalid code=ca decoding string/bytes length
+scalar/float32/1.5/duration	ca3fc00000 => error: msgpack: invalid code=ca decoding int64
+scalar/float32/1.5/ptr-int64	ca3fc00000 => error: msgpack: invalid code=ca decoding int64
+scalar/float64/1.5/any	cb3ff8000000000000 => float64(1.5)
+scalar/float64/1.5/bool	cb3ff8000000000000 => error: msgpack: invalid code=cb decoding bool
+scalar/float64/1.5/int32	cb3ff8000000000000 => error: msgpack: invalid code=cb decoding int64
+scalar/float64/1.5/int8	cb3ff8000000000000 => error: msgpack: invalid code=cb decoding int64
+scalar/float64/1.5/int64	cb3ff8000000000000 => error: msgpack: invalid code=cb decoding int64
+scalar/float64/1.5/uint8	cb3ff8000000000000 => error: msgpack: invalid code=cb decoding uint64
+scalar/float64/1.5/uint64	cb3ff8000000000000 => error: msgpack: invalid code=cb decoding uint64
+scalar/float64/1.5/float32	cb3ff8000000000000 => error: msgpack: invalid code=cb decoding float32
+scalar/float64/1.5/float64	cb3ff8000000000000 => float64(1.5)
+scalar/float64/1.5/string	cb3ff8000000000000 => error: msgpack: invalid code=cb decoding string/bytes length
+scalar/float64/1.5/bytes	cb3ff8000000000000 => error: msgpack: invalid code=cb decoding string/bytes length
+scalar/float64/1.5/duration	cb3ff8000000000000 => error: msgpack: invalid code=cb decoding int64
+scalar/float64/1.5/ptr-int64	cb3ff8000000000000 => error: msgpack: invalid code=cb decoding int64
+scalar/float64/2/any	cb4000000000000000 => float64(2)
+scalar/float64/2/bool	cb4000000000000000 => error: msgpack: invalid code=cb decoding bool
+scalar/float64/2/int32	cb4000000000000000 => error: msgpack: invalid code=cb decoding int64
+scalar/float64/2/int8	cb4000000000000000 => error: msgpack: invalid code=cb decoding int64
+scalar/float64/2/int64	cb4000000000000000 => error: msgpack: invalid code=cb decoding int64
+scalar/float64/2/uint8	cb4000000000000000 => error: msgpack: invalid code=cb decoding uint64
+scalar/float64/2/uint64	cb4000000000000000 => error: msgpack: invalid code=cb decoding uint64
+scalar/float64/2/float32	cb4000000000000000 => error: msgpack: invalid code=cb decoding float32
+scalar/float64/2/float64	cb4000000000000000 => float64(2)
+scalar/float64/2/string	cb4000000000000000 => error: msgpack: invalid code=cb decoding string/bytes length
+scalar/float64/2/bytes	cb4000000000000000 => error: msgpack: invalid code=cb decoding string/bytes length
+scalar/float64/2/duration	cb4000000000000000 => error: msgpack: invalid code=cb decoding int64
+scalar/float64/2/ptr-int64	cb4000000000000000 => error: msgpack: invalid code=cb decoding int64
+scalar/float64/1e300/any	cb7e37e43c8800759c => float64(1e+300)
+scalar/float64/1e300/bool	cb7e37e43c8800759c => error: msgpack: invalid code=cb decoding bool
+scalar/float64/1e300/int32	cb7e37e43c8800759c => error: msgpack: invalid code=cb decoding int64
+scalar/float64/1e300/int8	cb7e37e43c8800759c => error: msgpack: invalid code=cb decoding int64
+scalar/float64/1e300/int64	cb7e37e43c8800759c => error: msgpack: invalid code=cb decoding int64
+scalar/float64/1e300/uint8	cb7e37e43c8800759c => error: msgpack: invalid code=cb decoding uint64
+scalar/float64/1e300/uint64	cb7e37e43c8800759c => error: msgpack: invalid code=cb decoding uint64
+scalar/float64/1e300/float32	cb7e37e43c8800759c => error: msgpack: invalid code=cb decoding float32
+scalar/float64/1e300/float64	cb7e37e43c8800759c => float64(1e+300)
+scalar/float64/1e300/string	cb7e37e43c8800759c => error: msgpack: invalid code=cb decoding string/bytes length
+scalar/float64/1e300/bytes	cb7e37e43c8800759c => error: msgpack: invalid code=cb decoding string/bytes length
+scalar/float64/1e300/duration	cb7e37e43c8800759c => error: msgpack: invalid code=cb decoding int64
+scalar/float64/1e300/ptr-int64	cb7e37e43c8800759c => error: msgpack: invalid code=cb decoding int64
+scalar/float64/nan/any	cb7ff8000000000001 => float64(NaN)
+scalar/float64/nan/bool	cb7ff8000000000001 => error: msgpack: invalid code=cb decoding bool
+scalar/float64/nan/int32	cb7ff8000000000001 => error: msgpack: invalid code=cb decoding int64
+scalar/float64/nan/int8	cb7ff8000000000001 => error: msgpack: invalid code=cb decoding int64
+scalar/float64/nan/int64	cb7ff8000000000001 => error: msgpack: invalid code=cb decoding int64
+scalar/float64/nan/uint8	cb7ff8000000000001 => error: msgpack: invalid code=cb decoding uint64
+scalar/float64/nan/uint64	cb7ff8000000000001 => error: msgpack: invalid code=cb decoding uint64
+scalar/float64/nan/float32	cb7ff8000000000001 => error: msgpack: invalid code=cb decoding float32
+scalar/float64/nan/float64	cb7ff8000000000001 => float64(NaN)
+scalar/float64/nan/string	cb7ff8000000000001 => error: msgpack: invalid code=cb decoding string/bytes length
+scalar/float64/nan/bytes	cb7ff8000000000001 => error: msgpack: invalid code=cb decoding string/bytes length
+scalar/float64/nan/duration	cb7ff8000000000001 => error: msgpack: invalid code=cb decoding int64
+scalar/float64/nan/ptr-int64	cb7ff8000000000001 => error: msgpack: invalid code=cb decoding int64
+scalar/fixstr/abc/any	a3616263 => string("abc")
+scalar/fixstr/abc/bool	a3616263 => error: msgpack: invalid code=a3 decoding bool
+scalar/fixstr/abc/int32	a3616263 => error: msgpack: invalid code=a3 decoding int64
+scalar/fixstr/abc/int8	a3616263 => error: msgpack: invalid code=a3 decoding int64
+scalar/fixstr/abc/int64	a3616263 => error: msgpack: invalid code=a3 decoding int64
+scalar/fixstr/abc/uint8	a3616263 => error: msgpack: invalid code=a3 decoding uint64
+scalar/fixstr/abc/uint64	a3616263 => error: msgpack: invalid code=a3 decoding uint64
+scalar/fixstr/abc/float32	a3616263 => error: msgpack: invalid code=a3 decoding float32
+scalar/fixstr/abc/float64	a3616263 => error: msgpack: invalid code=a3 decoding float32
+scalar/fixstr/abc/string	a3616263 => string("abc")
+scalar/fixstr/abc/bytes	a3616263 => []uint8(616263)
+scalar/fixstr/abc/duration	a3616263 => error: msgpack: invalid code=a3 decoding int64
+scalar/fixstr/abc/ptr-int64	a3616263 => error: msgpack: invalid code=a3 decoding int64
+scalar/str8/abc/any	d903616263 => string("abc")
+scalar/str8/abc/bool	d903616263 => error: msgpack: invalid code=d9 decoding bool
+scalar/str8/abc/int32	d903616263 => error: msgpack: invalid code=d9 decoding int64
+scalar/str8/abc/int8	d903616263 => error: msgpack: invalid code=d9 decoding int64
+scalar/str8/abc/int64	d903616263 => error: msgpack: invalid code=d9 decoding int64
+scalar/str8/abc/uint8	d903616263 => error: msgpack: invalid code=d9 decoding uint64
+scalar/str8/abc/uint64	d903616263 => error: msgpack: invalid code=d9 decoding uint64
+scalar/str8/abc/float32	d903616263 => error: msgpack: invalid code=d9 decoding float32
+scalar/str8/abc/float64	d903616263 => error: msgpack: invalid code=d9 decoding float32
+scalar/str8/abc/string	d903616263 => string("abc")
+scalar/str8/abc/bytes	d903616263 => []uint8(616263)
+scalar/str8/abc/duration	d903616263 => error: msgpack: invalid code=d9 decoding int64
+scalar/str8/abc/ptr-int64	d903616263 => error: msgpack: invalid code=d9 decoding int64
+scalar/str/empty/any	a0 => string("")
+scalar/str/empty/bool	a0 => error: msgpack: invalid code=a0 decoding bool
+scalar/str/empty/int32	a0 => error: msgpack: invalid code=a0 decoding int64
+scalar/str/empty/int8	a0 => error: msgpack: invalid code=a0 decoding int64
+scalar/str/empty/int64	a0 => error: msgpack: invalid code=a0 decoding int64
+scalar/str/empty/uint8	a0 => error: msgpack: invalid code=a0 decoding uint64
+scalar/str/empty/uint64	a0 => error: msgpack: invalid code=a0 decoding uint64
+scalar/str/empty/float32	a0 => error: msgpack: invalid code=a0 decoding float32
+scalar/str/empty/float64	a0 => error: msgpack: invalid code=a0 decoding float32
+scalar/str/empty/string	a0 => string("")
+scalar/str/empty/bytes	a0 => []uint8()
+scalar/str/empty/duration	a0 => error: msgpack: invalid code=a0 decoding int64
+scalar/str/empty/ptr-int64	a0 => error: msgpack: invalid code=a0 decoding int64
+scalar/bin8/abc/any	c403616263 => []uint8(616263)
+scalar/bin8/abc/bool	c403616263 => error: msgpack: invalid code=c4 decoding bool
+scalar/bin8/abc/int32	c403616263 => error: msgpack: invalid code=c4 decoding int64
+scalar/bin8/abc/int8	c403616263 => error: msgpack: invalid code=c4 decoding int64
+scalar/bin8/abc/int64	c403616263 => error: msgpack: invalid code=c4 decoding int64
+scalar/bin8/abc/uint8	c403616263 => error: msgpack: invalid code=c4 decoding uint64
+scalar/bin8/abc/uint64	c403616263 => error: msgpack: invalid code=c4 decoding uint64
+scalar/bin8/abc/float32	c403616263 => error: msgpack: invalid code=c4 decoding float32
+scalar/bin8/abc/float64	c403616263 => error: msgpack: invalid code=c4 decoding float32
+scalar/bin8/abc/string	c403616263 => string("abc")
+scalar/bin8/abc/bytes	c403616263 => []uint8(616263)
+scalar/bin8/abc/duration	c403616263 => error: msgpack: invalid code=c4 decoding int64
+scalar/bin8/abc/ptr-int64	c403616263 => error: msgpack: invalid code=c4 decoding int64
+scalar/bin8/empty/any	c400 => []uint8()
+scalar/bin8/empty/bool	c400 => error: msgpack: invalid code=c4 decoding bool
+scalar/bin8/empty/int32	c400 => error: msgpack: invalid code=c4 decoding int64
+scalar/bin8/empty/int8	c400 => error: msgpack: invalid code=c4 decoding int64
+scalar/bin8/empty/int64	c400 => error: msgpack: invalid code=c4 decoding int64
+scalar/bin8/empty/uint8	c400 => error: msgpack: invalid code=c4 decoding uint64
+scalar/bin8/empty/uint64	c400 => error: msgpack: invalid code=c4 decoding uint64
+scalar/bin8/empty/float32	c400 => error: msgpack: invalid code=c4 decoding float32
+scalar/bin8/empty/float64	c400 => error: msgpack: invalid code=c4 decoding float32
+scalar/bin8/empty/string	c400 => string("")
+scalar/bin8/empty/bytes	c400 => []uint8()
+scalar/bin8/empty/duration	c400 => error: msgpack: invalid code=c4 decoding int64
+scalar/bin8/empty/ptr-int64	c400 => error: msgpack: invalid code=c4 decoding int64
+container/nil/any	c0 => nil
+container/nil/ints	c0 => []int(nil)
+container/nil/array2	c0 => [2]int{int(0), int(0)}
+container/nil/array3	c0 => [3]int{int(0), int(0), int(0)}
+container/nil/array4	c0 => [4]int{int(0), int(0), int(0), int(0)}
+container/nil/strings	c0 => []string(nil)
+container/nil/anys	c0 => []interface {}(nil)
+container/nil/bytes3	c0 => [3]uint8(000000)
+container/nil/map-string-int	c0 => map[string]int(nil)
+container/nil/map-string-any	c0 => map[string]interface {}(nil)
+container/nil/map-int-int	c0 => map[int]int(nil)
+container/nil/map-any-any	c0 => map[interface {}]interface {}(nil)
+container/nil/struct	c0 => msgpack_test.gDec{A:int(0), B:nil}
+container/nil/struct-ptr	c0 => *msgpack_test.gDec(nil)
+container/nil/prefilled-ints	c0 => []int(nil)
+container/nil/prefilled-array2	c0 => [2]int{int(7), int(8)}
+container/nil/prefilled-map	c0 => map[string]int(nil)
+container/nil/prefilled-struct	c0 => msgpack_test.gDec{A:int(0), B:nil}
+container/nil/prefilled-iface-int	c0 => msgpack_test.gIface{V:nil}
+container/nil/prefilled-iface-ptr	c0 => msgpack_test.gIface{V:nil}
+container/array/empty/any	90 => []interface {}{}
+container/array/empty/ints	90 => []int{}
+container/array/empty/array2	90 => [2]int{int(0), int(0)}
+container/array/empty/array3	90 => [3]int{int(0), int(0), int(0)}
+container/array/empty/array4	90 => [4]int{int(0), int(0), int(0), int(0)}
+container/array/empty/strings	90 => []string{}
+container/array/empty/anys	90 => []interface {}{}
+container/array/empty/bytes3	90 => error: msgpack: invalid code=90 decoding string/bytes length
+container/array/empty/map-string-int	90 => error: msgpack: unexpected code=90 decoding map length
+container/array/empty/map-string-any	90 => error: msgpack: unexpected code=90 decoding map length
+container/array/empty/map-int-int	90 => error: msgpack: unexpected code=90 decoding map length
+container/array/empty/map-any-any	90 => error: msgpack: unexpected code=90 decoding map length
+container/array/empty/struct	90 => msgpack_test.gDec{A:int(0), B:nil}
+container/array/empty/struct-ptr	90 => &msgpack_test.gDec{A:int(0), B:nil}
+container/array/empty/prefilled-ints	90 => []int{}
+container/array/empty/prefilled-array2	90 => [2]int{int(7), int(8)}
+container/array/empty/prefilled-map	90 => error: msgpack: unexpected code=90 decoding map length
+container/array/empty/prefilled-struct	90 => msgpack_test.gDec{A:int(0), B:nil}
+container/array/empty/prefilled-iface-int	90 => msgpack_test.gIface{V:nil}
+container/array/empty/prefilled-iface-ptr	90 => msgpack_test.gIface{V:nil}
+container/array/1-2-3/any	93010203 => []interface {}{int8(1), int8(2), int8(3)}
+container/array/1-2-3/ints	93010203 => []int{int(1), int(2), int(3)}
+container/array/1-2-3/array2	93010203 => error: [2]int len is 2, but msgpack has 3 elements
+container/array/1-2-3/array3	93010203 => [3]int{int(1), int(2), int(3)}
+container/array/1-2-3/array4	93010203 => [4]int{int(1), int(2), int(3), int(0)}
+container/array/1-2-3/strings	93010203 => error: msgpack: invalid code=1 decoding string/bytes length
+container/array/1-2-3/anys	93010203 => []interface {}{int8(1), int8(2), int8(3)}
+container/array/1-2-3/bytes3	93010203 => error: msgpack: invalid code=93 decoding string/bytes length
+container/array/1-2-3/map-string-int	93010203 => error: msgpack: unexpected code=93 decoding map length
+container/array/1-2-3/map-string-any	93010203 => error: msgpack: unexpected code=93 decoding map length
+container/array/1-2-3/map-int-int	93010203 => error: msgpack: unexpected code=93 decoding map length
+container/array/1-2-3/map-any-any	93010203 => error: msgpack: unexpected code=93 decoding map length
+container/array/1-2-3/struct	93010203 => error: msgpack: number of fields in array-encoded struct has changed
+container/array/1-2-3/struct-ptr	93010203 => error: msgpack: number of fields in array-encoded struct has changed
+container/array/1-2-3/prefilled-ints	93010203 => []int{int(1), int(2), int(3)}
+container/array/1-2-3/prefilled-array2	93010203 => error: [2]int len is 2, but msgpack has 3 elements
+container/array/1-2-3/prefilled-map	93010203 => error: msgpack: unexpected code=93 decoding map length
+container/array/1-2-3/prefilled-struct	93010203 => error: msgpack: number of fields in array-encoded struct has changed
+container/array/1-2-3/prefilled-iface-int	93010203 => error: msgpack: number of fields in array-encoded struct has changed
+container/array/1-2-3/prefilled-iface-ptr	93010203 => error: msgpack: number of fields in array-encoded struct has changed
+container/array16/1-2/any	dc00020102 => []interface {}{int8(1), int8(2)}
+container/array16/1-2/ints	dc00020102 => []int{int(1), int(2)}
+container/array16/1-2/array2	dc00020102 => [2]int{int(1), int(2)}
+container/array16/1-2/array3	dc00020102 => [3]int{int(1), int(2), int(0)}
+container/array16/1-2/array4	dc00020102 => [4]int{int(1), int(2), int(0), int(0)}
+container/array16/1-2/strings	dc00020102 => error: msgpack: invalid code=1 decoding string/bytes length
+container/array16/1-2/anys	dc00020102 => []interface {}{int8(1), int8(2)}
+container/array16/1-2/bytes3	dc00020102 => error: msgpack: invalid code=dc decoding string/bytes length
+container/array16/1-2/map-string-int	dc00020102 => error: msgpack: unexpected code=dc decoding map length
+container/array16/1-2/map-string-any	dc00020102 => error: msgpack: unexpected code=dc decoding map length
+container/array16/1-2/map-int-int	dc00020102 => error: msgpack: unexpected code=dc decoding map length
+container/array16/1-2/map-any-any	dc00020102 => error: msgpack: unexpected code=dc decoding map length
+container/array16/1-2/struct	dc00020102 => msgpack_test.gDec{A:int(1), B:int8(2)}
+container/array16/1-2/struct-ptr	dc00020102 => &msgpack_test.gDec{A:int(1), B:int8(2)}
+container/array16/1-2/prefilled-ints	dc00020102 => []int{int(1), int(2)}
+container/array16/1-2/prefilled-array2	dc00020102 => [2]int{int(1), int(2)}
+container/array16/1-2/prefilled-map	dc00020102 => error: msgpack: unexpected code=dc decoding map length
+container/array16/1-2/prefilled-struct	dc00020102 => error: msgpack: invalid code=2 decoding string/bytes length
+container/array16/1-2/prefilled-iface-int	dc00020102 => error: msgpack: number of fields in array-encoded struct has changed
+container/array16/1-2/prefilled-iface-ptr	dc00020102 => error: msgpack: number of fields in array-encoded struct has changed
+container/array/nil-1/any	92c001 => []interface {}{nil, int8(1)}
+container/array/nil-1/ints	92c001 => []int{int(0), int(1)}
+container/array/nil-1/array2	92c001 => [2]int{int(0), int(1)}
+container/array/nil-1/array3	92c001 => [3]int{int(0), int(1), int(0)}
+container/array/nil-1/array4	92c001 => [4]int{int(0), int(1), int(0), int(0)}
+container/array/nil-1/strings	92c001 => error: msgpack: invalid code=1 decoding string/bytes length
+container/array/nil-1/anys	92c001 => []interface {}{nil, int8(1)}
+container/array/nil-1/bytes3	92c001 => error: msgpack: invalid code=92 decoding string/bytes length
+container/array/nil-1/map-string-int	92c001 => error: msgpack: unexpected code=92 decoding map length
+container/array/nil-1/map-string-any	92c001 => error: msgpack: unexpected code=92 decoding map length
+container/array/nil-1/map-int-int	92c001 => error: msgpack: unexpected code=92 decoding map length
+container/array/nil-1/map-any-any	92c001 => error: msgpack: unexpected code=92 decoding map length
+container/array/nil-1/struct	92c001 => msgpack_test.gDec{A:int(0), B:int8(1)}
+container/array/nil-1/struct-ptr	92c001 => &msgpack_test.gDec{A:int(0), B:int8(1)}
+container/array/nil-1/prefilled-ints	92c001 => []int{int(0), int(1)}
+container/array/nil-1/prefilled-array2	92c001 => [2]int{int(0), int(1)}
+container/array/nil-1/prefilled-map	92c001 => error: msgpack: unexpected code=92 decoding map length
+container/array/nil-1/prefilled-struct	92c001 => error: msgpack: invalid code=1 decoding string/bytes length
+container/array/nil-1/prefilled-iface-int	92c001 => error: msgpack: number of fields in array-encoded struct has changed
+container/array/nil-1/prefilled-iface-ptr	92c001 => error: msgpack: number of fields in array-encoded struct has changed
+container/array/strings/any	92a161a162 => []interface {}{string("a"), string("b")}
+container/array/strings/ints	92a161a162 => error: msgpack: invalid code=a1 decoding int64
+container/array/strings/array2	92a161a162 => error: msgpack: invalid code=a1 decoding int64
+container/array/strings/array3	92a161a162 => error: msgpack: invalid code=a1 decoding int64
+container/array/strings/array4	92a161a162 => error: msgpack: invalid code=a1 decoding int64
+container/array/strings/strings	92a161a162 => []string{string("a"), string("b")}
+container/array/strings/anys	92a161a162 => []interface {}{string("a"), string("b")}
+container/array/strings/bytes3	92a161a162 => error: msgpack: invalid code=92 decoding string/bytes length
+container/array/strings/map-string-int	92a161a162 => error: msgpack: unexpected code=92 decoding map length
+container/array/strings/map-string-any	92a161a162 => error: msgpack: unexpected code=92 decoding map length
+container/array/strings/map-int-int	92a161a162 => error: msgpack: unexpected code=92 decoding map length
+container/array/strings/map-any-any	92a161a162 => error: msgpack: unexpected code=92 decoding map length
+container/array/strings/struct	92a161a162 => error: msgpack: invalid code=a1 decoding int64
+container/array/strings/struct-ptr	92a161a162 => error: msgpack: invalid code=a1 decoding int64
+container/array/strings/prefilled-ints	92a161a162 => error: msgpack: invalid code=a1 decoding int64
+container/array/strings/prefilled-array2	92a161a162 => error: msgpack: invalid code=a1 decoding int64
+container/array/strings/prefilled-map	92a161a162 => error: msgpack: unexpected code=92 decoding map length
+container/array/strings/prefilled-struct	92a161a162 => error: msgpack: invalid code=a1 decoding int64
+container/array/strings/prefilled-iface-int	92a161a162 => error: msgpack: number of fields in array-encoded struct has changed
+container/array/strings/prefilled-iface-ptr	92a161a162 => error: msgpack: number of fields in array-encoded struct has changed
+container/array/nested/any	9291019102 => []interface {}{[]interface {}{int8(1)}, []interface {}{int8(2)}}
+container/array/nested/ints	9291019102 => error: msgpack: invalid code=91 decoding int64
+container/array/nested/array2	9291019102 => error: msgpack: invalid code=91 decoding int64
+container/array/nested/array3	9291019102 => error: msgpack: invalid code=91 decoding int64
+container/array/nested/array4	9291019102 => error: msgpack: invalid code=91 decoding int64
+container/array/nested/strings	9291019102 => error: msgpack: invalid code=91 decoding string/bytes length
+container/array/nested/anys	9291019102 => []interface {}{[]interface {}{int8(1)}, []interface {}{int8(2)}}
+container/array/nested/bytes3	9291019102 => error: msgpack: invalid code=92 decoding string/bytes length
+container/array/nested/map-string-int	9291019102 => error: msgpack: unexpected code=92 decoding map length
+container/array/nested/map-string-any	9291019102 => error: msgpack: unexpected code=92 decoding map length
+container/array/nested/map-int-int	9291019102 => error: msgpack: unexpected code=92 decoding map length
+container/array/nested/map-any-any	9291019102 => error: msgpack: unexpected code=92 decoding map length
+container/array/nested/struct	9291019102 => error: msgpack: invalid code=91 decoding int64
+container/array/nested/struct-ptr	9291019102 => error: msgpack: invalid code=91 decoding int64
+container/array/nested/prefilled-ints	9291019102 => error: msgpack: invalid code=91 decoding int64
+container/array/nested/prefilled-array2	9291019102 => error: msgpack: invalid code=91 decoding int64
+container/array/nested/prefilled-map	9291019102 => error: msgpack: unexpected code=92 decoding map length
+container/array/nested/prefilled-struct	9291019102 => error: msgpack: invalid code=91 decoding int64
+container/array/nested/prefilled-iface-int	9291019102 => error: msgpack: number of fields in array-encoded struct has changed
+container/array/nested/prefilled-iface-ptr	9291019102 => error: msgpack: number of fields in array-encoded struct has changed
+container/map/empty/any	80 => map[string]interface {}{}
+container/map/empty/ints	80 => error: msgpack: invalid code=80 decoding array length
+container/map/empty/array2	80 => error: msgpack: invalid code=80 decoding array length
+container/map/empty/array3	80 => error: msgpack: invalid code=80 decoding array length
+container/map/empty/array4	80 => error: msgpack: invalid code=80 decoding array length
+container/map/empty/strings	80 => error: msgpack: invalid code=80 decoding array length
+container/map/empty/anys	80 => error: msgpack: invalid code=80 decoding array length
+container/map/empty/bytes3	80 => error: msgpack: invalid code=80 decoding string/bytes length
+container/map/empty/map-string-int	80 => map[string]int{}
+container/map/empty/map-string-any	80 => map[string]interface {}{}
+container/map/empty/map-int-int	80 => map[int]int{}
+container/map/empty/map-any-any	80 => map[interface {}]interface {}{}
+container/map/empty/struct	80 => msgpack_test.gDec{A:int(0), B:nil}
+container/map/empty/struct-ptr	80 => &msgpack_test.gDec{A:int(0), B:nil}
+container/map/empty/prefilled-ints	80 => error: msgpack: invalid code=80 decoding array length
+container/map/empty/prefilled-array2	80 => error: msgpack: invalid code=80 decoding array length
+container/map/empty/prefilled-map	80 => map[string]int{string("z"): int(9)}
+container/map/empty/prefilled-struct	80 => msgpack_test.gDec{A:int(5), B:string("x")}
+container/map/empty/prefilled-iface-int	80 => msgpack_test.gIface{V:int(5)}
+container/map/empty/prefilled-iface-ptr	80 => msgpack_test.gIface{V:&int(0)}
+container/map/a1/any	81a16101 => map[string]interface {}{string("a"): int8(1)}
+container/map/a1/ints	81a16101 => error: msgpack: invalid code=81 decoding array length
+container/map/a1/array2	81a16101 => error: msgpack: invalid code=81 decoding array length
+container/map/a1/array3	81a16101 => error: msgpack: invalid code=81 decoding array length
+container/map/a1/array4	81a16101 => error: msgpack: invalid code=81 decoding array length
+container/map/a1/strings	81a16101 => error: msgpack: invalid code=81 decoding array length
+container/map/a1/anys	81a16101 => error: msgpack: invalid code=81 decoding array length
+container/map/a1/bytes3	81a16101 => error: msgpack: invalid code=81 decoding string/bytes length
+container/map/a1/map-string-int	81a16101 => map[string]int{string("a"): int(1)}
+container/map/a1/map-string-any	81a16101 => map[string]interface {}{string("a"): int8(1)}
+container/map/a1/map-int-int	81a16101 => error: msgpack: invalid code=a1 decoding int64
+container/map/a1/map-any-any	81a16101 => map[interface {}]interface {}{string("a"): int8(1)}
+container/map/a1/struct	81a16101 => msgpack_test.gDec{A:int(0), B:nil}
+container/map/a1/struct-ptr	81a16101 => &msgpack_test.gDec{A:int(0), B:nil}
+container/map/a1/prefilled-ints	81a16101 => error: msgpack: invalid code=81 decoding array length
+container/map/a1/prefilled-array2	81a16101 => error: msgpack: invalid code=81 decoding array length
+container/map/a1/prefilled-map	81a16101 => map[string]int{string("a"): int(1), string("z"): int(9)}
+container/map/a1/prefilled-struct	81a16101 => msgpack_test.gDec{A:int(5), B:string("x")}
+container/map/a1/prefilled-iface-int	81a16101 => msgpack_test.gIface{V:int(5)}
+container/map/a1/prefilled-iface-ptr	81a16101 => msgpack_test.gIface{V:&int(0)}
+container/map/a1-b2/any	82a16101a16202 => map[string]interface {}{string("a"): int8(1), string("b"): int8(2)}
+container/map/a1-b2/ints	82a16101a16202 => error: msgpack: invalid code=82 decoding array length
+container/map/a1-b2/array2	82a16101a16202 => error: msgpack: invalid code=82 decoding array length
+container/map/a1-b2/array3	82a16101a16202 => error: msgpack: invalid code=82 decoding array length
+container/map/a1-b2/array4	82a16101a16202 => error: msgpack: invalid code=82 decoding array length
+container/map/a1-b2/strings	82a16101a16202 => error: msgpack: invalid code=82 decoding array length
+container/map/a1-b2/anys	82a16101a16202 => error: msgpack: invalid code=82 decoding array length
+container/map/a1-b2/bytes3	82a16101a16202 => error: msgpack: invalid code=82 decoding string/bytes length
+container/map/a1-b2/map-string-int	82a16101a16202 => map[string]int{string("a"): int(1), string("b"): int(2)}
+container/map/a1-b2/map-string-any	82a16101a16202 => map[string]interface {}{string("a"): int8(1), string("b"): int8(2)}
+container/map/a1-b2/map-int-int	82a16101a16202 => error: msgpack: invalid code=a1 decoding int64
+container/map/a1-b2/map-any-any	82a16101a16202 => map[interface {}]interface {}{string("a"): int8(1), string("b"): int8(2)}
+container/map/a1-b2/struct	82a16101a16202 => msgpack_test.gDec{A:int(0), B:nil}
+container/map/a1-b2/struct-ptr	82a16101a16202 => &msgpack_test.gDec{A:int(0), B:nil}
+container/map/a1-b2/prefilled-ints	82a16101a16202 => error: msgpack: invalid code=82 decoding array length
+container/map/a1-b2/prefilled-array2	82a16101a16202 => error: msgpack: invalid code=82 decoding array length
+container/map/a1-b2/prefilled-map	82a16101a16202 => map[string]int{string("a"): int(1), string("b"): int(2), string("z"): int(9)}
+container/map/a1-b2/prefilled-struct	82a16101a16202 => msgpack_test.gDec{A:int(5), B:string("x")}
+container/map/a1-b2/prefilled-iface-int	82a16101a16202 => msgpack_test.gIface{V:int(5)}
+container/map/a1-b2/prefilled-iface-ptr	82a16101a16202 => msgpack_test.gIface{V:&int(0)}
+container/map/a-nil/any	81a161c0 => map[string]interface {}{string("a"): nil}
+container/map/a-nil/ints	81a161c0 => error: msgpack: invalid code=81 decoding array length
+container/map/a-nil/array2	81a161c0 => error: msgpack: invalid code=81 decoding array length
+container/map/a-nil/array3	81a161c0 => error: msgpack: invalid code=81 decoding array length
+container/map/a-nil/array4	81a161c0 => error: msgpack: invalid code=81 decoding array length
+container/map/a-nil/strings	81a161c0 => error: msgpack: invalid code=81 decoding array length
+container/map/a-nil/anys	81a161c0 => error: msgpack: invalid code=81 decoding array length
+container/map/a-nil/bytes3	81a161c0 => error: msgpack: invalid code=81 decoding string/bytes length
+container/map/a-nil/map-string-int	81a161c0 => map[string]int{string("a"): int(0)}
+container/map/a-nil/map-string-any	81a161c0 => map[string]interface {}{string("a"): nil}
+container/map/a-nil/map-int-int	81a161c0 => error: msgpack: invalid code=a1 decoding int64
+container/map/a-nil/map-any-any	81a161c0 => map[interface {}]interface {}{string("a"): nil}
+container/map/a-nil/struct	81a161c0 => msgpack_test.gDec{A:int(0), B:nil}
+container/map/a-nil/struct-ptr	81a161c0 => &msgpack_test.gDec{A:int(0), B:nil}
+container/map/a-nil/prefilled-ints	81a161c0 => error: msgpack: invalid code=81 decoding array length
+container/map/a-nil/prefilled-array2	81a161c0 => error: msgpack: invalid code=81 decoding array length
+container/map/a-nil/prefilled-map	81a161c0 => map[string]int{string("a"): int(0), string("z"): int(9)}
+container/map/a-nil/prefilled-struct	81a161c0 => msgpack_test.gDec{A:int(5), B:string("x")}
+container/map/a-nil/prefilled-iface-int	81a161c0 => msgpack_test.gIface{V:int(5)}
+container/map/a-nil/prefilled-iface-ptr	81a161c0 => msgpack_test.gIface{V:&int(0)}
+container/map/int-key/any	810102 => error: msgpack: invalid code=1 decoding string/bytes length
+container/map/int-key/ints	810102 => error: msgpack: invalid code=81 decoding array length
+container/map/int-key/array2	810102 => error: msgpack: invalid code=81 decoding array length
+container/map/int-key/array3	810102 => error: msgpack: invalid code=81 decoding array length
+container/map/int-key/array4	810102 => error: msgpack: invalid code=81 decoding array length
+container/map/int-key/strings	810102 => error: msgpack: invalid code=81 decoding array length
+container/map/int-key/anys	810102 => error: msgpack: invalid code=81 decoding array length
+container/map/int-key/bytes3	810102 => error: msgpack: invalid code=81 decoding string/bytes length
+container/map/int-key/map-string-int	810102 => error: msgpack: invalid code=1 decoding string/bytes length
+container/map/int-key/map-string-any	810102 => error: msgpack: invalid code=1 decoding string/bytes length
+container/map/int-key/map-int-int	810102 => map[int]int{int(1): int(2)}
+container/map/int-key/map-any-any	810102 => map[interface {}]interface {}{int8(1): int8(2)}
+container/map/int-key/struct	810102 => error: msgpack: invalid code=1 decoding string/bytes length
+container/map/int-key/struct-ptr	810102 => error: msgpack: invalid code=1 decoding string/bytes length
+container/map/int-key/prefilled-ints	810102 => error: msgpack: invalid code=81 decoding array length
+container/map/int-key/prefilled-array2	810102 => error: msgpack: invalid code=81 decoding array length
+container/map/int-key/prefilled-map	810102 => error: msgpack: invalid code=1 decoding string/bytes length
+container/map/int-key/prefilled-struct	810102 => error: msgpack: invalid code=1 decoding string/bytes length
+container/map/int-key/prefilled-iface-int	810102 => error: msgpack: invalid code=1 decoding string/bytes length
+container/map/int-key/prefilled-iface-ptr	810102 => error: msgpack: invalid code=1 decoding string/bytes length
+container/map/bin-key/any	81c4016101 => map[string]interface {}{string("a"): int8(1)}
+container/map/bin-key/ints	81c4016101 => error: msgpack: invalid code=81 decoding array length
+container/map/bin-key/array2	81c4016101 => error: msgpack: invalid code=81 decoding array length
+container/map/bin-key/array3	81c4016101 => error: msgpack: invalid code=81 decoding array length
+container/map/bin-key/array4	81c4016101 => error: msgpack: invalid code=81 decoding array length
+container/map/bin-key/strings	81c4016101 => error: msgpack: invalid code=81 decoding array length
+container/map/bin-key/anys	81c4016101 => error: msgpack: invalid code=81 decoding array length
+container/map/bin-key/bytes3	81c4016101 => error: msgpack: invalid code=81 decoding string/bytes length
+container/map/bin-key/map-string-int	81c4016101 => map[string]int{string("a"): int(1)}
+container/map/bin-key/map-string-any	81c4016101 => map[string]interface {}{string("a"): int8(1)}
+container/map/bin-key/map-int-int	81c4016101 => error: msgpack: invalid code=c4 decoding int64
+container/map/bin-key/map-any-any	81c4016101 => panic
+container/map/bin-key/struct	81c4016101 => msgpack_test.gDec{A:int(0), B:nil}
+container/map/bin-key/struct-ptr	81c4016101 => &msgpack_test.gDec{A:int(0), B:nil}
+container/map/bin-key/prefilled-ints	81c4016101 => error: msgpack: invalid code=81 decoding array length
+container/map/bin-key/prefilled-array2	81c4016101 => error: msgpack: invalid code=81 decoding array length
+container/map/bin-key/prefilled-map	81c4016101 => map[string]int{string("a"): int(1), string("z"): int(9)}
+container/map/bin-key/prefilled-struct	81c4016101 => msgpack_test.gDec{A:int(5), B:string("x")}
+container/map/bin-key/prefilled-iface-int	81c4016101 => msgpack_test.gIface{V:int(5)}
+container/map/bin-key/prefilled-iface-ptr	81c4016101 => msgpack_test.gIface{V:&int(0)}
+container/map/dup-key/any	82a16101a16102 => map[string]interface {}{string("a"): int8(2)}
+container/map/dup-key/ints	82a16101a16102 => error: msgpack: invalid code=82 decoding array length
+container/map/dup-key/array2	82a16101a16102 => error: msgpack: invalid code=82 decoding array length
+container/map/dup-key/array3	82a16101a16102 => error: msgpack: invalid code=82 decoding array length
+container/map/dup-key/array4	82a16101a16102 => error: msgpack: invalid code=82 decoding array length
+container/map/dup-key/strings	82a16101a16102 => error: msgpack: invalid code=82 decoding array length
+container/map/dup-key/anys	82a16101a16102 => error: msgpack: invalid code=82 decoding array length
+container/map/dup-key/bytes3	82a16101a16102 => error: msgpack: invalid code=82 decoding string/bytes length
+container/map/dup-key/map-string-int	82a16101a16102 => map[string]int{string("a"): int(2)}
+container/map/dup-key/map-string-any	82a16101a16102 => map[string]interface {}{string("a"): int8(2)}
+container/map/dup-key/map-int-int	82a16101a16102 => error: msgpack: invalid code=a1 decoding int64
+container/map/dup-key/map-any-any	82a16101a16102 => map[interface {}]interface {}{string("a"): int8(2)}
+container/map/dup-key/struct	82a16101a16102 => msgpack_test.gDec{A:int(0), B:nil}
+container/map/dup-key/struct-ptr	82a16101a16102 => &msgpack_test.gDec{A:int(0), B:nil}
+container/map/dup-key/prefilled-ints	82a16101a16102 => error: msgpack: invalid code=82 decoding array length
+container/map/dup-key/prefilled-array2	82a16101a16102 => error: msgpack: invalid code=82 decoding array length
+container/map/dup-key/prefilled-map	82a16101a16102 => map[string]int{string("a"): int(2), string("z"): int(9)}
+container/map/dup-key/prefilled-struct	82a16101a16102 => msgpack_test.gDec{A:int(5), B:string("x")}
+container/map/dup-key/prefilled-iface-int	82a16101a16102 => msgpack_test.gIface{V:int(5)}
+container/map/dup-key/prefilled-iface-ptr	82a16101a16102 => msgpack_test.gIface{V:&int(0)}
+container/map/nested/any	81a16181a16201 => map[string]interface {}{string("a"): map[string]interface {}{string("b"): int8(1)}}
+container/map/nested/ints	81a16181a16201 => error: msgpack: invalid code=81 decoding array length
+container/map/nested/array2	81a16181a16201 => error: msgpack: invalid code=81 decoding array length
+container/map/nested/array3	81a16181a16201 => error: msgpack: invalid code=81 decoding array length
+container/map/nested/array4	81a16181a16201 => error: msgpack: invalid code=81 decoding array length
+container/map/nested/strings	81a16181a16201 => error: msgpack: invalid code=81 decoding array length
+container/map/nested/anys	81a16181a16201 => error: msgpack: invalid code=81 decoding array length
+container/map/nested/bytes3	81a16181a16201 => error: msgpack: invalid code=81 decoding string/bytes length
+container/map/nested/map-string-int	81a16181a16201 => error: msgpack: invalid code=81 decoding int64
+container/map/nested/map-string-any	81a16181a16201 => map[string]interface {}{string("a"): map[string]interface {}{string("b"): int8(1)}}
+container/map/nested/map-int-int	81a16181a16201 => error: msgpack: invalid code=a1 decoding int64
+container/map/nested/map-any-any	81a16181a16201 => map[interface {}]interface {}{string("a"): map[string]interface {}{string("b"): int8(1)}}
+container/map/nested/struct	81a16181a16201 => msgpack_test.gDec{A:int(0), B:nil}
+container/map/nested/struct-ptr	81a16181a16201 => &msgpack_test.gDec{A:int(0), B:nil}
+container/map/nested/prefilled-ints	81a16181a16201 => error: msgpack: invalid code=81 decoding array length
+container/map/nested/prefilled-array2	81a16181a16201 => error: msgpack: invalid code=81 decoding array length
+container/map/nested/prefilled-map	81a16181a16201 => error: msgpack: invalid code=81 decoding int64
+container/map/nested/prefilled-struct	81a16181a16201 => msgpack_test.gDec{A:int(5), B:string("x")}
+container/map/nested/prefilled-iface-int	81a16181a16201 => msgpack_test.gIface{V:int(5)}
+container/map/nested/prefilled-iface-ptr	81a16181a16201 => msgpack_test.gIface{V:&int(0)}
+container/map/A1-Bx/any	82a14101a142a178 => map[string]interface {}{string("A"): int8(1), string("B"): string("x")}
+container/map/A1-Bx/ints	82a14101a142a178 => error: msgpack: invalid code=82 decoding array length
+container/map/A1-Bx/array2	82a14101a142a178 => error: msgpack: invalid code=82 decoding array length
+container/map/A1-Bx/array3	82a14101a142a178 => error: msgpack: invalid code=82 decoding array length
+container/map/A1-Bx/array4	82a14101a142a178 => error: msgpack: invalid code=82 decoding array length
+container/map/A1-Bx/strings	82a14101a142a178 => error: msgpack: invalid code=82 decoding array length
+container/map/A1-Bx/anys	82a14101a142a178 => error: msgpack: invalid code=82 decoding array length
+container/map/A1-Bx/bytes3	82a14101a142a178 => error: msgpack: invalid code=82 decoding string/bytes length
+container/map/A1-Bx/map-string-int	82a14101a142a178 => error: msgpack: invalid code=a1 decoding int64
+container/map/A1-Bx/map-string-any	82a14101a142a178 => map[string]interface {}{string("A"): int8(1), string("B"): string("x")}
+container/map/A1-Bx/map-int-int	82a14101a142a178 => error: msgpack: invalid code=a1 decoding int64
+container/map/A1-Bx/map-any-any	82a14101a142a178 => map[interface {}]interface {}{string("A"): int8(1), string("B"): string("x")}
+container/map/A1-Bx/struct	82a14101a142a178 => msgpack_test.gDec{A:int(1), B:string("x")}
+container/map/A1-Bx/struct-ptr	82a14101a142a178 => &msgpack_test.gDec{A:int(1), B:string("x")}
+container/map/A1-Bx/prefilled-ints	82a14101a142a178 => error: msgpack: invalid code=82 decoding array length
+container/map/A1-Bx/prefilled-array2	82a14101a142a178 => error: msgpack: invalid code=82 decoding array length
+container/map/A1-Bx/prefilled-map	82a14101a142a178 => error: msgpack: invalid code=a1 decoding int64
+container/map/A1-Bx/prefilled-struct	82a14101a142a178 => panic
+container/map/A1-Bx/prefilled-iface-int	82a14101a142a178 => msgpack_test.gIface{V:int(5)}
+container/map/A1-Bx/prefilled-iface-ptr	82a14101a142a178 => msgpack_test.gIface{V:&int(0)}
+container/map/unknown-field/any	82a15a920102a14101 => map[string]interface {}{string("A"): int8(1), string("Z"): []interface {}{int8(1), int8(2)}}
+container/map/unknown-field/ints	82a15a920102a14101 => error: msgpack: invalid code=82 decoding array length
+container/map/unknown-field/array2	82a15a920102a14101 => error: msgpack: invalid code=82 decoding array length
+container/map/unknown-field/array3	82a15a920102a14101 => error: msgpack: invalid code=82 decoding array length
+container/map/unknown-field/array4	82a15a920102a14101 => error: msgpack: invalid code=82 decoding array length
+container/map/unknown-field/strings	82a15a920102a14101 => error: msgpack: invalid code=82 decoding array length
+container/map/unknown-field/anys	82a15a920102a14101 => error: msgpack: invalid code=82 decoding array length
+container/map/unknown-field/bytes3	82a15a920102a14101 => error: msgpack: invalid code=82 decoding string/bytes length
+container/map/unknown-field/map-string-int	82a15a920102a14101 => error: msgpack: invalid code=92 decoding int64
+container/map/unknown-field/map-string-any	82a15a920102a14101 => map[string]interface {}{string("A"): int8(1), string("Z"): []interface {}{int8(1), int8(2)}}
+container/map/unknown-field/map-int-int	82a15a920102a14101 => error: msgpack: invalid code=a1 decoding int64
+container/map/unknown-field/map-any-any	82a15a920102a14101 => map[interface {}]interface {}{string("A"): int8(1), string("Z"): []interface {}{int8(1), int8(2)}}
+container/map/unknown-field/struct	82a15a920102a14101 => msgpack_test.gDec{A:int(1), B:nil}
+container/map/unknown-field/struct-ptr	82a15a920102a14101 => &msgpack_test.gDec{A:int(1), B:nil}
+container/map/unknown-field/prefilled-ints	82a15a920102a14101 => error: msgpack: invalid code=82 decoding array length
+container/map/unknown-field/prefilled-array2	82a15a920102a14101 => error: msgpack: invalid code=82 decoding array length
+container/map/unknown-field/prefilled-map	82a15a920102a14101 => error: msgpack: invalid code=92 decoding int64
+container/map/unknown-field/prefilled-struct	82a15a920102a14101 => msgpack_test.gDec{A:int(1), B:string("x")}
+container/map/unknown-field/prefilled-iface-int	82a15a920102a14101 => msgpack_test.gIface{V:int(5)}
+container/map/unknown-field/prefilled-iface-ptr	82a15a920102a14101 => msgpack_test.gIface{V:&int(0)}
+container/map/A-str/any	81a141a178 => map[string]interface {}{string("A"): string("x")}
+container/map/A-str/ints	81a141a178 => error: msgpack: invalid code=81 decoding array length
+container/map/A-str/array2	81a141a178 => error: msgpack: invalid code=81 decoding array length
+container/map/A-str/array3	81a141a178 => error: msgpack: invalid code=81 decoding array length
+container/map/A-str/array4	81a141a178 => error: msgpack: invalid code=81 decoding array length
+container/map/A-str/strings	81a141a178 => error: msgpack: invalid code=81 decoding array length
+container/map/A-str/anys	81a141a178 => error: msgpack: invalid code=81 decoding array length
+container/map/A-str/bytes3	81a141a178 => error: msgpack: invalid code=81 decoding string/bytes length
+container/map/A-str/map-string-int	81a141a178 => error: msgpack: invalid code=a1 decoding int64
+container/map/A-str/map-string-any	81a141a178 => map[string]interface {}{string("A"): string("x")}
+container/map/A-str/map-int-int	81a141a178 => error: msgpack: invalid code=a1 decoding int64
+container/map/A-str/map-any-any	81a141a178 => map[interface {}]interface {}{string("A"): string("x")}
+container/map/A-str/struct	81a141a178 => error: msgpack: invalid code=a1 decoding int64
+container/map/A-str/struct-ptr	81a141a178 => error: msgpack: invalid code=a1 decoding int64
+container/map/A-str/prefilled-ints	81a141a178 => error: msgpack: invalid code=81 decoding array length
+container/map/A-str/prefilled-array2	81a141a178 => error: msgpack: invalid code=81 decoding array length
+container/map/A-str/prefilled-map	81a141a178 => error: msgpack: invalid code=a1 decoding int64
+container/map/A-str/prefilled-struct	81a141a178 => error: msgpack: invalid code=a1 decoding int64
+container/map/A-str/prefilled-iface-int	81a141a178 => msgpack_test.gIface{V:int(5)}
+container/map/A-str/prefilled-iface-ptr	81a141a178 => msgpack_test.gIface{V:&int(0)}
+container/array/as-struct/any	9201a178 => []interface {}{int8(1), string("x")}
+container/array/as-struct/ints	9201a178 => error: msgpack: invalid code=a1 decoding int64
+container/array/as-struct/array2	9201a178 => error: msgpack: invalid code=a1 decoding int64
+container/array/as-struct/array3	9201a178 => error: msgpack: invalid code=a1 decoding int64
+container/array/as-struct/array4	9201a178 => error: msgpack: invalid code=a1 decoding int64
+container/array/as-struct/strings	9201a178 => error: msgpack: invalid code=1 decoding string/bytes length
+container/array/as-struct/anys	9201a178 => []interface {}{int8(1), string("x")}
+container/array/as-struct/bytes3	9201a178 => error: msgpack: invalid code=92 decoding string/bytes length
+container/array/as-struct/map-string-int	9201a178 => error: msgpack: unexpected code=92 decoding map length
+container/array/as-struct/map-string-any	9201a178 => error: msgpack: unexpected code=92 decoding map length
+container/array/as-struct/map-int-int	9201a178 => error: msgpack: unexpected code=92 decoding map length
+container/array/as-struct/map-any-any	9201a178 => error: msgpack: unexpected code=92 decoding map length
+container/array/as-struct/struct	9201a178 => msgpack_test.gDec{A:int(1), B:string("x")}
+container/array/as-struct/struct-ptr	9201a178 => &msgpack_test.gDec{A:int(1), B:string("x")}
+container/array/as-struct/prefilled-ints	9201a178 => error: msgpack: invalid code=a1 decoding int64
+container/array/as-struct/prefilled-array2	9201a178 => error: msgpack: invalid code=a1 decoding int64
+container/array/as-struct/prefilled-map	9201a178 => error: msgpack: unexpected code=92 decoding map length
+container/array/as-struct/prefilled-struct	9201a178 => panic
+container/array/as-struct/prefilled-iface-int	9201a178 => error: msgpack: number of fields in array-encoded struct has changed
+container/array/as-struct/prefilled-iface-ptr	9201a178 => error: msgpack: number of fields in array-encoded struct has changed
+container/str/any	a161 => string("a")
+container/str/ints	a161 => error: msgpack: invalid code=a1 decoding array length
+container/str/array2	a161 => error: msgpack: invalid code=a1 decoding array length
+container/str/array3	a161 => error: msgpack: invalid code=a1 decoding array length
+container/str/array4	a161 => error: msgpack: invalid code=a1 decoding array length
+container/str/strings	a161 => error: msgpack: invalid code=a1 decoding array length
+container/str/anys	a161 => error: msgpack: invalid code=a1 decoding array length
+container/str/bytes3	a161 => [3]uint8(610000)
+container/str/map-string-int	a161 => error: msgpack: unexpected code=a1 decoding map length
+container/str/map-string-any	a161 => error: msgpack: unexpected code=a1 decoding map length
+container/str/map-int-int	a161 => error: msgpack: unexpected code=a1 decoding map length
+container/str/map-any-any	a161 => error: msgpack: unexpected code=a1 decoding map length
+container/str/struct	a161 => error: msgpack: unexpected code=a1 decoding map length
+container/str/struct-ptr	a161 => error: msgpack: unexpected code=a1 decoding map length
+container/str/prefilled-ints	a161 => error: msgpack: invalid code=a1 decoding array length
+container/str/prefilled-array2	a161 => error: msgpack: invalid code=a1 decoding array length
+container/str/prefilled-map	a161 => error: msgpack: unexpected code=a1 decoding map length
+container/str/prefilled-struct	a161 => error: msgpack: unexpected code=a1 decoding map length
+container/str/prefilled-iface-int	a161 => error: msgpack: unexpected code=a1 decoding map length
+container/str/prefilled-iface-ptr	a161 => error: msgpack: unexpected code=a1 decoding map length
+time/nil/any	c0 => nil
+time/nil/time	c0 => error: msgpack: invalid code=c0 decoding ext len
+time/nil/time-ptr	c0 => *time.Time(nil)
+time/nil/int64	c0 => int64(0)
+time/nil/struct-time	c0 => msgpack_test.gTimeField{T:time(0001-01-01T00:00:00Z UTC)}
+time/nil/map-string-int	c0 => map[string]int(nil)
+time/ts32/1/any	d6ff00000001 => time(1970-01-01T00:00:01Z Local)
+time/ts32/1/time	d6ff00000001 => time(1970-01-01T00:00:01Z Local)
+time/ts32/1/time-ptr	d6ff00000001 => &time(1970-01-01T00:00:01Z Local)
+time/ts32/1/int64	d6ff00000001 => error: msgpack: invalid code=d6 decoding int64
+time/ts32/1/struct-time	d6ff00000001 => error: msgpack: unexpected code=d6 decoding map length
+time/ts32/1/map-string-int	d6ff00000001 => error: msgpack: unexpected code=0 decoding map length
+time/ts64/1s1ns/any	d7ff0000000400000001 => time(1970-01-01T00:00:01.000000001Z Local)
+time/ts64/1s1ns/time	d7ff0000000400000001 => time(1970-01-01T00:00:01.000000001Z Local)
+time/ts64/1s1ns/time-ptr	d7ff0000000400000001 => &time(1970-01-01T00:00:01.000000001Z Local)
+time/ts64/1s1ns/int64	d7ff0000000400000001 => error: msgpack: invalid code=d7 decoding int64
+time/ts64/1s1ns/struct-time	d7ff0000000400000001 => error: msgpack: unexpected code=d7 decoding map length
+time/ts64/1s1ns/map-string-int	d7ff0000000400000001 => error: msgpack: unexpected code=0 decoding map length
+time/ts64/nsec-overflow/any	d7fffffffffc00000000 => time(1970-01-01T00:00:01.073741823Z Local)
+time/ts64/nsec-overflow/time	d7fffffffffc00000000 => time(1970-01-01T00:00:01.073741823Z Local)
+time/ts64/nsec-overflow/time-ptr	d7fffffffffc00000000 => &time(1970-01-01T00:00:01.073741823Z Local)
+time/ts64/nsec-overflow/int64	d7fffffffffc00000000 => error: msgpack: invalid code=d7 decoding int64
+time/ts64/nsec-overflow/struct-time	d7fffffffffc00000000 => error: msgpack: unexpected code=d7 decoding map length
+time/ts64/nsec-overflow/map-string-int	d7fffffffffc00000000 => error: msgpack: unexpected code=ff decoding map length
+time/ts96/-1/any	c70cff00000000ffffffffffffffff => time(1969-12-31T23:59:59Z Local)
+time/ts96/-1/time	c70cff00000000ffffffffffffffff => time(1969-12-31T23:59:59Z Local)
+time/ts96/-1/time-ptr	c70cff00000000ffffffffffffffff => &time(1969-12-31T23:59:59Z Local)
+time/ts96/-1/int64	c70cff00000000ffffffffffffffff => error: msgpack: invalid code=c7 decoding int64
+time/ts96/-1/struct-time	c70cff00000000ffffffffffffffff => error: msgpack: unexpected code=c7 decoding map length
+time/ts96/-1/map-string-int	c70cff00000000ffffffffffffffff => error: msgpack: unexpected code=0 decoding map length
+time/ts96/short/any	c708ff0000000000000001 => time(1970-01-01T00:00:01Z Local)
+time/ts96/short/time	c708ff0000000000000001 => time(1970-01-01T00:00:01Z Local)
+time/ts96/short/time-ptr	c708ff0000000000000001 => &time(1970-01-01T00:00:01Z Local)
+time/ts96/short/int64	c708ff0000000000000001 => error: msgpack: invalid code=c7 decoding int64
+time/ts96/short/struct-time	c708ff0000000000000001 => error: msgpack: unexpected code=c7 decoding map length
+time/ts96/short/map-string-int	c708ff0000000000000001 => error: msgpack: unexpected code=0 decoding map length
+time/ext/unknown-fixext1/any	d40501 => error: msgpack: unknown ext id=5
+time/ext/unknown-fixext1/time	d40501 => error: msgpack: invalid time ext id=5
+time/ext/unknown-fixext1/time-ptr	d40501 => error: msgpack: got ext type=5, wanted -1
+time/ext/unknown-fixext1/int64	d40501 => error: msgpack: invalid code=d4 decoding int64
+time/ext/unknown-fixext1/struct-time	d40501 => error: msgpack: unexpected code=d4 decoding map length
+time/ext/unknown-fixext1/map-string-int	d40501 => error: msgpack: unexpected code=1 decoding map length
+time/ext/unknown-ext8/any	c702050102 => error: msgpack: unknown ext id=5
+time/ext/unknown-ext8/time	c702050102 => error: msgpack: invalid time ext id=5
+time/ext/unknown-ext8/time-ptr	c702050102 => error: msgpack: got ext type=5, wanted -1
+time/ext/unknown-ext8/int64	c702050102 => error: msgpack: invalid code=c7 decoding int64
+time/ext/unknown-ext8/struct-time	c702050102 => error: msgpack: unexpected code=c7 decoding map length
+time/ext/unknown-ext8/map-string-int	c702050102 => error: msgpack: unexpected code=1 decoding map length
+time/ext/before-map/any	c7010581a16101 => error: msgpack: unknown ext id=5
+time/ext/before-map/time	c7010581a16101 => error: msgpack: invalid time ext id=5
+time/ext/before-map/time-ptr	c7010581a16101 => error: msgpack: got ext type=5, wanted -1
+time/ext/before-map/int64	c7010581a16101 => error: msgpack: invalid code=c7 decoding int64
+time/ext/before-map/struct-time	c7010581a16101 => error: msgpack: unexpected code=c7 decoding map length
+time/ext/before-map/map-string-int	c7010581a16101 => map[string]int{string("a"): int(1)}
+time/map/T-nil/any	81a154c0 => map[string]interface {}{string("T"): nil}
+time/map/T-nil/time	81a154c0 => error: msgpack: invalid code=81 decoding ext len
+time/map/T-nil/time-ptr	81a154c0 => error: msgpack: invalid code=81 decoding ext len
+time/map/T-nil/int64	81a154c0 => error: msgpack: invalid code=81 decoding int64
+time/map/T-nil/struct-time	81a154c0 => panic
+time/map/T-nil/map-string-int	81a154c0 => map[string]int{string("T"): int(0)}
+time/map/T-ts32/any	81a154d6ff00000001 => map[string]interface {}{string("T"): time(1970-01-01T00:00:01Z Local)}
+time/map/T-ts32/time	81a154d6ff00000001 => error: msgpack: invalid code=81 decoding ext len
+time/map/T-ts32/time-ptr	81a154d6ff00000001 => error: msgpack: invalid code=81 decoding ext len
+time/map/T-ts32/int64	81a154d6ff00000001 => error: msgpack: invalid code=81 decoding int64
+time/map/T-ts32/struct-time	81a154d6ff00000001 => msgpack_test.gTimeField{T:time(1970-01-01T00:00:01Z Local)}
+time/map/T-ts32/map-string-int	81a154d6ff00000001 => error: msgpack: invalid code=d6 decoding int64
+time/int/any	01 => int8(1)
+time/int/time	01 => error: msgpack: invalid code=1 decoding ext len
+time/int/time-ptr	01 => error: msgpack: invalid code=1 decoding ext len
+time/int/int64	01 => int64(1)
+time/int/struct-time	01 => error: msgpack: unexpected code=1 decoding map length
+time/int/map-string-int	01 => error: msgpack: unexpected code=1 decoding map length
+malformed/empty/any	 => error: EOF
+malformed/empty/int32	 => error: EOF
+malformed/empty/string	 => error: EOF
+malformed/empty/bytes	 => error: EOF
+malformed/empty/ints	 => error: EOF
+malformed/empty/map-string-int	 => error: EOF
+malformed/empty/struct	 => error: EOF
+malformed/empty/raw	 => error: EOF
+malformed/invalid-code/any	c1 => error: msgpack: unknown code c1 decoding interface{}
+malformed/invalid-code/int32	c1 => error: msgpack: invalid code=c1 decoding int64
+malformed/invalid-code/string	c1 => error: msgpack: invalid code=c1 decoding string/bytes length
+malformed/invalid-code/bytes	c1 => error: msgpack: invalid code=c1 decoding string/bytes length
+malformed/invalid-code/ints	c1 => error: msgpack: invalid code=c1 decoding array length
+malformed/invalid-code/map-string-int	c1 => error: msgpack: unexpected code=c1 decoding map length
+malformed/invalid-code/struct	c1 => error: msgpack: unexpected code=c1 decoding map length
+malformed/invalid-code/raw	c1 => error: msgpack: unknown code c1
+malformed/trailing/any	0102 => int8(1)
+malformed/trailing/int32	0102 => int32(1)
+malformed/trailing/string	0102 => error: msgpack: invalid code=1 decoding string/bytes length
+malformed/trailing/bytes	0102 => error: msgpack: invalid code=1 decoding string/bytes length
+malformed/trailing/ints	0102 => error: msgpack: invalid code=1 decoding array length
+malformed/trailing/map-string-int	0102 => error: msgpack: unexpected code=1 decoding map length
+malformed/trailing/struct	0102 => error: msgpack: unexpected code=1 decoding map length
+malformed/trailing/raw	0102 => msgpack.RawMessage(01)
+malformed/str/truncated/any	a561 => error: unexpected EOF
+malformed/str/truncated/int32	a561 => error: msgpack: invalid code=a5 decoding int64
+malformed/str/truncated/string	a561 => error: unexpected EOF
+malformed/str/truncated/bytes	a561 => error: unexpected EOF
+malformed/str/truncated/ints	a561 => error: msgpack: invalid code=a5 decoding array length
+malformed/str/truncated/map-string-int	a561 => error: msgpack: unexpected code=a5 decoding map length
+malformed/str/truncated/struct	a561 => error: msgpack: unexpected code=a5 decoding map length
+malformed/str/truncated/raw	a561 => error: unexpected EOF
+malformed/str16/overclaim/any	daffff61 => error: unexpected EOF
+malformed/str16/overclaim/int32	daffff61 => error: msgpack: invalid code=da decoding int64
+malformed/str16/overclaim/string	daffff61 => error: unexpected EOF
+malformed/str16/overclaim/bytes	daffff61 => error: unexpected EOF
+malformed/str16/overclaim/ints	daffff61 => error: msgpack: invalid code=da decoding array length
+malformed/str16/overclaim/map-string-int	daffff61 => error: msgpack: unexpected code=da decoding map length
+malformed/str16/overclaim/struct	daffff61 => error: msgpack: unexpected code=da decoding map length
+malformed/str16/overclaim/raw	daffff61 => error: unexpected EOF
+malformed/bin8/truncated/any	c40a01 => error: unexpected EOF
+malformed/bin8/truncated/int32	c40a01 => error: msgpack: invalid code=c4 decoding int64
+malformed/bin8/truncated/string	c40a01 => error: unexpected EOF
+malformed/bin8/truncated/bytes	c40a01 => error: unexpected EOF
+malformed/bin8/truncated/ints	c40a01 => error: msgpack: invalid code=c4 decoding array length
+malformed/bin8/truncated/map-string-int	c40a01 => error: msgpack: unexpected code=c4 decoding map length
+malformed/bin8/truncated/struct	c40a01 => error: msgpack: unexpected code=c4 decoding map length
+malformed/bin8/truncated/raw	c40a01 => error: unexpected EOF
+malformed/bin16/overclaim/any	c5ffff01 => error: unexpected EOF
+malformed/bin16/overclaim/int32	c5ffff01 => error: msgpack: invalid code=c5 decoding int64
+malformed/bin16/overclaim/string	c5ffff01 => error: unexpected EOF
+malformed/bin16/overclaim/bytes	c5ffff01 => error: unexpected EOF
+malformed/bin16/overclaim/ints	c5ffff01 => error: msgpack: invalid code=c5 decoding array length
+malformed/bin16/overclaim/map-string-int	c5ffff01 => error: msgpack: unexpected code=c5 decoding map length
+malformed/bin16/overclaim/struct	c5ffff01 => error: msgpack: unexpected code=c5 decoding map length
+malformed/bin16/overclaim/raw	c5ffff01 => error: unexpected EOF
+malformed/array/truncated/any	9301 => error: EOF
+malformed/array/truncated/int32	9301 => error: msgpack: invalid code=93 decoding int64
+malformed/array/truncated/string	9301 => error: msgpack: invalid code=93 decoding string/bytes length
+malformed/array/truncated/bytes	9301 => error: msgpack: invalid code=93 decoding string/bytes length
+malformed/array/truncated/ints	9301 => error: EOF
+malformed/array/truncated/map-string-int	9301 => error: msgpack: unexpected code=93 decoding map length
+malformed/array/truncated/struct	9301 => error: msgpack: number of fields in array-encoded struct has changed
+malformed/array/truncated/raw	9301 => error: EOF
+malformed/array16/overclaim/any	dcffff01 => error: EOF
+malformed/array16/overclaim/int32	dcffff01 => error: msgpack: invalid code=dc decoding int64
+malformed/array16/overclaim/string	dcffff01 => error: msgpack: invalid code=dc decoding string/bytes length
+malformed/array16/overclaim/bytes	dcffff01 => error: msgpack: invalid code=dc decoding string/bytes length
+malformed/array16/overclaim/ints	dcffff01 => error: EOF
+malformed/array16/overclaim/map-string-int	dcffff01 => error: msgpack: unexpected code=dc decoding map length
+malformed/array16/overclaim/struct	dcffff01 => error: msgpack: number of fields in array-encoded struct has changed
+malformed/array16/overclaim/raw	dcffff01 => error: EOF
+malformed/map/truncated/any	82a16101 => error: EOF
+malformed/map/truncated/int32	82a16101 => error: msgpack: invalid code=82 decoding int64
+malformed/map/truncated/string	82a16101 => error: msgpack: invalid code=82 decoding string/bytes length
+malformed/map/truncated/bytes	82a16101 => error: msgpack: invalid code=82 decoding string/bytes length
+malformed/map/truncated/ints	82a16101 => error: msgpack: invalid code=82 decoding array length
+malformed/map/truncated/map-string-int	82a16101 => error: EOF
+malformed/map/truncated/struct	82a16101 => error: EOF
+malformed/map/truncated/raw	82a16101 => error: EOF
+malformed/map16/overclaim/any	deffffa16101 => error: EOF
+malformed/map16/overclaim/int32	deffffa16101 => error: msgpack: invalid code=de decoding int64
+malformed/map16/overclaim/string	deffffa16101 => error: msgpack: invalid code=de decoding string/bytes length
+malformed/map16/overclaim/bytes	deffffa16101 => error: msgpack: invalid code=de decoding string/bytes length
+malformed/map16/overclaim/ints	deffffa16101 => error: msgpack: invalid code=de decoding array length
+malformed/map16/overclaim/map-string-int	deffffa16101 => error: EOF
+malformed/map16/overclaim/struct	deffffa16101 => error: EOF
+malformed/map16/overclaim/raw	deffffa16101 => error: EOF
+malformed/int16/truncated/any	d100 => error: unexpected EOF
+malformed/int16/truncated/int32	d100 => error: unexpected EOF
+malformed/int16/truncated/string	d100 => error: msgpack: invalid code=d1 decoding string/bytes length
+malformed/int16/truncated/bytes	d100 => error: msgpack: invalid code=d1 decoding string/bytes length
+malformed/int16/truncated/ints	d100 => error: msgpack: invalid code=d1 decoding array length
+malformed/int16/truncated/map-string-int	d100 => error: msgpack: unexpected code=d1 decoding map length
+malformed/int16/truncated/struct	d100 => error: msgpack: unexpected code=d1 decoding map length
+malformed/int16/truncated/raw	d100 => error: unexpected EOF
+malformed/float64/truncated/any	cb00 => error: unexpected EOF
+malformed/float64/truncated/int32	cb00 => error: msgpack: invalid code=cb decoding int64
+malformed/float64/truncated/string	cb00 => error: msgpack: invalid code=cb decoding string/bytes length
+malformed/float64/truncated/bytes	cb00 => error: msgpack: invalid code=cb decoding string/bytes length
+malformed/float64/truncated/ints	cb00 => error: msgpack: invalid code=cb decoding array length
+malformed/float64/truncated/map-string-int	cb00 => error: msgpack: unexpected code=cb decoding map length
+malformed/float64/truncated/struct	cb00 => error: msgpack: unexpected code=cb decoding map length
+malformed/float64/truncated/raw	cb00 => error: unexpected EOF
+malformed/ext8/truncated/any	c70a0501 => error: msgpack: unknown ext id=5
+malformed/ext8/truncated/int32	c70a0501 => error: msgpack: invalid code=c7 decoding int64
+malformed/ext8/truncated/string	c70a0501 => error: msgpack: invalid code=c7 decoding string/bytes length
+malformed/ext8/truncated/bytes	c70a0501 => error: msgpack: invalid code=c7 decoding string/bytes length
+malformed/ext8/truncated/ints	c70a0501 => error: msgpack: invalid code=c7 decoding array length
+malformed/ext8/truncated/map-string-int	c70a0501 => error: msgpack: unexpected code=1 decoding map length
+malformed/ext8/truncated/struct	c70a0501 => error: msgpack: unexpected code=c7 decoding map length
+malformed/ext8/truncated/raw	c70a0501 => error: unexpected EOF
+malformed/nested/depth100/any	9191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919101 => []interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{int8(1)}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}
+malformed/nested/depth100/int32	9191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919101 => error: msgpack: invalid code=91 decoding int64
+malformed/nested/depth100/string	9191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919101 => error: msgpack: invalid code=91 decoding string/bytes length
+malformed/nested/depth100/bytes	9191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919101 => error: msgpack: invalid code=91 decoding string/bytes length
+malformed/nested/depth100/ints	9191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919101 => error: msgpack: invalid code=91 decoding int64
+malformed/nested/depth100/map-string-int	9191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919101 => error: msgpack: unexpected code=91 decoding map length
+malformed/nested/depth100/struct	9191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919101 => error: msgpack: number of fields in array-encoded struct has changed
+malformed/nested/depth100/raw	9191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919101 => msgpack.RawMessage(9191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919101)
+type/text/bin	c407543a68656c6c6f => msgpack_test.gText{S:string("hello")}
+type/text/str	a7543a68656c6c6f => msgpack_test.gText{S:string("hello")}
+type/uuid/bin16	c410dead00000000000000000000000000ef => msgpack_test.gUUID(dead00000000000000000000000000ef)
+type/uuid/bin3	c403010203 => error: gUUID: 3 bytes
+type/uuid/nil	c0 => msgpack_test.gUUID(00000000000000000000000000000000)
+type/uuid/str16	d91030313233343536373839616263646566 => msgpack_test.gUUID(30313233343536373839616263646566)
+type/custom/str	a8637573746f6d3a37 => msgpack_test.gCustom{N:int(7)}
+type/custom/ptr	a8637573746f6d3a37 => &msgpack_test.gCustom{N:int(7)}
+type/custom/nil	c0 => msgpack_test.gCustom{N:int(0)}
+type/marshaler/array	920303 => msgpack_test.gMarshaler{N:int(3)}
+type/marshaler/nil	c0 => msgpack_test.gMarshaler{N:int(0)}
+type/raw/array	93010203 => msgpack.RawMessage(93010203)
+type/raw/nil	c0 => msgpack.RawMessage(nil)
+type/tags/renamed	83a17201a56f7468657202a5506c61696e03 => msgpack_test.gTags{Renamed:int(1), Skipped:int(0), Aliased:int(2), Plain:int(3)}
+type/tags/skipped	81a7536b697070656401 => msgpack_test.gTags{Renamed:int(0), Skipped:int(0), Aliased:int(0), Plain:int(0)}
+type/embedded/flat	84a14101a142a162a143c3a15802 => msgpack_test.gEmbedded{gBasic:msgpack_test.gBasic{A:int(1), B:string("b"), C:bool(true)}, X:int(2)}
+type/embedded-ptr/flat	83a2453101a24532a165a15802 => msgpack_test.gEmbeddedPtr{GEmb:&msgpack_test.GEmb{E1:int(1), E2:string("e")}, X:int(2)}
+type/embedded-ptr/nils	83a24531c0a24532c0a15802 => msgpack_test.gEmbeddedPtr{GEmb:&msgpack_test.GEmb{E1:int(0), E2:string("")}, X:int(2)}
+type/noinline/nested	82a447456d6282a2453101a24532a0a15802 => msgpack_test.gNoInline{GEmb:msgpack_test.GEmb{E1:int(1), E2:string("")}, X:int(2)}
+type/as-array/array	9201a162 => msgpack_test.gAsArray{A:int(1), B:string("b")}
+type/as-array/map	82a14101a142a162 => msgpack_test.gAsArray{A:int(1), B:string("b")}
+type/as-array/short	9101 => error: msgpack: number of fields in array-encoded struct has changed
+type/unexported/b	82a14101a16202 => msgpack_test.gUnexported{A:int(1)}
+type/embedded-unexported-ptr	81a15901 => panic
+type/embedded-unexported-int	81a6674d79496e7403 => panic
+type/uintptr	81a15001 => panic
+type/typed/overflow	82a24938cd012ca3553634ff => msgpack_test.gTyped{I8:int8(44), I16:int16(0), I32:int32(0), I64:int64(0), U8:uint8(0), U16:uint16(0), U32:uint32(0), U64:uint64(18446744073709551615), I:int(0), U:uint(0), F32:float32(0), F64:float64(0), Dur:time.Duration(0), Time:time(0001-01-01T00:00:00Z UTC), TP:*time.Time(nil)}
