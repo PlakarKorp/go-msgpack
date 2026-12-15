@@ -728,14 +728,14 @@ container/str/map-string-int	a161 => error: msgpack: unexpected code=a1 decoding
 container/str/map-string-any	a161 => error: msgpack: unexpected code=a1 decoding map length
 container/str/map-int-int	a161 => error: msgpack: unexpected code=a1 decoding map length
 container/str/map-any-any	a161 => error: msgpack: unexpected code=a1 decoding map length
-container/str/struct	a161 => error: msgpack: invalid code=a1 decoding array length
-container/str/struct-ptr	a161 => error: msgpack: invalid code=a1 decoding array length
+container/str/struct	a161 => error: msgpack: unexpected code=a1 decoding map length
+container/str/struct-ptr	a161 => error: msgpack: unexpected code=a1 decoding map length
 container/str/prefilled-ints	a161 => error: msgpack: invalid code=a1 decoding array length
 container/str/prefilled-array2	a161 => error: msgpack: invalid code=a1 decoding array length
 container/str/prefilled-map	a161 => error: msgpack: unexpected code=a1 decoding map length
-container/str/prefilled-struct	a161 => error: msgpack: invalid code=a1 decoding array length
-container/str/prefilled-iface-int	a161 => error: msgpack: invalid code=a1 decoding array length
-container/str/prefilled-iface-ptr	a161 => error: msgpack: invalid code=a1 decoding array length
+container/str/prefilled-struct	a161 => error: msgpack: unexpected code=a1 decoding map length
+container/str/prefilled-iface-int	a161 => error: msgpack: unexpected code=a1 decoding map length
+container/str/prefilled-iface-ptr	a161 => error: msgpack: unexpected code=a1 decoding map length
 time/nil/any	c0 => nil
 time/nil/time	c0 => error: msgpack: invalid code=c0 decoding ext len
 time/nil/time-ptr	c0 => *time.Time(nil)
@@ -746,49 +746,49 @@ time/ts32/1/any	d6ff00000001 => time(1970-01-01T00:00:01Z Local)
 time/ts32/1/time	d6ff00000001 => time(1970-01-01T00:00:01Z Local)
 time/ts32/1/time-ptr	d6ff00000001 => &time(1970-01-01T00:00:01Z Local)
 time/ts32/1/int64	d6ff00000001 => error: msgpack: invalid code=d6 decoding int64
-time/ts32/1/struct-time	d6ff00000001 => error: msgpack: invalid code=d6 decoding array length
+time/ts32/1/struct-time	d6ff00000001 => error: msgpack: unexpected code=d6 decoding map length
 time/ts32/1/map-string-int	d6ff00000001 => error: msgpack: unexpected code=0 decoding map length
 time/ts64/1s1ns/any	d7ff0000000400000001 => time(1970-01-01T00:00:01.000000001Z Local)
 time/ts64/1s1ns/time	d7ff0000000400000001 => time(1970-01-01T00:00:01.000000001Z Local)
 time/ts64/1s1ns/time-ptr	d7ff0000000400000001 => &time(1970-01-01T00:00:01.000000001Z Local)
 time/ts64/1s1ns/int64	d7ff0000000400000001 => error: msgpack: invalid code=d7 decoding int64
-time/ts64/1s1ns/struct-time	d7ff0000000400000001 => error: msgpack: invalid code=d7 decoding array length
+time/ts64/1s1ns/struct-time	d7ff0000000400000001 => error: msgpack: unexpected code=d7 decoding map length
 time/ts64/1s1ns/map-string-int	d7ff0000000400000001 => error: msgpack: unexpected code=0 decoding map length
 time/ts64/nsec-overflow/any	d7fffffffffc00000000 => time(1970-01-01T00:00:01.073741823Z Local)
 time/ts64/nsec-overflow/time	d7fffffffffc00000000 => time(1970-01-01T00:00:01.073741823Z Local)
 time/ts64/nsec-overflow/time-ptr	d7fffffffffc00000000 => &time(1970-01-01T00:00:01.073741823Z Local)
 time/ts64/nsec-overflow/int64	d7fffffffffc00000000 => error: msgpack: invalid code=d7 decoding int64
-time/ts64/nsec-overflow/struct-time	d7fffffffffc00000000 => error: msgpack: invalid code=d7 decoding array length
+time/ts64/nsec-overflow/struct-time	d7fffffffffc00000000 => error: msgpack: unexpected code=d7 decoding map length
 time/ts64/nsec-overflow/map-string-int	d7fffffffffc00000000 => error: msgpack: unexpected code=ff decoding map length
 time/ts96/-1/any	c70cff00000000ffffffffffffffff => time(1969-12-31T23:59:59Z Local)
 time/ts96/-1/time	c70cff00000000ffffffffffffffff => time(1969-12-31T23:59:59Z Local)
 time/ts96/-1/time-ptr	c70cff00000000ffffffffffffffff => &time(1969-12-31T23:59:59Z Local)
 time/ts96/-1/int64	c70cff00000000ffffffffffffffff => error: msgpack: invalid code=c7 decoding int64
-time/ts96/-1/struct-time	c70cff00000000ffffffffffffffff => error: msgpack: invalid code=c7 decoding array length
+time/ts96/-1/struct-time	c70cff00000000ffffffffffffffff => error: msgpack: unexpected code=c7 decoding map length
 time/ts96/-1/map-string-int	c70cff00000000ffffffffffffffff => error: msgpack: unexpected code=0 decoding map length
 time/ts96/short/any	c708ff0000000000000001 => time(1970-01-01T00:00:01Z Local)
 time/ts96/short/time	c708ff0000000000000001 => time(1970-01-01T00:00:01Z Local)
 time/ts96/short/time-ptr	c708ff0000000000000001 => &time(1970-01-01T00:00:01Z Local)
 time/ts96/short/int64	c708ff0000000000000001 => error: msgpack: invalid code=c7 decoding int64
-time/ts96/short/struct-time	c708ff0000000000000001 => error: msgpack: invalid code=c7 decoding array length
+time/ts96/short/struct-time	c708ff0000000000000001 => error: msgpack: unexpected code=c7 decoding map length
 time/ts96/short/map-string-int	c708ff0000000000000001 => error: msgpack: unexpected code=0 decoding map length
 time/ext/unknown-fixext1/any	d40501 => error: msgpack: unknown ext id=5
 time/ext/unknown-fixext1/time	d40501 => error: msgpack: invalid time ext id=5
 time/ext/unknown-fixext1/time-ptr	d40501 => error: msgpack: got ext type=5, wanted -1
 time/ext/unknown-fixext1/int64	d40501 => error: msgpack: invalid code=d4 decoding int64
-time/ext/unknown-fixext1/struct-time	d40501 => error: msgpack: invalid code=d4 decoding array length
+time/ext/unknown-fixext1/struct-time	d40501 => error: msgpack: unexpected code=d4 decoding map length
 time/ext/unknown-fixext1/map-string-int	d40501 => error: msgpack: unexpected code=1 decoding map length
 time/ext/unknown-ext8/any	c702050102 => error: msgpack: unknown ext id=5
 time/ext/unknown-ext8/time	c702050102 => error: msgpack: invalid time ext id=5
 time/ext/unknown-ext8/time-ptr	c702050102 => error: msgpack: got ext type=5, wanted -1
 time/ext/unknown-ext8/int64	c702050102 => error: msgpack: invalid code=c7 decoding int64
-time/ext/unknown-ext8/struct-time	c702050102 => error: msgpack: invalid code=c7 decoding array length
+time/ext/unknown-ext8/struct-time	c702050102 => error: msgpack: unexpected code=c7 decoding map length
 time/ext/unknown-ext8/map-string-int	c702050102 => error: msgpack: unexpected code=1 decoding map length
 time/ext/before-map/any	c7010581a16101 => error: msgpack: unknown ext id=5
 time/ext/before-map/time	c7010581a16101 => error: msgpack: invalid time ext id=5
 time/ext/before-map/time-ptr	c7010581a16101 => error: msgpack: got ext type=5, wanted -1
 time/ext/before-map/int64	c7010581a16101 => error: msgpack: invalid code=c7 decoding int64
-time/ext/before-map/struct-time	c7010581a16101 => error: msgpack: invalid code=c7 decoding array length
+time/ext/before-map/struct-time	c7010581a16101 => error: msgpack: unexpected code=c7 decoding map length
 time/ext/before-map/map-string-int	c7010581a16101 => map[string]int{string("a"): int(1)}
 time/map/T-nil/any	81a154c0 => map[string]interface {}{string("T"): nil}
 time/map/T-nil/time	81a154c0 => error: msgpack: invalid code=81 decoding ext len
@@ -806,7 +806,7 @@ time/int/any	01 => int8(1)
 time/int/time	01 => error: msgpack: invalid code=1 decoding ext len
 time/int/time-ptr	01 => error: msgpack: invalid code=1 decoding ext len
 time/int/int64	01 => int64(1)
-time/int/struct-time	01 => error: msgpack: invalid code=1 decoding array length
+time/int/struct-time	01 => error: msgpack: unexpected code=1 decoding map length
 time/int/map-string-int	01 => error: msgpack: unexpected code=1 decoding map length
 malformed/empty/any	 => error: EOF
 malformed/empty/int32	 => error: EOF
@@ -822,7 +822,7 @@ malformed/invalid-code/string	c1 => error: msgpack: invalid code=c1 decoding str
 malformed/invalid-code/bytes	c1 => error: msgpack: invalid code=c1 decoding string/bytes length
 malformed/invalid-code/ints	c1 => error: msgpack: invalid code=c1 decoding array length
 malformed/invalid-code/map-string-int	c1 => error: msgpack: unexpected code=c1 decoding map length
-malformed/invalid-code/struct	c1 => error: msgpack: invalid code=c1 decoding array length
+malformed/invalid-code/struct	c1 => error: msgpack: unexpected code=c1 decoding map length
 malformed/invalid-code/raw	c1 => error: msgpack: unknown code c1
 malformed/trailing/any	0102 => int8(1)
 malformed/trailing/int32	0102 => int32(1)
@@ -830,7 +830,7 @@ malformed/trailing/string	0102 => error: msgpack: invalid code=1 decoding string
 malformed/trailing/bytes	0102 => error: msgpack: invalid code=1 decoding string/bytes length
 malformed/trailing/ints	0102 => error: msgpack: invalid code=1 decoding array length
 malformed/trailing/map-string-int	0102 => error: msgpack: unexpected code=1 decoding map length
-malformed/trailing/struct	0102 => error: msgpack: invalid code=1 decoding array length
+malformed/trailing/struct	0102 => error: msgpack: unexpected code=1 decoding map length
 malformed/trailing/raw	0102 => msgpack.RawMessage(01)
 malformed/str/truncated/any	a561 => error: unexpected EOF
 malformed/str/truncated/int32	a561 => error: msgpack: invalid code=a5 decoding int64
@@ -838,7 +838,7 @@ malformed/str/truncated/string	a561 => error: unexpected EOF
 malformed/str/truncated/bytes	a561 => error: unexpected EOF
 malformed/str/truncated/ints	a561 => error: msgpack: invalid code=a5 decoding array length
 malformed/str/truncated/map-string-int	a561 => error: msgpack: unexpected code=a5 decoding map length
-malformed/str/truncated/struct	a561 => error: msgpack: invalid code=a5 decoding array length
+malformed/str/truncated/struct	a561 => error: msgpack: unexpected code=a5 decoding map length
 malformed/str/truncated/raw	a561 => error: unexpected EOF
 malformed/str16/overclaim/any	daffff61 => error: unexpected EOF
 malformed/str16/overclaim/int32	daffff61 => error: msgpack: invalid code=da decoding int64
@@ -846,7 +846,7 @@ malformed/str16/overclaim/string	daffff61 => error: unexpected EOF
 malformed/str16/overclaim/bytes	daffff61 => error: unexpected EOF
 malformed/str16/overclaim/ints	daffff61 => error: msgpack: invalid code=da decoding array length
 malformed/str16/overclaim/map-string-int	daffff61 => error: msgpack: unexpected code=da decoding map length
-malformed/str16/overclaim/struct	daffff61 => error: msgpack: invalid code=da decoding array length
+malformed/str16/overclaim/struct	daffff61 => error: msgpack: unexpected code=da decoding map length
 malformed/str16/overclaim/raw	daffff61 => error: unexpected EOF
 malformed/bin8/truncated/any	c40a01 => error: unexpected EOF
 malformed/bin8/truncated/int32	c40a01 => error: msgpack: invalid code=c4 decoding int64
@@ -854,7 +854,7 @@ malformed/bin8/truncated/string	c40a01 => error: unexpected EOF
 malformed/bin8/truncated/bytes	c40a01 => error: unexpected EOF
 malformed/bin8/truncated/ints	c40a01 => error: msgpack: invalid code=c4 decoding array length
 malformed/bin8/truncated/map-string-int	c40a01 => error: msgpack: unexpected code=c4 decoding map length
-malformed/bin8/truncated/struct	c40a01 => error: msgpack: invalid code=c4 decoding array length
+malformed/bin8/truncated/struct	c40a01 => error: msgpack: unexpected code=c4 decoding map length
 malformed/bin8/truncated/raw	c40a01 => error: unexpected EOF
 malformed/bin16/overclaim/any	c5ffff01 => error: unexpected EOF
 malformed/bin16/overclaim/int32	c5ffff01 => error: msgpack: invalid code=c5 decoding int64
@@ -862,7 +862,7 @@ malformed/bin16/overclaim/string	c5ffff01 => error: unexpected EOF
 malformed/bin16/overclaim/bytes	c5ffff01 => error: unexpected EOF
 malformed/bin16/overclaim/ints	c5ffff01 => error: msgpack: invalid code=c5 decoding array length
 malformed/bin16/overclaim/map-string-int	c5ffff01 => error: msgpack: unexpected code=c5 decoding map length
-malformed/bin16/overclaim/struct	c5ffff01 => error: msgpack: invalid code=c5 decoding array length
+malformed/bin16/overclaim/struct	c5ffff01 => error: msgpack: unexpected code=c5 decoding map length
 malformed/bin16/overclaim/raw	c5ffff01 => error: unexpected EOF
 malformed/array/truncated/any	9301 => error: EOF
 malformed/array/truncated/int32	9301 => error: msgpack: invalid code=93 decoding int64
@@ -880,6 +880,14 @@ malformed/array16/overclaim/ints	dcffff01 => error: EOF
 malformed/array16/overclaim/map-string-int	dcffff01 => error: msgpack: unexpected code=dc decoding map length
 malformed/array16/overclaim/struct	dcffff01 => error: msgpack: number of fields in array-encoded struct has changed
 malformed/array16/overclaim/raw	dcffff01 => error: EOF
+malformed/array16/short-header/any	dc00 => error: unexpected EOF
+malformed/array16/short-header/int32	dc00 => error: msgpack: invalid code=dc decoding int64
+malformed/array16/short-header/string	dc00 => error: msgpack: invalid code=dc decoding string/bytes length
+malformed/array16/short-header/bytes	dc00 => error: msgpack: invalid code=dc decoding string/bytes length
+malformed/array16/short-header/ints	dc00 => error: unexpected EOF
+malformed/array16/short-header/map-string-int	dc00 => error: msgpack: unexpected code=dc decoding map length
+malformed/array16/short-header/struct	dc00 => error: unexpected EOF
+malformed/array16/short-header/raw	dc00 => error: unexpected EOF
 malformed/map/truncated/any	82a16101 => error: EOF
 malformed/map/truncated/int32	82a16101 => error: msgpack: invalid code=82 decoding int64
 malformed/map/truncated/string	82a16101 => error: msgpack: invalid code=82 decoding string/bytes length
@@ -896,13 +904,21 @@ malformed/map16/overclaim/ints	deffffa16101 => error: msgpack: invalid code=de d
 malformed/map16/overclaim/map-string-int	deffffa16101 => error: EOF
 malformed/map16/overclaim/struct	deffffa16101 => error: EOF
 malformed/map16/overclaim/raw	deffffa16101 => error: EOF
+malformed/map16/short-header/any	de00 => error: unexpected EOF
+malformed/map16/short-header/int32	de00 => error: msgpack: invalid code=de decoding int64
+malformed/map16/short-header/string	de00 => error: msgpack: invalid code=de decoding string/bytes length
+malformed/map16/short-header/bytes	de00 => error: msgpack: invalid code=de decoding string/bytes length
+malformed/map16/short-header/ints	de00 => error: msgpack: invalid code=de decoding array length
+malformed/map16/short-header/map-string-int	de00 => error: unexpected EOF
+malformed/map16/short-header/struct	de00 => error: unexpected EOF
+malformed/map16/short-header/raw	de00 => error: unexpected EOF
 malformed/int16/truncated/any	d100 => error: unexpected EOF
 malformed/int16/truncated/int32	d100 => error: unexpected EOF
 malformed/int16/truncated/string	d100 => error: msgpack: invalid code=d1 decoding string/bytes length
 malformed/int16/truncated/bytes	d100 => error: msgpack: invalid code=d1 decoding string/bytes length
 malformed/int16/truncated/ints	d100 => error: msgpack: invalid code=d1 decoding array length
 malformed/int16/truncated/map-string-int	d100 => error: msgpack: unexpected code=d1 decoding map length
-malformed/int16/truncated/struct	d100 => error: msgpack: invalid code=d1 decoding array length
+malformed/int16/truncated/struct	d100 => error: msgpack: unexpected code=d1 decoding map length
 malformed/int16/truncated/raw	d100 => error: unexpected EOF
 malformed/float64/truncated/any	cb00 => error: unexpected EOF
 malformed/float64/truncated/int32	cb00 => error: msgpack: invalid code=cb decoding int64
@@ -910,7 +926,7 @@ malformed/float64/truncated/string	cb00 => error: msgpack: invalid code=cb decod
 malformed/float64/truncated/bytes	cb00 => error: msgpack: invalid code=cb decoding string/bytes length
 malformed/float64/truncated/ints	cb00 => error: msgpack: invalid code=cb decoding array length
 malformed/float64/truncated/map-string-int	cb00 => error: msgpack: unexpected code=cb decoding map length
-malformed/float64/truncated/struct	cb00 => error: msgpack: invalid code=cb decoding array length
+malformed/float64/truncated/struct	cb00 => error: msgpack: unexpected code=cb decoding map length
 malformed/float64/truncated/raw	cb00 => error: unexpected EOF
 malformed/ext8/truncated/any	c70a0501 => error: msgpack: unknown ext id=5
 malformed/ext8/truncated/int32	c70a0501 => error: msgpack: invalid code=c7 decoding int64
@@ -918,7 +934,7 @@ malformed/ext8/truncated/string	c70a0501 => error: msgpack: invalid code=c7 deco
 malformed/ext8/truncated/bytes	c70a0501 => error: msgpack: invalid code=c7 decoding string/bytes length
 malformed/ext8/truncated/ints	c70a0501 => error: msgpack: invalid code=c7 decoding array length
 malformed/ext8/truncated/map-string-int	c70a0501 => error: msgpack: unexpected code=1 decoding map length
-malformed/ext8/truncated/struct	c70a0501 => error: msgpack: invalid code=c7 decoding array length
+malformed/ext8/truncated/struct	c70a0501 => error: msgpack: unexpected code=c7 decoding map length
 malformed/ext8/truncated/raw	c70a0501 => error: unexpected EOF
 malformed/nested/depth100/any	9191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919101 => []interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{[]interface {}{int8(1)}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}
 malformed/nested/depth100/int32	9191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919191919101 => error: msgpack: invalid code=91 decoding int64

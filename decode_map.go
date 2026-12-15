@@ -298,6 +298,9 @@ func decodeStructValue(d *Decoder, v reflect.Value) error {
 	if err == nil {
 		return d.decodeStruct(v, n)
 	}
+	if !msgpcode.IsFixedArray(c) && c != msgpcode.Array16 && c != msgpcode.Array32 {
+		return err
+	}
 
 	var err2 error
 	n, err2 = d.arrayLen(c)
