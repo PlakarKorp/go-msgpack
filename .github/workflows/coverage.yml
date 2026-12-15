@@ -41,11 +41,17 @@ jobs:
         echo "test_exit=$status" >> "$GITHUB_OUTPUT"
         exit $status
 
+    # A public repository cannot use the kortex action: fetch the uploader
+    # it serves instead. Failing here is a warning, never a failed build.
     - name: Upload coverage and test results to kortex
       if: ${{ !cancelled() }}
-      uses: PlakarKorp/kortex@26a021606250dd2677e3aceb0914cd233b59c3a5 # v0.17.0
-      with:
-        files: coverage.out junit.xml
+      run: |
+        if ! curl -fsSL --retry 3 https://kortex.plakar.io/dl/kortex-linux-amd64 -o "$RUNNER_TEMP/kortex"; then
+          echo "::warning title=kortex coverage upload::could not fetch the uploader"
+          exit 0
+        fi
+        chmod +x "$RUNNER_TEMP/kortex"
+        "$RUNNER_TEMP/kortex" coverage upload --url https://kortex.plakar.io coverage.out junit.xml
 
     # Surface a genuine test failure now that the results have been uploaded.
     - name: Fail if tests failed
