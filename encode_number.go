@@ -153,11 +153,10 @@ func (e *Encoder) EncodeFloat32(n float32) error {
 
 func (e *Encoder) EncodeFloat64(n float64) error {
 	if e.flags&useCompactFloatsFlag != 0 {
-		// Both NaN and Inf convert to int64(-0x8000000000000000)
-		// If n is NaN then it never compares true with any other value
-		// If n is Inf then it doesn't convert from int64 back to +/-Inf
-		// In both cases the comparison works.
-		if float64(int64(n)) == n {
+		// Converting an out-of-range float to int64 is implementation-defined:
+		// arm64 saturates 2^63 to MaxInt64, which rounds back to 2^63.
+		// The range check also rejects NaN and Inf.
+		if n >= -0x1p63 && n < 0x1p63 && float64(int64(n)) == n {
 			return e.EncodeInt(int64(n))
 		}
 	}
