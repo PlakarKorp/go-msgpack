@@ -483,6 +483,7 @@ func miscCases() []encCase {
 		{name: "struct/embedded-ptr-nil", v: gEmbeddedPtr{X: 2}},
 		{name: "struct/embedded-unexported-ptr", v: gEmbUnexportedPtr{gInner: &gInner{Y: 1}, B: 2}},
 		{name: "struct/embedded-unexported-ptr-nil", v: gEmbUnexportedPtr{B: 2}},
+		{name: "struct/embedded-unexported-int", v: gEmbUnexportedInt{gMyInt: 3, X: 1}},
 		{name: "struct/noinline", v: gNoInline{GEmb: GEmb{E1: 1}, X: 2}},
 		{name: "struct/inline", v: gInline{Inner: GEmb{E1: 1}, X: 2}},
 		{name: "struct/shadow", v: gShadow{GEmb: GEmb{E1: 1, E2: "e"}, E1: "outer"}},
