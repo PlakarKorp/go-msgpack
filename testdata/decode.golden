@@ -737,7 +737,7 @@ container/str/prefilled-struct	a161 => error: msgpack: unexpected code=a1 decodi
 container/str/prefilled-iface-int	a161 => error: msgpack: unexpected code=a1 decoding map length
 container/str/prefilled-iface-ptr	a161 => error: msgpack: unexpected code=a1 decoding map length
 time/nil/any	c0 => nil
-time/nil/time	c0 => error: msgpack: invalid code=c0 decoding ext len
+time/nil/time	c0 => time(0001-01-01T00:00:00Z UTC)
 time/nil/time-ptr	c0 => *time.Time(nil)
 time/nil/int64	c0 => int64(0)
 time/nil/struct-time	c0 => msgpack_test.gTimeField{T:time(0001-01-01T00:00:00Z UTC)}
