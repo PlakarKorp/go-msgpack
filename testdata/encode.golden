@@ -315,6 +315,17 @@ custom	a8637573746f6d3a37
 custom/ptr	a8637573746f6d3a37
 marshaler	920303
 marshaler/ptr	920303
+ptr-recv/text	error: msgpack: Encode(non-addressable msgpack_test.gPtrText)
+ptr-recv/text-ptr	c403543a61
+ptr-recv/binary	error: msgpack: Encode(non-addressable msgpack_test.gPtrBinary)
+ptr-recv/binary-ptr	c4020102
+ptr-recv/custom	error: msgpack: Encode(non-addressable msgpack_test.gPtrCustom)
+ptr-recv/custom-ptr	a8637573746f6d3a37
+ptr-recv/marshaler	error: msgpack: Encode(non-addressable msgpack_test.gPtrMarshaler)
+ptr-recv/marshaler-ptr	920303
+ptr-recv/struct	error: msgpack: Encode(non-addressable msgpack_test.gPtrText)
+ptr-recv/struct-ptr	84a154c403543a61a142c4020000a143a8637573746f6d3a37a14d920000
+ptr-recv/map-value	error: msgpack: Encode(non-addressable msgpack_test.gPtrText)
 rawmessage	93010203
 rawmessage/nil	c0
 error	80
