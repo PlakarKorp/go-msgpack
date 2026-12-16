@@ -9,9 +9,10 @@ on:
 jobs:
   build:
     name: build
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     strategy:
       matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm]
         go-version: [1.26.x, 1.27.x]
         tz: [UTC, Asia/Tokyo]
     env:
@@ -33,6 +34,7 @@ jobs:
         run: go test ./...
 
       - name: Test on 386
+        if: runner.arch == 'X64'
         run: go test ./...
         env:
           GOARCH: '386'
