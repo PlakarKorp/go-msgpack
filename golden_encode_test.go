@@ -352,6 +352,8 @@ func floatCases() []encCase {
 			encCase{name: "float32/" + name, v: float32(f)},
 			encCase{name: "compact/float64/" + name, v: f,
 				opts: func(e *msgpack.Encoder) { e.UseCompactFloats(true) }},
+			encCase{name: "compact/float32/" + name, v: float32(f),
+				opts: func(e *msgpack.Encoder) { e.UseCompactFloats(true) }},
 		)
 	}
 	return cases
