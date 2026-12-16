@@ -122,8 +122,8 @@ scalar/uint64/2^63/int8	cf8000000000000000 => int8(0)
 scalar/uint64/2^63/int64	cf8000000000000000 => int64(-9223372036854775808)
 scalar/uint64/2^63/uint8	cf8000000000000000 => uint8(0)
 scalar/uint64/2^63/uint64	cf8000000000000000 => uint64(9223372036854775808)
-scalar/uint64/2^63/float32	cf8000000000000000 => float32(-9.223372e+18)
-scalar/uint64/2^63/float64	cf8000000000000000 => float64(-9.223372036854776e+18)
+scalar/uint64/2^63/float32	cf8000000000000000 => float32(9.223372e+18)
+scalar/uint64/2^63/float64	cf8000000000000000 => float64(9.223372036854776e+18)
 scalar/uint64/2^63/string	cf8000000000000000 => error: msgpack: invalid code=cf decoding string/bytes length
 scalar/uint64/2^63/bytes	cf8000000000000000 => error: msgpack: invalid code=cf decoding string/bytes length
 scalar/uint64/2^63/duration	cf8000000000000000 => time.Duration(-9223372036854775808)
@@ -135,8 +135,8 @@ scalar/uint64/max/int8	cfffffffffffffffff => int8(-1)
 scalar/uint64/max/int64	cfffffffffffffffff => int64(-1)
 scalar/uint64/max/uint8	cfffffffffffffffff => uint8(255)
 scalar/uint64/max/uint64	cfffffffffffffffff => uint64(18446744073709551615)
-scalar/uint64/max/float32	cfffffffffffffffff => float32(-1)
-scalar/uint64/max/float64	cfffffffffffffffff => float64(-1)
+scalar/uint64/max/float32	cfffffffffffffffff => float32(1.8446744e+19)
+scalar/uint64/max/float64	cfffffffffffffffff => float64(1.8446744073709552e+19)
 scalar/uint64/max/string	cfffffffffffffffff => error: msgpack: invalid code=cf decoding string/bytes length
 scalar/uint64/max/bytes	cfffffffffffffffff => error: msgpack: invalid code=cf decoding string/bytes length
 scalar/uint64/max/duration	cfffffffffffffffff => time.Duration(-1)
