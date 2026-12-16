@@ -990,3 +990,7 @@ type/iface/field-int-over-nil-ptr	81a15607 => msgpack_test.gIface{V:int8(7)}
 type/iface/field-int-over-ptr	81a15607 => msgpack_test.gIface{V:&int(7)}
 type/iface/field-map-over-map	81a15681a16101 => msgpack_test.gIface{V:map[string]interface {}{string("a"): int8(1)}}
 type/iface/field-time-over-time	81a156d6ff00000001 => msgpack_test.gIface{V:time(1970-01-01T00:00:01Z Local)}
+type/iface/stringer-from-str	81a156a178 => error: msgpack: cannot decode string into fmt.Stringer
+type/iface/error-from-int	81a345727201 => error: msgpack: cannot decode int8 into error
+type/iface/error-from-str	81a3457272a3626f6f => msgpack_test.gErr{Err:&errors.errorString{}}
+type/intern/stringer-from-str	81a156a178 => error: msgpack: cannot decode string into fmt.Stringer

@@ -209,9 +209,19 @@ func (d *Decoder) interfaceValue(v reflect.Value) error {
 			}
 		}
 
-		v.Set(reflect.ValueOf(vv))
+		return setInterface(v, reflect.ValueOf(vv))
 	}
 
+	return nil
+}
+
+// setInterface stores x in the interface v, unless x does not implement
+// it, which would make reflect panic.
+func setInterface(v, x reflect.Value) error {
+	if !x.Type().AssignableTo(v.Type()) {
+		return fmt.Errorf("msgpack: cannot decode %s into %s", x.Type(), v.Type())
+	}
+	v.Set(x)
 	return nil
 }
 
