@@ -282,6 +282,10 @@ func (d *Decoder) decodeTypedMapValue(v reflect.Value, n int) error {
 }
 
 func (d *Decoder) skipMap(c byte) error {
+	if err := d.enter(); err != nil {
+		return err
+	}
+	defer d.leave()
 	n, err := d.mapLen(c)
 	if err != nil {
 		return err
@@ -298,6 +302,10 @@ func (d *Decoder) skipMap(c byte) error {
 }
 
 func decodeStructValue(d *Decoder, v reflect.Value) error {
+	if err := d.enter(); err != nil {
+		return err
+	}
+	defer d.leave()
 	c, err := d.readCode()
 	if err != nil {
 		return err

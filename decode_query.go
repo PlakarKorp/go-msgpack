@@ -40,6 +40,10 @@ func (d *Decoder) Query(query string) ([]interface{}, error) {
 }
 
 func (d *Decoder) query(q *queryResult) error {
+	if err := d.enter(); err != nil {
+		return err
+	}
+	defer d.leave()
 	q.nextKey()
 	if q.key == "" {
 		v, err := d.decodeInterfaceCond()
