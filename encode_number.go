@@ -144,7 +144,8 @@ func (e *Encoder) EncodeInt(n int64) error {
 
 func (e *Encoder) EncodeFloat32(n float32) error {
 	if e.flags&useCompactFloatsFlag != 0 {
-		if float32(int64(n)) == n {
+		// See EncodeFloat64 for the range check.
+		if n >= -0x1p63 && n < 0x1p63 && float32(int64(n)) == n {
 			return e.EncodeInt(int64(n))
 		}
 	}
