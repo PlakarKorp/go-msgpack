@@ -155,7 +155,14 @@ func nilAwareDecoder(typ reflect.Type, fn decoderFunc) decoderFunc {
 				return d.decodeNilValue(v)
 			}
 			if v.IsNil() {
-				v.Set(d.newValue(typ.Elem()))
+				// Only a pointer can be allocated: a nil map, slice,
+				// chan or func goes to a value receiver as is.
+				switch typ.Kind() {
+				case reflect.Ptr:
+					v.Set(d.newValue(typ.Elem()))
+				case reflect.Interface:
+					return fmt.Errorf("msgpack: cannot decode into nil %s", typ)
+				}
 			}
 			return fn(d, v)
 		}

@@ -997,3 +997,7 @@ type/intern/stringer-from-str	81a156a178 => error: msgpack: cannot decode string
 type/custom/value-receiver-nil	c0 => msgpack_test.gValCustom{N:int(0)}
 type/time/slice-elem-nil	91c0 => []time.Time{time(0001-01-01T00:00:00Z UTC)}
 type/time/map-key-nil	81c001 => map[time.Time]int{time(0001-01-01T00:00:00Z UTC): int(1)}
+type/value-recv/map	81a16101 => msgpack_test.gValueMap(nil)
+type/value-recv/slice	9101 => msgpack_test.gValueSlice(nil)
+type/decoder-iface/nil	81a14401 => error: msgpack: cannot decode into nil msgpack.CustomDecoder
+type/decoder-iface/set	81a144a8637573746f6d3a37 => msgpack_test.gDecoderIface{D:&msgpack_test.gCustom{N:int(7)}}

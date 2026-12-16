@@ -171,3 +171,27 @@ func TestDecodeCustomPayload(t *testing.T) {
 		t.Fatalf("got %q, wanted %q", payload, wanted)
 	}
 }
+
+// extMap is an ext on a map type, with value receivers.
+type extMap map[string]int
+
+func (extMap) MarshalMsgpack() ([]byte, error) { return []byte{0}, nil }
+func (extMap) UnmarshalMsgpack([]byte) error   { return nil }
+
+func TestExtValueReceiverMap(t *testing.T) {
+	msgpack.RegisterExt(10, extMap(nil))
+	t.Cleanup(func() { msgpack.UnregisterExt(10) })
+
+	b, err := msgpack.Marshal(extMap{"a": 1})
+	require.NoError(t, err)
+
+	t.Run("interface", func(t *testing.T) {
+		var v interface{}
+		require.NoError(t, msgpack.Unmarshal(b, &v))
+		require.IsType(t, extMap(nil), v)
+	})
+	t.Run("typed", func(t *testing.T) {
+		var m extMap
+		require.NoError(t, msgpack.Unmarshal(b, &m))
+	})
+}
