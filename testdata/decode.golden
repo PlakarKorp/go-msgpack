@@ -880,6 +880,14 @@ malformed/array16/overclaim/ints	dcffff01 => error: EOF
 malformed/array16/overclaim/map-string-int	dcffff01 => error: msgpack: unexpected code=dc decoding map length
 malformed/array16/overclaim/struct	dcffff01 => error: msgpack: number of fields in array-encoded struct has changed
 malformed/array16/overclaim/raw	dcffff01 => error: EOF
+malformed/array16/short-header/any	dc00 => error: unexpected EOF
+malformed/array16/short-header/int32	dc00 => error: msgpack: invalid code=dc decoding int64
+malformed/array16/short-header/string	dc00 => error: msgpack: invalid code=dc decoding string/bytes length
+malformed/array16/short-header/bytes	dc00 => error: msgpack: invalid code=dc decoding string/bytes length
+malformed/array16/short-header/ints	dc00 => error: unexpected EOF
+malformed/array16/short-header/map-string-int	dc00 => error: msgpack: unexpected code=dc decoding map length
+malformed/array16/short-header/struct	dc00 => error: unexpected EOF
+malformed/array16/short-header/raw	dc00 => error: unexpected EOF
 malformed/map/truncated/any	82a16101 => error: EOF
 malformed/map/truncated/int32	82a16101 => error: msgpack: invalid code=82 decoding int64
 malformed/map/truncated/string	82a16101 => error: msgpack: invalid code=82 decoding string/bytes length
@@ -896,6 +904,14 @@ malformed/map16/overclaim/ints	deffffa16101 => error: msgpack: invalid code=de d
 malformed/map16/overclaim/map-string-int	deffffa16101 => error: EOF
 malformed/map16/overclaim/struct	deffffa16101 => error: EOF
 malformed/map16/overclaim/raw	deffffa16101 => error: EOF
+malformed/map16/short-header/any	de00 => error: unexpected EOF
+malformed/map16/short-header/int32	de00 => error: msgpack: invalid code=de decoding int64
+malformed/map16/short-header/string	de00 => error: msgpack: invalid code=de decoding string/bytes length
+malformed/map16/short-header/bytes	de00 => error: msgpack: invalid code=de decoding string/bytes length
+malformed/map16/short-header/ints	de00 => error: msgpack: invalid code=de decoding array length
+malformed/map16/short-header/map-string-int	de00 => error: unexpected EOF
+malformed/map16/short-header/struct	de00 => error: unexpected EOF
+malformed/map16/short-header/raw	de00 => error: unexpected EOF
 malformed/int16/truncated/any	d100 => error: unexpected EOF
 malformed/int16/truncated/int32	d100 => error: unexpected EOF
 malformed/int16/truncated/string	d100 => error: msgpack: invalid code=d1 decoding string/bytes length
