@@ -185,7 +185,14 @@ func decodeInterfaceValue(d *Decoder, v reflect.Value) error {
 	if v.IsNil() {
 		return d.interfaceValue(v)
 	}
-	return d.DecodeValue(v.Elem())
+
+	// Decode into a non-nil pointer, as encoding/json does.  Any other
+	// value is not addressable: replace it.
+	elem := v.Elem()
+	if elem.Kind() == reflect.Ptr && !elem.IsNil() {
+		return d.DecodeValue(elem)
+	}
+	return d.interfaceValue(v)
 }
 
 func (d *Decoder) interfaceValue(v reflect.Value) error {

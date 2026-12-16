@@ -413,7 +413,7 @@ container/array16/1-2/struct-ptr	dc00020102 => &msgpack_test.gDec{A:int(1), B:in
 container/array16/1-2/prefilled-ints	dc00020102 => []int{int(1), int(2)}
 container/array16/1-2/prefilled-array2	dc00020102 => [2]int{int(1), int(2)}
 container/array16/1-2/prefilled-map	dc00020102 => error: msgpack: unexpected code=dc decoding map length
-container/array16/1-2/prefilled-struct	dc00020102 => error: msgpack: invalid code=2 decoding string/bytes length
+container/array16/1-2/prefilled-struct	dc00020102 => msgpack_test.gDec{A:int(1), B:int8(2)}
 container/array16/1-2/prefilled-iface-int	dc00020102 => error: msgpack: number of fields in array-encoded struct has changed
 container/array16/1-2/prefilled-iface-ptr	dc00020102 => error: msgpack: number of fields in array-encoded struct has changed
 container/array/nil-1/any	92c001 => []interface {}{nil, int8(1)}
@@ -433,7 +433,7 @@ container/array/nil-1/struct-ptr	92c001 => &msgpack_test.gDec{A:int(0), B:int8(1
 container/array/nil-1/prefilled-ints	92c001 => []int{int(0), int(1)}
 container/array/nil-1/prefilled-array2	92c001 => [2]int{int(0), int(1)}
 container/array/nil-1/prefilled-map	92c001 => error: msgpack: unexpected code=92 decoding map length
-container/array/nil-1/prefilled-struct	92c001 => error: msgpack: invalid code=1 decoding string/bytes length
+container/array/nil-1/prefilled-struct	92c001 => msgpack_test.gDec{A:int(0), B:int8(1)}
 container/array/nil-1/prefilled-iface-int	92c001 => error: msgpack: number of fields in array-encoded struct has changed
 container/array/nil-1/prefilled-iface-ptr	92c001 => error: msgpack: number of fields in array-encoded struct has changed
 container/array/strings/any	92a161a162 => []interface {}{string("a"), string("b")}
@@ -653,7 +653,7 @@ container/map/A1-Bx/struct-ptr	82a14101a142a178 => &msgpack_test.gDec{A:int(1), 
 container/map/A1-Bx/prefilled-ints	82a14101a142a178 => error: msgpack: invalid code=82 decoding array length
 container/map/A1-Bx/prefilled-array2	82a14101a142a178 => error: msgpack: invalid code=82 decoding array length
 container/map/A1-Bx/prefilled-map	82a14101a142a178 => error: msgpack: invalid code=a1 decoding int64
-container/map/A1-Bx/prefilled-struct	82a14101a142a178 => panic
+container/map/A1-Bx/prefilled-struct	82a14101a142a178 => msgpack_test.gDec{A:int(1), B:string("x")}
 container/map/A1-Bx/prefilled-iface-int	82a14101a142a178 => msgpack_test.gIface{V:int(5)}
 container/map/A1-Bx/prefilled-iface-ptr	82a14101a142a178 => msgpack_test.gIface{V:&int(0)}
 container/map/unknown-field/any	82a15a920102a14101 => map[string]interface {}{string("A"): int8(1), string("Z"): []interface {}{int8(1), int8(2)}}
@@ -713,7 +713,7 @@ container/array/as-struct/struct-ptr	9201a178 => &msgpack_test.gDec{A:int(1), B:
 container/array/as-struct/prefilled-ints	9201a178 => error: msgpack: invalid code=a1 decoding int64
 container/array/as-struct/prefilled-array2	9201a178 => error: msgpack: invalid code=a1 decoding int64
 container/array/as-struct/prefilled-map	9201a178 => error: msgpack: unexpected code=92 decoding map length
-container/array/as-struct/prefilled-struct	9201a178 => panic
+container/array/as-struct/prefilled-struct	9201a178 => msgpack_test.gDec{A:int(1), B:string("x")}
 container/array/as-struct/prefilled-iface-int	9201a178 => error: msgpack: number of fields in array-encoded struct has changed
 container/array/as-struct/prefilled-iface-ptr	9201a178 => error: msgpack: number of fields in array-encoded struct has changed
 container/str/any	a161 => string("a")
@@ -985,3 +985,8 @@ type/iface/nil-over-int	c0 => nil
 type/iface/nil-over-ptr	c0 => nil
 type/iface/field-nil-over-int	81a156c0 => msgpack_test.gIface{V:nil}
 type/iface/field-nil-over-ptr	81a156c0 => msgpack_test.gIface{V:nil}
+type/iface/field-int-over-int	81a15607 => msgpack_test.gIface{V:int8(7)}
+type/iface/field-int-over-nil-ptr	81a15607 => msgpack_test.gIface{V:int8(7)}
+type/iface/field-int-over-ptr	81a15607 => msgpack_test.gIface{V:&int(7)}
+type/iface/field-map-over-map	81a15681a16101 => msgpack_test.gIface{V:map[string]interface {}{string("a"): int8(1)}}
+type/iface/field-time-over-time	81a156d6ff00000001 => msgpack_test.gIface{V:time(1970-01-01T00:00:01Z Local)}

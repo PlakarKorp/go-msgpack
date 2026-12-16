@@ -251,6 +251,11 @@ var typeInputs = []struct {
 	{"iface/nil-over-ptr", "c0", prefilled("", func() any { return new(int) })},
 	{"iface/field-nil-over-int", "81a156c0", prefilled("", func() gIface { return gIface{V: 5} })},
 	{"iface/field-nil-over-ptr", "81a156c0", prefilled("", func() gIface { return gIface{V: new(int)} })},
+	{"iface/field-int-over-int", "81a15607", prefilled("", func() gIface { return gIface{V: 5} })},
+	{"iface/field-int-over-nil-ptr", "81a15607", prefilled("", func() gIface { return gIface{V: (*int)(nil)} })},
+	{"iface/field-int-over-ptr", "81a15607", prefilled("", func() gIface { return gIface{V: new(int)} })},
+	{"iface/field-map-over-map", "81a15681a16101", prefilled("", func() gIface { return gIface{V: map[string]any{"z": 9}} })},
+	{"iface/field-time-over-time", "81a156d6ff00000001", prefilled("", func() gIface { return gIface{V: time.Time{}} })},
 }
 
 func decodeHex(t *testing.T, s string) []byte {
