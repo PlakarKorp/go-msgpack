@@ -14,6 +14,8 @@ import (
 )
 
 const (
+	// bytesAllocLimit is not a limit but the chunk a []byte or string
+	// grows by while its data has not arrived yet.
 	bytesAllocLimit = 1 << 20 // 1mb
 	sliceAllocLimit = 1e6     // 1m elements
 	maxMapSize      = 1e6     // 1m elements
