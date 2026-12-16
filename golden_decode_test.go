@@ -231,6 +231,8 @@ var typeInputs = []struct {
 	{"embedded-unexported-ptr", "81a15901", targetOf[gEmbUnexportedPtr]("")},
 	{"embedded-unexported-int", "81a6674d79496e7403", targetOf[gEmbUnexportedInt]("")},
 	{"uintptr", "81a15001", targetOf[gUintptr]("")},
+	{"named-bytes/slice", "c403010203", targetOf[[]gByte]("")},
+	{"named-bytes/array", "c403010203", targetOf[[3]gByte]("")},
 	{"typed/overflow", "82a24938cd012ca3553634ff", targetOf[gTyped]("")},
 	{"iface/nil-over-int", "c0", prefilled("", func() any { return 5 })},
 	{"iface/nil-over-ptr", "c0", prefilled("", func() any { return new(int) })},

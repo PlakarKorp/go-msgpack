@@ -218,6 +218,9 @@ type gTyped struct {
 
 type gMAC [32]byte
 
+// gByte is a named byte without methods.
+type gByte byte
+
 // Shapes of the kloset types stored in repositories.
 type gChunk struct {
 	Version    uint32  `msgpack:"version"`
@@ -424,6 +427,8 @@ func miscCases() []encCase {
 		{name: "bytes/empty", v: []byte{}},
 		{name: "bytes/array4", v: [4]byte{1, 2, 3, 4}},
 		{name: "bytes/array0", v: [0]byte{}},
+		{name: "bytes/named-slice", v: []gByte{1, 2, 3}},
+		{name: "bytes/named-array", v: [3]gByte{1, 2, 3}},
 		{name: "ints/nil", v: []int(nil)},
 		{name: "ints/empty", v: []int{}},
 		{name: "ints/values", v: []int{1, -1, 300}},
