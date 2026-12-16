@@ -68,6 +68,34 @@ func (m *gMarshaler) UnmarshalMsgpack(b []byte) error {
 	return nil
 }
 
+// The gPtr* types implement their encoders on the pointer receiver only.
+type gPtrText struct{ S string }
+
+func (t *gPtrText) MarshalText() ([]byte, error) { return []byte("T:" + t.S), nil }
+
+type gPtrBinary struct{ B [2]byte }
+
+func (b *gPtrBinary) MarshalBinary() ([]byte, error) { return b.B[:], nil }
+
+type gPtrCustom struct{ N int }
+
+func (c *gPtrCustom) EncodeMsgpack(enc *msgpack.Encoder) error {
+	return enc.EncodeString(fmt.Sprintf("custom:%d", c.N))
+}
+
+type gPtrMarshaler struct{ N int }
+
+func (m *gPtrMarshaler) MarshalMsgpack() ([]byte, error) {
+	return msgpack.Marshal([]int{m.N, m.N})
+}
+
+type gPtrRecv struct {
+	T gPtrText
+	B gPtrBinary
+	C gPtrCustom
+	M gPtrMarshaler
+}
+
 type gBasic struct {
 	A int
 	B string
@@ -419,6 +447,17 @@ func miscCases() []encCase {
 		{name: "custom/ptr", v: &gCustom{N: 7}},
 		{name: "marshaler", v: gMarshaler{N: 3}},
 		{name: "marshaler/ptr", v: &gMarshaler{N: 3}},
+		{name: "ptr-recv/text", v: gPtrText{S: "a"}},
+		{name: "ptr-recv/text-ptr", v: &gPtrText{S: "a"}},
+		{name: "ptr-recv/binary", v: gPtrBinary{B: [2]byte{1, 2}}},
+		{name: "ptr-recv/binary-ptr", v: &gPtrBinary{B: [2]byte{1, 2}}},
+		{name: "ptr-recv/custom", v: gPtrCustom{N: 7}},
+		{name: "ptr-recv/custom-ptr", v: &gPtrCustom{N: 7}},
+		{name: "ptr-recv/marshaler", v: gPtrMarshaler{N: 3}},
+		{name: "ptr-recv/marshaler-ptr", v: &gPtrMarshaler{N: 3}},
+		{name: "ptr-recv/struct", v: gPtrRecv{T: gPtrText{S: "a"}, C: gPtrCustom{N: 7}}},
+		{name: "ptr-recv/struct-ptr", v: &gPtrRecv{T: gPtrText{S: "a"}, C: gPtrCustom{N: 7}}},
+		{name: "ptr-recv/map-value", v: map[string]gPtrText{"k": {S: "a"}}},
 		{name: "rawmessage", v: msgpack.RawMessage{0x93, 0x01, 0x02, 0x03}},
 		{name: "rawmessage/nil", v: msgpack.RawMessage(nil)},
 		{name: "error", v: errors.New("boom")},
