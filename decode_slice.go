@@ -48,14 +48,7 @@ func (d *Decoder) arrayLen(c byte) (int, error) {
 		n, err := d.uint16()
 		return int(n), err
 	case msgpcode.Array32:
-		n, err := d.uint32()
-		if err != nil {
-			return 0, err
-		}
-		if int(n) < 0 {
-			return 0, fmt.Errorf("msgpack: array length %d exceeds max int", n)
-		}
-		return int(n), nil
+		return d.uint32Len("array")
 	}
 	return 0, fmt.Errorf("msgpack: invalid code=%x decoding array length", c)
 }

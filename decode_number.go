@@ -51,6 +51,19 @@ func (d *Decoder) uint32() (uint32, error) {
 	return n, nil
 }
 
+// uint32Len reads a 32-bit length, rejecting it if it would overflow an
+// int, as it can on 32-bit platforms.
+func (d *Decoder) uint32Len(what string) (int, error) {
+	n, err := d.uint32()
+	if err != nil {
+		return 0, err
+	}
+	if int(n) < 0 {
+		return 0, fmt.Errorf("msgpack: %s length %d overflows int", what, n)
+	}
+	return int(n), nil
+}
+
 func (d *Decoder) int32() (int32, error) {
 	n, err := d.uint32()
 	return int32(n), err

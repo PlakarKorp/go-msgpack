@@ -171,11 +171,11 @@ func (d *Decoder) decodeInternedString(intern bool) (string, error) {
 		}
 		return d.decodeInternedStringWithLen(int(n), intern)
 	case msgpcode.Str32, msgpcode.Bin32:
-		n, err := d.uint32()
+		n, err := d.uint32Len("string/bytes")
 		if err != nil {
 			return "", err
 		}
-		return d.decodeInternedStringWithLen(int(n), intern)
+		return d.decodeInternedStringWithLen(n, intern)
 	}
 
 	return "", unexpectedCodeError{

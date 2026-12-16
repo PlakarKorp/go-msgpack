@@ -236,8 +236,7 @@ func (d *Decoder) parseExtLen(c byte) (int, error) {
 		n, err := d.uint16()
 		return int(n), err
 	case msgpcode.Ext32:
-		n, err := d.uint32()
-		return int(n), err
+		return d.uint32Len("ext")
 	default:
 		return 0, fmt.Errorf("msgpack: invalid code=%x decoding ext len", c)
 	}
@@ -271,7 +270,11 @@ func (d *Decoder) skipExt(c byte) error {
 	if err != nil {
 		return err
 	}
-	return d.skipN(n + 1)
+	// Skip the ext type, then the data: n+1 could overflow an int.
+	if _, err := d.readCode(); err != nil {
+		return err
+	}
+	return d.skipN(n)
 }
 
 func (d *Decoder) skipExtHeader(c byte) error {
