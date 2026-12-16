@@ -646,18 +646,37 @@ func (d *Decoder) readN(n int) ([]byte, error) {
 	return d.buf, nil
 }
 
+// readNInto reads n bytes into b, a slice handed to the caller.  n comes
+// from the input, so it is trusted only when the reader shows that many
+// bytes are left; otherwise b grows as the data arrives.
+func (d *Decoder) readNInto(b []byte, n int) ([]byte, error) {
+	if rem, ok := d.remainingLen(); ok {
+		if n > rem {
+			// What io.ReadFull would return, without allocating n.
+			if rem == 0 && n > 0 {
+				return b, io.EOF
+			}
+			return b, io.ErrUnexpectedEOF
+		}
+		return readN(d.r, b, n)
+	}
+	if d.flags&disableAllocLimitFlag != 0 {
+		return readN(d.r, b, n)
+	}
+	return readNGrow(d.r, b, n)
+}
+
 func readN(r io.Reader, b []byte, n int) ([]byte, error) {
 	if b == nil {
 		if n == 0 {
 			return make([]byte, 0), nil
 		}
-		b = make([]byte, 0, n)
-	}
-
-	if n > cap(b) {
-		b = append(b, make([]byte, n-len(b))...)
+		b = make([]byte, n)
 	} else if n <= cap(b) {
 		b = b[:n]
+	} else {
+		// io.ReadFull overwrites all of b: no need to copy the old bytes.
+		b = make([]byte, n)
 	}
 
 	_, err := io.ReadFull(r, b)
@@ -684,22 +703,31 @@ func readNGrow(r io.Reader, b []byte, n int) ([]byte, error) {
 		_, err := io.ReadFull(r, b)
 		return b, err
 	}
+	// Fill the capacity we have, then grow to twice what was read, or
+	// by bytesAllocLimit if that is more, but never past n: allocation
+	// stays within max(read, bytesAllocLimit) of the data received.
 	b = b[:cap(b)]
-
-	var pos int
-	for {
-		alloc := min(n-len(b), bytesAllocLimit)
-		b = append(b, make([]byte, alloc)...)
-
-		_, err := io.ReadFull(r, b[pos:])
-		if err != nil {
+	pos := len(b)
+	if pos > 0 {
+		if _, err := io.ReadFull(r, b); err != nil {
 			return b, err
 		}
-
-		if len(b) == n {
-			break
+	}
+	for pos < n {
+		size := pos + bytesAllocLimit
+		if 2*pos > size {
+			size = 2 * pos
 		}
-		pos = len(b)
+		size = min(size, n)
+
+		nb := make([]byte, size)
+		copy(nb, b[:pos])
+		b = nb
+
+		if _, err := io.ReadFull(r, b[pos:]); err != nil {
+			return b, err
+		}
+		pos = size
 	}
 
 	return b, nil
