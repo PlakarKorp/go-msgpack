@@ -971,3 +971,7 @@ type/embedded-unexported-ptr	81a15901 => panic
 type/embedded-unexported-int	81a6674d79496e7403 => panic
 type/uintptr	81a15001 => panic
 type/typed/overflow	82a24938cd012ca3553634ff => msgpack_test.gTyped{I8:int8(44), I16:int16(0), I32:int32(0), I64:int64(0), U8:uint8(0), U16:uint16(0), U32:uint32(0), U64:uint64(18446744073709551615), I:int(0), U:uint(0), F32:float32(0), F64:float64(0), Dur:time.Duration(0), Time:time(0001-01-01T00:00:00Z UTC), TP:*time.Time(nil)}
+type/iface/nil-over-int	c0 => error: msgpack: Decode(non-pointer int)
+type/iface/nil-over-ptr	c0 => panic
+type/iface/field-nil-over-int	81a156c0 => panic
+type/iface/field-nil-over-ptr	81a156c0 => panic
