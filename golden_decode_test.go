@@ -232,6 +232,10 @@ var typeInputs = []struct {
 	{"embedded-unexported-int", "81a6674d79496e7403", targetOf[gEmbUnexportedInt]("")},
 	{"uintptr", "81a15001", targetOf[gUintptr]("")},
 	{"typed/overflow", "82a24938cd012ca3553634ff", targetOf[gTyped]("")},
+	{"iface/nil-over-int", "c0", prefilled("", func() any { return 5 })},
+	{"iface/nil-over-ptr", "c0", prefilled("", func() any { return new(int) })},
+	{"iface/field-nil-over-int", "81a156c0", prefilled("", func() gIface { return gIface{V: 5} })},
+	{"iface/field-nil-over-ptr", "81a156c0", prefilled("", func() gIface { return gIface{V: new(int)} })},
 }
 
 func decodeHex(t *testing.T, s string) []byte {
