@@ -302,10 +302,9 @@ func decodeStructValue(d *Decoder, v reflect.Value) error {
 		return err
 	}
 
-	var err2 error
-	n, err2 = d.arrayLen(c)
-	if err2 != nil {
-		return err2
+	n, err = d.arrayLen(c)
+	if err != nil {
+		return err
 	}
 
 	if n <= 0 {
