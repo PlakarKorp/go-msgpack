@@ -80,6 +80,11 @@ func (d *Decoder) DecodeTime() (time.Time, error) {
 		return time.Time{}, err
 	}
 
+	// Like the other scalars, and like a time.Time field.
+	if c == msgpcode.Nil {
+		return time.Time{}, nil
+	}
+
 	// Legacy format.
 	if c == msgpcode.FixedArrayLow|2 {
 		sec, err := d.DecodeInt64()

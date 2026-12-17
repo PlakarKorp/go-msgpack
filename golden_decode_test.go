@@ -46,6 +46,11 @@ type gInternStringer struct {
 	V fmt.Stringer `msgpack:",intern"`
 }
 
+// gValCustom decodes with a value receiver: its kind is not nilable.
+type gValCustom struct{ N int }
+
+func (gValCustom) DecodeMsgpack(*msgpack.Decoder) error { return nil }
+
 type target struct {
 	name string
 	new  func() any
@@ -267,6 +272,9 @@ var typeInputs = []struct {
 	{"iface/error-from-int", "81a345727201", targetOf[gErr]("")},
 	{"iface/error-from-str", "81a3457272a3626f6f", targetOf[gErr]("")},
 	{"intern/stringer-from-str", "81a156a178", targetOf[gInternStringer]("")},
+	{"custom/value-receiver-nil", "c0", prefilled("", func() gValCustom { return gValCustom{N: 1} })},
+	{"time/slice-elem-nil", "91c0", targetOf[[]time.Time]("")},
+	{"time/map-key-nil", "81c001", targetOf[map[time.Time]int]("")},
 }
 
 func decodeHex(t *testing.T, s string) []byte {

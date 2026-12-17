@@ -737,7 +737,7 @@ container/str/prefilled-struct	a161 => error: msgpack: unexpected code=a1 decodi
 container/str/prefilled-iface-int	a161 => error: msgpack: unexpected code=a1 decoding map length
 container/str/prefilled-iface-ptr	a161 => error: msgpack: unexpected code=a1 decoding map length
 time/nil/any	c0 => nil
-time/nil/time	c0 => error: msgpack: invalid code=c0 decoding ext len
+time/nil/time	c0 => time(0001-01-01T00:00:00Z UTC)
 time/nil/time-ptr	c0 => *time.Time(nil)
 time/nil/int64	c0 => int64(0)
 time/nil/struct-time	c0 => msgpack_test.gTimeField{T:time(0001-01-01T00:00:00Z UTC)}
@@ -794,7 +794,7 @@ time/map/T-nil/any	81a154c0 => map[string]interface {}{string("T"): nil}
 time/map/T-nil/time	81a154c0 => error: msgpack: invalid code=81 decoding ext len
 time/map/T-nil/time-ptr	81a154c0 => error: msgpack: invalid code=81 decoding ext len
 time/map/T-nil/int64	81a154c0 => error: msgpack: invalid code=81 decoding int64
-time/map/T-nil/struct-time	81a154c0 => panic
+time/map/T-nil/struct-time	81a154c0 => msgpack_test.gTimeField{T:time(0001-01-01T00:00:00Z UTC)}
 time/map/T-nil/map-string-int	81a154c0 => map[string]int{string("T"): int(0)}
 time/map/T-ts32/any	81a154d6ff00000001 => map[string]interface {}{string("T"): time(1970-01-01T00:00:01Z Local)}
 time/map/T-ts32/time	81a154d6ff00000001 => error: msgpack: invalid code=81 decoding ext len
@@ -994,3 +994,6 @@ type/iface/stringer-from-str	81a156a178 => error: msgpack: cannot decode string 
 type/iface/error-from-int	81a345727201 => error: msgpack: cannot decode int8 into error
 type/iface/error-from-str	81a3457272a3626f6f => msgpack_test.gErr{Err:&errors.errorString{}}
 type/intern/stringer-from-str	81a156a178 => error: msgpack: cannot decode string into fmt.Stringer
+type/custom/value-receiver-nil	c0 => msgpack_test.gValCustom{N:int(0)}
+type/time/slice-elem-nil	91c0 => []time.Time{time(0001-01-01T00:00:00Z UTC)}
+type/time/map-key-nil	81c001 => map[time.Time]int{time(0001-01-01T00:00:00Z UTC): int(1)}
