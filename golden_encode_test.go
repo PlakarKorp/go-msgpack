@@ -183,6 +183,11 @@ type GMutB struct {
 	B int
 }
 
+// gInternInt has an intern tag on a type that cannot be interned.
+type gInternInt struct {
+	N int `msgpack:",intern"`
+}
+
 // gShadow embeds a struct whose field is shadowed by the outer one,
 // which disables automatic inlining.
 type gShadow struct {
@@ -517,6 +522,7 @@ func miscCases() []encCase {
 		{name: "struct/inline-ptr", v: gInlinePtr{GEmb: &GEmb{E1: 1}, X: 2}},
 		{name: "struct/inline-ptr-nil", v: gInlinePtr{X: 2}},
 		{name: "struct/inline-int", v: gInlineInt{gMyInt: 3, X: 1}},
+		{name: "struct/intern-int", v: gInternInt{N: 1}},
 		{name: "struct/self-embedded", v: GRec{A: 1}},
 		{name: "struct/self-embedded-nested", v: GRec{GRec: &GRec{A: 2}, A: 1}},
 		{name: "struct/mutual-embedded", v: GMutA{GMutB: &GMutB{B: 2}, A: 1}},

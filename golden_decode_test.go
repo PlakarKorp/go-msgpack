@@ -257,6 +257,7 @@ var typeInputs = []struct {
 	{"self-embedded", "82a447526563c0a14101", targetOf[GRec]("")},
 	{"self-embedded/nested", "82a44752656382a447526563c0a14102a14101", targetOf[GRec]("")},
 	{"mutual-embedded", "83a5474d757441c0a14202a14101", targetOf[GMutA]("")},
+	{"intern-int", "81a14e01", targetOf[gInternInt]("")},
 	{"as-array/array", "9201a162", targetOf[gAsArray]("")},
 	{"as-array/map", "82a14101a142a162", targetOf[gAsArray]("")},
 	{"as-array/short", "9101", targetOf[gAsArray]("")},

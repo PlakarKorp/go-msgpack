@@ -968,6 +968,7 @@ type/inline-int	82a6674d79496e7403a15801 => msgpack_test.gInlineInt{gMyInt:msgpa
 type/self-embedded	82a447526563c0a14101 => msgpack_test.GRec{GRec:*msgpack_test.GRec(nil), A:int(1)}
 type/self-embedded/nested	82a44752656382a447526563c0a14102a14101 => msgpack_test.GRec{GRec:&msgpack_test.GRec{GRec:*msgpack_test.GRec(nil), A:int(2)}, A:int(1)}
 type/mutual-embedded	83a5474d757441c0a14202a14101 => msgpack_test.GMutA{GMutB:&msgpack_test.GMutB{GMutA:*msgpack_test.GMutA(nil), B:int(2)}, A:int(1)}
+type/intern-int	81a14e01 => error: msgpack: intern strings are not supported on int
 type/as-array/array	9201a162 => msgpack_test.gAsArray{A:int(1), B:string("b")}
 type/as-array/map	82a14101a142a162 => msgpack_test.gAsArray{A:int(1), B:string("b")}
 type/as-array/short	9101 => error: msgpack: number of fields in array-encoded struct has changed

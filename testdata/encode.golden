@@ -364,6 +364,7 @@ struct/inline	82a5496e6e657282a2453101a24532a0a15802
 struct/inline-ptr	83a2453101a24532a0a15802
 struct/inline-ptr-nil	83a24531c0a24532c0a15802
 struct/inline-int	82a6674d79496e7403a15801
+struct/intern-int	error: msgpack: intern strings are not supported on int
 struct/self-embedded	82a447526563c0a14101
 struct/self-embedded-nested	82a44752656382a447526563c0a14102a14101
 struct/mutual-embedded	83a5474d757441c0a14202a14101

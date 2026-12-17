@@ -229,7 +229,8 @@ func getFields(typ reflect.Type, fallbackTag string, visiting map[reflect.Type]b
 				field.decoder = decodeInternedStringValue
 			default:
 				err := fmt.Errorf("msgpack: intern strings are not supported on %s", f.Type)
-				panic(err)
+				field.encoder = func(*Encoder, reflect.Value) error { return err }
+				field.decoder = func(*Decoder, reflect.Value) error { return err }
 			}
 		} else {
 			field.encoder = getEncoder(f.Type)
