@@ -369,8 +369,11 @@ func (e *Encoder) isEmptyValue(v reflect.Value) bool {
 		kind = v.Kind()
 	}
 
-	if z, ok := v.Interface().(isZeroer); ok {
-		return nilable(kind) && v.IsNil() || z.IsZero()
+	// reflect forbids Interface on values read thru an unexported embedded field.
+	if v.CanInterface() {
+		if z, ok := v.Interface().(isZeroer); ok {
+			return nilable(kind) && v.IsNil() || z.IsZero()
+		}
 	}
 
 	switch kind {

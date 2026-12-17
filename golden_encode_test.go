@@ -135,6 +135,12 @@ type GEmbOmit struct {
 	X int `msgpack:",omitempty"`
 }
 
+// gOmitEmbedded embeds an unexported non-struct with omitempty.
+type gOmitEmbedded struct {
+	gMyInt `msgpack:",omitempty"`
+	X      int
+}
+
 type gEmbedded struct {
 	gBasic
 	X int
@@ -511,6 +517,8 @@ func miscCases() []encCase {
 		{name: "struct/omit-full", v: gOmit{I: 1, U: 2, F: 0.5, B: true, S: "s", P: &five, Sl: []int{1}, Arr: [2]int{1, 2},
 			M: map[string]int{"k": 1}, T: time.Unix(1, 0), St: gBasic{A: 1}, StAll: GEmbOmit{X: 1}, Iface: 0, Bytes: []byte{}}},
 		{name: "struct/omit-zero-values", v: gOmit{P: new(int), Sl: []int{}, M: map[string]int{}, Iface: ""}},
+		{name: "struct/omit-embedded-unexported-zero", v: gOmitEmbedded{X: 1}},
+		{name: "struct/omit-embedded-unexported", v: gOmitEmbedded{gMyInt: 3, X: 1}},
 		{name: "struct/embedded", v: gEmbedded{gBasic: gBasic{A: 1, B: "b"}, X: 2}},
 		{name: "struct/embedded-ptr", v: gEmbeddedPtr{GEmb: &GEmb{E1: 1, E2: "e"}, X: 2}},
 		{name: "struct/embedded-ptr-nil", v: gEmbeddedPtr{X: 2}},
@@ -543,6 +551,7 @@ func miscCases() []encCase {
 		{name: "opt/array-structs/basic", v: gBasic{A: 1, B: "b"}, opts: func(e *msgpack.Encoder) { e.UseArrayEncodedStructs(true) }},
 		{name: "opt/array-structs/nested", v: gNested{S: []gBasic{{A: 1}}}, opts: func(e *msgpack.Encoder) { e.UseArrayEncodedStructs(true) }},
 		{name: "opt/omit-empty/basic", v: gBasic{B: "b"}, opts: func(e *msgpack.Encoder) { e.SetOmitEmpty(true) }},
+		{name: "opt/omit-empty/embedded-unexported", v: gEmbUnexportedInt{X: 1}, opts: func(e *msgpack.Encoder) { e.SetOmitEmpty(true) }},
 		{name: "opt/json-tag", v: gJSON{A: 1, C: "c", D: "d"}, opts: func(e *msgpack.Encoder) { e.SetCustomStructTag("json") }},
 		{name: "opt/json-tag/msgpack-default", v: gJSON{A: 1, C: "c", D: "d"}},
 		{name: "kloset/chunk", v: gChunk{Version: 0x10000, ContentMAC: mac, Length: 65536, Entropy: 7.5, Flags: 0}},
