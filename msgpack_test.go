@@ -315,6 +315,26 @@ func TestNoPanicOnUnsupportedKey(t *testing.T) {
 	require.EqualError(t, err, "msgpack: unsupported map key: map[string]interface {}")
 }
 
+// A 32-bit length past math.MaxInt32 overflows an int on 32-bit
+// platforms: decoding it must fail there, not panic or read nothing.
+func TestDecodeLength32Overflow(t *testing.T) {
+	tests := []struct {
+		name, in string
+		out      interface{}
+	}{
+		{"bin32 into []byte", "c6fffffff0", new([]byte)},
+		{"bin32 into array", "c6fffffff0", new([4]byte)},
+		{"str32 into string", "dbfffffff001", new(string)},
+		{"ext32 into time", "c9fffffff0ff", new(time.Time)},
+		{"ext32 skipped", "81a15ac97fffffff05", new(struct{ A int })},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			require.Error(t, msgpack.Unmarshal(decodeHex(t, tt.in), tt.out))
+		})
+	}
+}
+
 func TestMapDefault(t *testing.T) {
 	in := map[string]interface{}{
 		"foo": "bar",

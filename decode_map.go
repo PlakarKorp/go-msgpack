@@ -87,14 +87,7 @@ func (d *Decoder) mapLen(c byte) (int, error) {
 		return int(size), err
 	}
 	if c == msgpcode.Map32 {
-		size, err := d.uint32()
-		if err != nil {
-			return 0, err
-		}
-		if int(size) < 0 {
-			return 0, fmt.Errorf("msgpack: map length %d exceeds max int", size)
-		}
-		return int(size), nil
+		return d.uint32Len("map")
 	}
 	return 0, unexpectedCodeError{code: c, hint: "map length"}
 }

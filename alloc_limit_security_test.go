@@ -17,19 +17,16 @@ package msgpack
 // decode_slice.go / decode_map.go and re-run.
 
 import (
+	"bytes"
+	"io"
 	"runtime"
 	"testing"
 )
 
-// secArray32Header builds a 5-byte array32 header declaring n elements, with NO
-// element bytes following it.
-func secArray32Header(n uint32) []byte {
-	return []byte{0xdd, byte(n >> 24), byte(n >> 16), byte(n >> 8), byte(n)}
-}
-
-// secMap32Header builds a 5-byte map32 header declaring n entries, with no body.
-func secMap32Header(n uint32) []byte {
-	return []byte{0xdf, byte(n >> 24), byte(n >> 16), byte(n >> 8), byte(n)}
+// secHeader32 builds a 5-byte header with a 32-bit length, such as array32
+// (0xdd) declaring n elements, with NO body following it.
+func secHeader32(code byte, n uint32) []byte {
+	return []byte{code, byte(n >> 24), byte(n >> 16), byte(n >> 8), byte(n)}
 }
 
 func secMeasureAlloc(fn func()) uint64 {
@@ -49,7 +46,7 @@ const secDeclared = 10_000_000 // declared by a 5-byte header
 
 // Typed-slice path (decodeSliceValue). Vulnerable: ~80 MiB for []int64.
 func TestSecAllocBounded_TypedSlice(t *testing.T) {
-	data := secArray32Header(secDeclared)
+	data := secHeader32(0xdd, secDeclared)
 	var dst []int64
 
 	got := secMeasureAlloc(func() { _ = Unmarshal(data, &dst) })
@@ -64,7 +61,7 @@ func TestSecAllocBounded_TypedSlice(t *testing.T) {
 
 // Interface{} path (decodeSlice). Vulnerable: ~160 MiB for []interface{}.
 func TestSecAllocBounded_InterfaceSlice(t *testing.T) {
-	data := secArray32Header(secDeclared)
+	data := secHeader32(0xdd, secDeclared)
 	var dst interface{}
 
 	got := secMeasureAlloc(func() { _ = Unmarshal(data, &dst) })
@@ -79,7 +76,7 @@ func TestSecAllocBounded_InterfaceSlice(t *testing.T) {
 // higher because Go pre-sizes map buckets (~70 MiB at the 1e6 cap), but that is
 // still an order of magnitude below the unbounded ~700 MiB for 10M entries.
 func TestSecAllocBounded_Map(t *testing.T) {
-	data := secMap32Header(secDeclared)
+	data := secHeader32(0xdf, secDeclared)
 	var dst map[string]interface{}
 
 	got := secMeasureAlloc(func() { _ = Unmarshal(data, &dst) })
@@ -118,5 +115,68 @@ func TestSecHonestLargeSliceRoundTrips(t *testing.T) {
 	}
 	if out[0] != 0 || out[n-1] != int64(n-1) {
 		t.Fatalf("value mismatch: out[0]=%d out[%d]=%d", out[0], n-1, out[n-1])
+	}
+}
+
+type secBinary struct{ b []byte }
+
+func (s *secBinary) UnmarshalBinary(b []byte) error {
+	s.b = b
+	return nil
+}
+
+// secPlainReader hides every method of r but Read, as a network stream would.
+func secPlainReader(b []byte) io.Reader {
+	return struct{ io.Reader }{bytes.NewReader(b)}
+}
+
+// A bin32 or str32 header claims up to 4 GiB in 5 bytes. Decoding it into a
+// []byte must not allocate the claimed length before the data arrives.
+func TestSecAllocBounded_Bytes(t *testing.T) {
+	bin := secHeader32(0xc6, 64<<20)
+	tests := []struct {
+		name   string
+		decode func() error
+	}{
+		{"bin32 into []byte", func() error { var b []byte; return Unmarshal(bin, &b) }},
+		{"str32 into []byte", func() error { var b []byte; return Unmarshal(secHeader32(0xdb, 64<<20), &b) }},
+		{"bin32 into []byte field", func() error {
+			var s struct{ B []byte }
+			return Unmarshal(append([]byte{0x81, 0xa1, 'B'}, bin...), &s)
+		}},
+		{"bin32 into interface{}", func() error { var v interface{}; return Unmarshal(bin, &v) }},
+		{"bin32 into BinaryUnmarshaler", func() error { var u secBinary; return Unmarshal(bin, &u) }},
+		{"bin32 from a reader", func() error { var b []byte; return NewDecoder(secPlainReader(bin)).Decode(&b) }},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			var err error
+			got := secMeasureAlloc(func() { err = tt.decode() })
+			if err == nil {
+				t.Fatal("decoded a value missing its data")
+			}
+			if got > secAllocCeiling {
+				t.Fatalf("a 64 MiB claim allocated %d bytes (> %d)", got, secAllocCeiling)
+			}
+		})
+	}
+}
+
+// An honest []byte of a few MiB still decodes whole, from a byte slice and
+// from a reader that does not tell its length.
+func TestSecHonestLargeBytesRoundTrips(t *testing.T) {
+	in := bytes.Repeat([]byte("0123456789abcdef"), 3<<20/16)
+	b, err := Marshal(in)
+	if err != nil {
+		t.Fatalf("marshal: %v", err)
+	}
+
+	var out []byte
+	if err := Unmarshal(b, &out); err != nil || !bytes.Equal(out, in) {
+		t.Fatalf("Unmarshal: err=%v, equal=%t", err, bytes.Equal(out, in))
+	}
+	out = nil
+	if err := NewDecoder(secPlainReader(b)).Decode(&out); err != nil || !bytes.Equal(out, in) {
+		t.Fatalf("reader: err=%v, equal=%t", err, bytes.Equal(out, in))
 	}
 }

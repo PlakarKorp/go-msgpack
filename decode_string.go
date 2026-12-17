@@ -24,8 +24,7 @@ func (d *Decoder) bytesLen(c byte) (int, error) {
 		n, err := d.uint16()
 		return int(n), err
 	case msgpcode.Str32, msgpcode.Bin32:
-		n, err := d.uint32()
-		return int(n), err
+		return d.uint32Len("string/bytes")
 	}
 
 	return 0, fmt.Errorf("msgpack: invalid code=%x decoding string/bytes length", c)
@@ -92,7 +91,7 @@ func (d *Decoder) bytes(c byte, b []byte) ([]byte, error) {
 	if n == -1 {
 		return nil, nil
 	}
-	return readN(d.r, b, n)
+	return d.readNInto(b, n)
 }
 
 func (d *Decoder) decodeStringTemp() (string, error) {
@@ -139,7 +138,7 @@ func (d *Decoder) bytesPtr(c byte, ptr *[]byte) error {
 		return nil
 	}
 
-	*ptr, err = readN(d.r, *ptr, n)
+	*ptr, err = d.readNInto(*ptr, n)
 	return err
 }
 
