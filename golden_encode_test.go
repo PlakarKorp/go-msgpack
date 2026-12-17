@@ -155,6 +155,18 @@ type gInline struct {
 	X     int
 }
 
+// gInlinePtr and gInlineInt force the inlining of an embedded pointer
+// and of an embedded non-struct.
+type gInlinePtr struct {
+	*GEmb `msgpack:",inline"`
+	X     int
+}
+
+type gInlineInt struct {
+	gMyInt `msgpack:",inline"`
+	X      int
+}
+
 // gShadow embeds a struct whose field is shadowed by the outer one,
 // which disables automatic inlining.
 type gShadow struct {
@@ -486,6 +498,9 @@ func miscCases() []encCase {
 		{name: "struct/embedded-unexported-int", v: gEmbUnexportedInt{gMyInt: 3, X: 1}},
 		{name: "struct/noinline", v: gNoInline{GEmb: GEmb{E1: 1}, X: 2}},
 		{name: "struct/inline", v: gInline{Inner: GEmb{E1: 1}, X: 2}},
+		{name: "struct/inline-ptr", v: gInlinePtr{GEmb: &GEmb{E1: 1}, X: 2}},
+		{name: "struct/inline-ptr-nil", v: gInlinePtr{X: 2}},
+		{name: "struct/inline-int", v: gInlineInt{gMyInt: 3, X: 1}},
 		{name: "struct/shadow", v: gShadow{GEmb: GEmb{E1: 1, E2: "e"}, E1: "outer"}},
 		{name: "struct/as-array", v: gAsArray{A: 1, B: "b"}},
 		{name: "struct/omit-struct-tag", v: gStructOmit{B: "b"}},

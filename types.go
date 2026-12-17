@@ -249,7 +249,7 @@ func getFields(typ reflect.Type, fallbackTag string) *fields {
 		if f.Anonymous && !tag.HasOption("noinline") {
 			inline := tag.HasOption("inline")
 			if inline {
-				inlineFields(fs, f.Type, field, fallbackTag)
+				inline = inlineFields(fs, f.Type, field, fallbackTag)
 			} else {
 				inline = shouldInline(fs, f.Type, field, fallbackTag)
 			}
@@ -284,7 +284,14 @@ func init() {
 	decodeStructValuePtr = reflect.ValueOf(decodeStructValue).Pointer()
 }
 
-func inlineFields(fs *fields, typ reflect.Type, f *field, tag string) {
+func inlineFields(fs *fields, typ reflect.Type, f *field, tag string) bool {
+	if typ.Kind() == reflect.Ptr {
+		typ = typ.Elem()
+	}
+	if typ.Kind() != reflect.Struct {
+		return false
+	}
+
 	inlinedFields := getFields(typ, tag).List
 	for _, field := range inlinedFields {
 		if _, ok := fs.Map[field.name]; ok {
@@ -294,6 +301,7 @@ func inlineFields(fs *fields, typ reflect.Type, f *field, tag string) {
 		field.index = append(f.index, field.index...)
 		fs.Add(field)
 	}
+	return true
 }
 
 func shouldInline(fs *fields, typ reflect.Type, f *field, tag string) bool {

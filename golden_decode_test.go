@@ -252,6 +252,8 @@ var typeInputs = []struct {
 	{"embedded-ptr/flat", "83a2453101a24532a165a15802", targetOf[gEmbeddedPtr]("")},
 	{"embedded-ptr/nils", "83a24531c0a24532c0a15802", targetOf[gEmbeddedPtr]("")},
 	{"noinline/nested", "82a447456d6282a2453101a24532a0a15802", targetOf[gNoInline]("")},
+	{"inline-ptr", "83a2453101a24532a0a15802", targetOf[gInlinePtr]("")},
+	{"inline-int", "82a6674d79496e7403a15801", targetOf[gInlineInt]("")},
 	{"as-array/array", "9201a162", targetOf[gAsArray]("")},
 	{"as-array/map", "82a14101a142a162", targetOf[gAsArray]("")},
 	{"as-array/short", "9101", targetOf[gAsArray]("")},

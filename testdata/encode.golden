@@ -361,6 +361,9 @@ struct/embedded-unexported-ptr-nil	82a159c0a14202
 struct/embedded-unexported-int	82a6674d79496e7403a15801
 struct/noinline	82a447456d6282a2453101a24532a0a15802
 struct/inline	82a5496e6e657282a2453101a24532a0a15802
+struct/inline-ptr	83a2453101a24532a0a15802
+struct/inline-ptr-nil	83a24531c0a24532c0a15802
+struct/inline-int	82a6674d79496e7403a15801
 struct/shadow	83a2453101a24532a165a24531a56f75746572
 struct/as-array	9201a162
 struct/omit-struct-tag	81a142a162
