@@ -316,6 +316,40 @@ func TestNoPanicOnUnsupportedKey(t *testing.T) {
 	require.EqualError(t, err, "msgpack: unsupported map key: map[string]interface {}")
 }
 
+func TestNoPanicOnUnhashableKey(t *testing.T) {
+	untyped := func(d *msgpack.Decoder) (interface{}, error) { return d.DecodeUntypedMap() }
+	typed := func(d *msgpack.Decoder) (interface{}, error) { return d.DecodeTypedMap() }
+	decode := func(t *testing.T, in string, mapDecoder func(*msgpack.Decoder) (interface{}, error)) (interface{}, error) {
+		dec := msgpack.NewDecoder(bytes.NewReader(decodeHex(t, in)))
+		dec.SetMapDecoder(mapDecoder)
+		var v interface{}
+		err := dec.Decode(&v)
+		return v, err
+	}
+
+	tests := []struct {
+		name, in   string
+		mapDecoder func(*msgpack.Decoder) (interface{}, error)
+		err        string
+	}{
+		{"untyped bin key", "81c4016101", untyped, "msgpack: unsupported map key: []uint8"},
+		{"untyped array key", "81910101", untyped, "msgpack: unsupported map key: []interface {}"},
+		{"typed nil key", "81c001", typed, "msgpack: nil key in typed map"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			_, err := decode(t, tt.in, tt.mapDecoder)
+			require.EqualError(t, err, tt.err)
+		})
+	}
+
+	t.Run("typed nil value", func(t *testing.T) {
+		v, err := decode(t, "8201c00202", typed)
+		require.NoError(t, err)
+		require.Equal(t, map[int8]interface{}{1: nil, 2: int8(2)}, v)
+	})
+}
+
 // A 32-bit length past math.MaxInt32 overflows an int on 32-bit
 // platforms: decoding it must fail there, not panic or read nothing.
 func TestDecodeLength32Overflow(t *testing.T) {

@@ -587,7 +587,7 @@ container/map/bin-key/bytes3	81c4016101 => error: msgpack: invalid code=81 decod
 container/map/bin-key/map-string-int	81c4016101 => map[string]int{string("a"): int(1)}
 container/map/bin-key/map-string-any	81c4016101 => map[string]interface {}{string("a"): int8(1)}
 container/map/bin-key/map-int-int	81c4016101 => error: msgpack: invalid code=c4 decoding int64
-container/map/bin-key/map-any-any	81c4016101 => panic
+container/map/bin-key/map-any-any	81c4016101 => error: msgpack: unsupported map key: []uint8
 container/map/bin-key/struct	81c4016101 => msgpack_test.gDec{A:int(0), B:nil}
 container/map/bin-key/struct-ptr	81c4016101 => &msgpack_test.gDec{A:int(0), B:nil}
 container/map/bin-key/prefilled-ints	81c4016101 => error: msgpack: invalid code=81 decoding array length
@@ -997,6 +997,8 @@ type/intern/stringer-from-str	81a156a178 => error: msgpack: cannot decode string
 type/custom/value-receiver-nil	c0 => msgpack_test.gValCustom{N:int(0)}
 type/time/slice-elem-nil	91c0 => []time.Time{time(0001-01-01T00:00:00Z UTC)}
 type/time/map-key-nil	81c001 => map[time.Time]int{time(0001-01-01T00:00:00Z UTC): int(1)}
+type/map/array-key	81910101 => error: msgpack: unsupported map key: []interface {}
+type/map/map-key	8181a1610101 => error: msgpack: unsupported map key: map[string]interface {}
 type/value-recv/map	81a16101 => msgpack_test.gValueMap(nil)
 type/value-recv/slice	9101 => msgpack_test.gValueSlice(nil)
 type/decoder-iface/nil	81a14401 => error: msgpack: cannot decode into nil msgpack.CustomDecoder

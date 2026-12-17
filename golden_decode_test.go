@@ -286,6 +286,8 @@ var typeInputs = []struct {
 	{"custom/value-receiver-nil", "c0", prefilled("", func() gValCustom { return gValCustom{N: 1} })},
 	{"time/slice-elem-nil", "91c0", targetOf[[]time.Time]("")},
 	{"time/map-key-nil", "81c001", targetOf[map[time.Time]int]("")},
+	{"map/array-key", "81910101", targetOf[map[any]any]("")},
+	{"map/map-key", "8181a1610101", targetOf[map[any]any]("")},
 	{"value-recv/map", "81a16101", targetOf[gValueMap]("")},
 	{"value-recv/slice", "9101", targetOf[gValueSlice]("")},
 	{"decoder-iface/nil", "81a14401", targetOf[gDecoderIface]("")},

@@ -200,6 +200,9 @@ func (d *Decoder) DecodeUntypedMap() (map[interface{}]interface{}, error) {
 		if err != nil {
 			return nil, err
 		}
+		if mk != nil && !reflect.TypeOf(mk).Comparable() {
+			return nil, fmt.Errorf("msgpack: unsupported map key: %T", mk)
+		}
 
 		mv, err := d.decodeInterfaceCond()
 		if err != nil {
@@ -236,6 +239,15 @@ func (d *Decoder) DecodeTypedMap() (interface{}, error) {
 	keyType := reflect.TypeOf(key)
 	valueType := reflect.TypeOf(value)
 
+	if keyType == nil {
+		return nil, errors.New("msgpack: nil key in typed map")
+	}
+	mv := reflect.ValueOf(value)
+	if valueType == nil {
+		// A nil gives no type to infer: hold any value.
+		valueType = interfaceType
+		mv = reflect.Zero(valueType)
+	}
 	if !keyType.Comparable() {
 		return nil, fmt.Errorf("msgpack: unsupported map key: %s", keyType.String())
 	}
@@ -248,7 +260,7 @@ func (d *Decoder) DecodeTypedMap() (interface{}, error) {
 	}
 
 	mapValue := reflect.MakeMapWithSize(mapType, ln)
-	mapValue.SetMapIndex(reflect.ValueOf(key), reflect.ValueOf(value))
+	mapValue.SetMapIndex(reflect.ValueOf(key), mv)
 
 	n--
 	if err := d.decodeTypedMapValue(mapValue, n); err != nil {
@@ -268,6 +280,9 @@ func (d *Decoder) decodeTypedMapValue(v reflect.Value, n int) error {
 		mk := d.newValue(keyType).Elem()
 		if err := d.DecodeValue(mk); err != nil {
 			return err
+		}
+		if keyType.Kind() == reflect.Interface && !mk.IsNil() && !mk.Elem().Type().Comparable() {
+			return fmt.Errorf("msgpack: unsupported map key: %s", mk.Elem().Type())
 		}
 
 		mv := d.newValue(valueType).Elem()
