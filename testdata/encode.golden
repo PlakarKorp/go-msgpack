@@ -356,6 +356,9 @@ struct/omit-zero-values	83a15000a3417272920000a2537483a14100a142a0a143c2
 struct/embedded	84a14101a142a162a143c2a15802
 struct/embedded-ptr	83a2453101a24532a165a15802
 struct/embedded-ptr-nil	83a24531c0a24532c0a15802
+struct/embedded-unexported-ptr	82a15901a14202
+struct/embedded-unexported-ptr-nil	82a159c0a14202
+struct/embedded-unexported-int	82a6674d79496e7403a15801
 struct/noinline	82a447456d6282a2453101a24532a0a15802
 struct/inline	82a5496e6e657282a2453101a24532a0a15802
 struct/shadow	83a2453101a24532a165a24531a56f75746572

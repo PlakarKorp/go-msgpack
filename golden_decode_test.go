@@ -32,6 +32,11 @@ type gEmbUnexportedInt struct {
 	X int
 }
 
+type gEmbUnexportedIntPtr struct {
+	*gMyInt
+	X int
+}
+
 type gUintptr struct{ P uintptr }
 
 type target struct {
@@ -229,7 +234,15 @@ var typeInputs = []struct {
 	{"as-array/short", "9101", targetOf[gAsArray]("")},
 	{"unexported/b", "82a14101a16202", targetOf[gUnexported]("")},
 	{"embedded-unexported-ptr", "81a15901", targetOf[gEmbUnexportedPtr]("")},
+	{"embedded-unexported-ptr/encoded-nil", "82a159c0a14202", targetOf[gEmbUnexportedPtr]("")},
+	{"embedded-unexported-ptr/by-name", "81a667496e6e657281a15901", targetOf[gEmbUnexportedPtr]("")},
+	{"embedded-unexported-ptr/prefilled", "82a15901a14202", prefilled("", func() gEmbUnexportedPtr { return gEmbUnexportedPtr{gInner: &gInner{}} })},
 	{"embedded-unexported-int", "81a6674d79496e7403", targetOf[gEmbUnexportedInt]("")},
+	{"embedded-unexported-int/encoded", "82a6674d79496e7403a15801", targetOf[gEmbUnexportedInt]("")},
+	{"embedded-unexported-int/ptr", "82a6674d79496e7403a15801", targetOf[gEmbUnexportedIntPtr]("")},
+	{"embedded/by-name", "81a667426173696381a14101", targetOf[gEmbedded]("")},
+	{"embedded/by-name-nil", "81a6674261736963c0", prefilled("", func() gEmbedded { return gEmbedded{gBasic: gBasic{A: 1}, X: 2} })},
+	{"embedded/by-name-empty-array", "81a667426173696390", targetOf[gEmbedded]("")},
 	{"uintptr", "81a15001", targetOf[gUintptr]("")},
 	{"named-bytes/slice", "c403010203", targetOf[[]gByte]("")},
 	{"named-bytes/array", "c403010203", targetOf[[3]gByte]("")},
