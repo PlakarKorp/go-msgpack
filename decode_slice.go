@@ -67,7 +67,7 @@ func (d *Decoder) decodeStringSlicePtr(ptr *[]string) error {
 		return nil
 	}
 
-	ss := d.makeStrings(*ptr, n, d.flags&disableAllocLimitFlag != 0)
+	ss := d.makeStrings(*ptr, n)
 	for i := 0; i < n; i++ {
 		s, err := d.DecodeString()
 		if err != nil {
@@ -80,13 +80,8 @@ func (d *Decoder) decodeStringSlicePtr(ptr *[]string) error {
 	return nil
 }
 
-func (d *Decoder) makeStrings(s []string, n int, noLimit bool) []string {
-	if !noLimit {
-		limit := d.sliceAllocLimit(n)
-		if n > limit {
-			n = limit
-		}
-	}
+func (d *Decoder) makeStrings(s []string, n int) []string {
+	n = min(n, d.sliceAllocLimit(n))
 
 	if s == nil {
 		return make([]string, 0, n)
@@ -122,15 +117,9 @@ func decodeSliceValue(d *Decoder, v reflect.Value) error {
 		v.Set(v.Slice(0, v.Cap()))
 	}
 
-	noLimit := d.flags&disableAllocLimitFlag != 0
-
-	if noLimit && n > v.Len() {
-		v.Set(d.growSliceValue(v, n, noLimit))
-	}
-
 	for i := 0; i < n; i++ {
-		if !noLimit && i >= v.Len() {
-			v.Set(d.growSliceValue(v, n, noLimit))
+		if i >= v.Len() {
+			v.Set(d.growSliceValue(v, n))
 		}
 
 		elem := v.Index(i)
@@ -142,16 +131,14 @@ func decodeSliceValue(d *Decoder, v reflect.Value) error {
 	return nil
 }
 
-func (d *Decoder) growSliceValue(v reflect.Value, n int, noLimit bool) reflect.Value {
+func (d *Decoder) growSliceValue(v reflect.Value, n int) reflect.Value {
 	diff := n - v.Len()
-	if !noLimit {
-		limit := d.sliceAllocLimit(n)
-		if limit < 1 {
-			limit = 1
-		}
-		if diff > limit {
-			diff = limit
-		}
+	limit := d.sliceAllocLimit(n)
+	if limit < 1 {
+		limit = 1
+	}
+	if diff > limit {
+		diff = limit
 	}
 	v = reflect.AppendSlice(v, reflect.MakeSlice(v.Type(), diff, diff))
 	return v
@@ -197,13 +184,7 @@ func (d *Decoder) decodeSlice(c byte) ([]interface{}, error) {
 		return nil, nil
 	}
 
-	size := n
-	if d.flags&disableAllocLimitFlag == 0 {
-		limit := d.sliceAllocLimit(n)
-		if size > limit {
-			size = limit
-		}
-	}
+	size := min(n, d.sliceAllocLimit(n))
 
 	s := make([]interface{}, 0, size)
 	for i := 0; i < n; i++ {
