@@ -254,7 +254,7 @@ func (d *Decoder) decodeInterfaceExt(c byte) (interface{}, error) {
 	}
 
 	v := d.newValue(info.Type).Elem()
-	if nilable(v.Kind()) && v.IsNil() {
+	if v.Kind() == reflect.Ptr && v.IsNil() {
 		v.Set(d.newValue(info.Type.Elem()))
 	}
 
