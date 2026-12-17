@@ -35,10 +35,7 @@ func decodeMapValue(d *Decoder, v reflect.Value) error {
 	}
 
 	if v.IsNil() {
-		ln := n
-		if d.flags&disableAllocLimitFlag == 0 {
-			ln = min(ln, maxMapSize)
-		}
+		ln := min(n, maxMapSize)
 		v.Set(reflect.MakeMapWithSize(typ, ln))
 	}
 	if n == 0 {
@@ -109,10 +106,7 @@ func (d *Decoder) decodeMapStringStringPtr(ptr *map[string]string) error {
 
 	m := *ptr
 	if m == nil {
-		ln := size
-		if d.flags&disableAllocLimitFlag == 0 {
-			ln = min(size, maxMapSize)
-		}
+		ln := min(size, maxMapSize)
 		*ptr = make(map[string]string, ln)
 		m = *ptr
 	}
@@ -156,10 +150,7 @@ func (d *Decoder) DecodeMap() (map[string]interface{}, error) {
 		return nil, nil
 	}
 
-	size := n
-	if d.flags&disableAllocLimitFlag == 0 {
-		size = min(size, maxMapSize)
-	}
+	size := min(n, maxMapSize)
 
 	m := make(map[string]interface{}, size)
 
@@ -188,10 +179,7 @@ func (d *Decoder) DecodeUntypedMap() (map[interface{}]interface{}, error) {
 		return nil, nil
 	}
 
-	size := n
-	if d.flags&disableAllocLimitFlag == 0 {
-		size = min(size, maxMapSize)
-	}
+	size := min(n, maxMapSize)
 
 	m := make(map[interface{}]interface{}, size)
 
@@ -254,10 +242,7 @@ func (d *Decoder) DecodeTypedMap() (interface{}, error) {
 
 	mapType := reflect.MapOf(keyType, valueType)
 
-	ln := n
-	if d.flags&disableAllocLimitFlag == 0 {
-		ln = min(ln, maxMapSize)
-	}
+	ln := min(n, maxMapSize)
 
 	mapValue := reflect.MakeMapWithSize(mapType, ln)
 	mapValue.SetMapIndex(reflect.ValueOf(key), mv)
