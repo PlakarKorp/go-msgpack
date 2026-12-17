@@ -102,8 +102,7 @@ func (e *Encoder) encodeInternedStringIndex(idx int) error {
 func decodeInternedInterfaceValue(d *Decoder, v reflect.Value) error {
 	s, err := d.decodeInternedString(true)
 	if err == nil {
-		v.Set(reflect.ValueOf(s))
-		return nil
+		return setInterface(v, reflect.ValueOf(s))
 	}
 	if err != nil {
 		if _, ok := err.(unexpectedCodeError); !ok {

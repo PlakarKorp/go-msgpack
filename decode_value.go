@@ -185,7 +185,14 @@ func decodeInterfaceValue(d *Decoder, v reflect.Value) error {
 	if v.IsNil() {
 		return d.interfaceValue(v)
 	}
-	return d.DecodeValue(v.Elem())
+
+	// Decode into a non-nil pointer, as encoding/json does.  Any other
+	// value is not addressable: replace it.
+	elem := v.Elem()
+	if elem.Kind() == reflect.Ptr && !elem.IsNil() {
+		return d.DecodeValue(elem)
+	}
+	return d.interfaceValue(v)
 }
 
 func (d *Decoder) interfaceValue(v reflect.Value) error {
@@ -202,9 +209,19 @@ func (d *Decoder) interfaceValue(v reflect.Value) error {
 			}
 		}
 
-		v.Set(reflect.ValueOf(vv))
+		return setInterface(v, reflect.ValueOf(vv))
 	}
 
+	return nil
+}
+
+// setInterface stores x in the interface v, unless x does not implement
+// it, which would make reflect panic.
+func setInterface(v, x reflect.Value) error {
+	if !x.Type().AssignableTo(v.Type()) {
+		return fmt.Errorf("msgpack: cannot decode %s into %s", x.Type(), v.Type())
+	}
+	v.Set(x)
 	return nil
 }
 
