@@ -96,7 +96,9 @@ func makeExtEncoder(
 func makeExtEncoderAddr(extEncoder encoderFunc) encoderFunc {
 	return func(e *Encoder, v reflect.Value) error {
 		if !v.CanAddr() {
-			return fmt.Errorf("msgpack: EncodeExt(nonaddressable %T)", v.Interface())
+			vp := reflect.New(v.Type())
+			vp.Elem().Set(v)
+			v = vp.Elem()
 		}
 		return extEncoder(e, v.Addr())
 	}
