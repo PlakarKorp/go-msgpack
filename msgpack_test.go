@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"math"
 	"reflect"
+	"strings"
 	"testing"
 	"time"
 
@@ -331,6 +332,41 @@ func TestDecodeLength32Overflow(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			require.Error(t, msgpack.Unmarshal(decodeHex(t, tt.in), tt.out))
+		})
+	}
+}
+
+func TestDecodeMaxDepth(t *testing.T) {
+	type tree []tree
+	type node struct{ N *node }
+	nest := func(level []byte, n int, leaf byte) []byte {
+		return append(bytes.Repeat(level, n), leaf)
+	}
+	arrays := func(n int) []byte { return nest([]byte{0x91}, n, 0x01) }
+	tests := []struct {
+		name   string
+		input  func(n int) []byte
+		decode func(b []byte) error
+	}{
+		{"interface", arrays, func(b []byte) error { var v interface{}; return msgpack.Unmarshal(b, &v) }},
+		{"map in interface", func(n int) []byte { return nest([]byte{0x81, 0xa1, 'a'}, n, 0x01) },
+			func(b []byte) error { var v interface{}; return msgpack.Unmarshal(b, &v) }},
+		{"skipped field", func(n int) []byte { return append([]byte{0x81, 0xa1, 'Z'}, arrays(n)...) },
+			func(b []byte) error { var v struct{ A int }; return msgpack.Unmarshal(b, &v) }},
+		{"raw message", arrays, func(b []byte) error { var v msgpack.RawMessage; return msgpack.Unmarshal(b, &v) }},
+		{"recursive slice", func(n int) []byte { return nest([]byte{0x91}, n, 0x90) },
+			func(b []byte) error { var v tree; return msgpack.Unmarshal(b, &v) }},
+		{"struct pointer chain", func(n int) []byte { return nest([]byte{0x81, 0xa1, 'N'}, n, 0xc0) },
+			func(b []byte) error { var v node; return msgpack.Unmarshal(b, &v) }},
+		{"query as deep as the input", arrays, func(b []byte) error {
+			_, err := msgpack.NewDecoder(bytes.NewReader(b)).Query(strings.Repeat("0.", len(b)-2) + "0")
+			return err
+		}},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			require.NoError(t, tt.decode(tt.input(4900)))
+			require.EqualError(t, tt.decode(tt.input(10100)), "msgpack: exceeded max depth")
 		})
 	}
 }

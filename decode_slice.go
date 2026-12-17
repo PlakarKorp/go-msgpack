@@ -218,6 +218,10 @@ func (d *Decoder) decodeSlice(c byte) ([]interface{}, error) {
 }
 
 func (d *Decoder) skipSlice(c byte) error {
+	if err := d.enter(); err != nil {
+		return err
+	}
+	defer d.leave()
 	n, err := d.arrayLen(c)
 	if err != nil {
 		return err

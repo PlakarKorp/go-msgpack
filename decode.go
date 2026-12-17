@@ -21,6 +21,11 @@ const (
 	maxMapSize      = 1e6     // 1m elements
 )
 
+// maxDepth bounds the recursion of the decoder; follows encoding/json.
+const maxDepth = 10000
+
+var errMaxDepth = errors.New("msgpack: exceeded max depth")
+
 const (
 	looseInterfaceDecodingFlag uint32 = 1 << iota
 	disallowUnknownFieldsFlag
@@ -76,6 +81,7 @@ type Decoder struct {
 	rec        []byte
 	dict       []string
 	flags      uint32
+	depth      int
 }
 
 // NewDecoder returns a new decoder that reads from r.
@@ -326,6 +332,10 @@ func (d *Decoder) DecodeMulti(v ...interface{}) error {
 }
 
 func (d *Decoder) decodeInterfaceCond() (interface{}, error) {
+	if err := d.enter(); err != nil {
+		return nil, err
+	}
+	defer d.leave()
 	if d.flags&looseInterfaceDecodingFlag != 0 {
 		return d.DecodeInterfaceLoose()
 	}
@@ -333,8 +343,26 @@ func (d *Decoder) decodeInterfaceCond() (interface{}, error) {
 }
 
 func (d *Decoder) DecodeValue(v reflect.Value) error {
+	if err := d.enter(); err != nil {
+		return err
+	}
+	defer d.leave()
 	decode := getDecoder(v.Type())
 	return decode(d, v)
+}
+
+// enter counts one more level of recursion. Unless it fails, the caller
+// must defer d.leave().
+func (d *Decoder) enter() error {
+	if d.depth >= maxDepth {
+		return errMaxDepth
+	}
+	d.depth++
+	return nil
+}
+
+func (d *Decoder) leave() {
+	d.depth--
 }
 
 func (d *Decoder) DecodeNil() error {
