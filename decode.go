@@ -47,8 +47,7 @@ func GetDecoder() *Decoder {
 }
 
 func PutDecoder(dec *Decoder) {
-	dec.r = nil
-	dec.s = nil
+	dec.Reset(nil)
 	decPool.Put(dec)
 }
 

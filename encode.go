@@ -52,7 +52,7 @@ func GetEncoder() *Encoder {
 }
 
 func PutEncoder(enc *Encoder) {
-	enc.w = nil
+	enc.Reset(nil)
 	encPool.Put(enc)
 }
 
