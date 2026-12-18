@@ -367,6 +367,7 @@ struct/omit-struct-tag	81a142a162
 struct/nested	84a15083a14101a142a0a143c2a1539183a14100a142a178a143c2a14d81a16b83a14100a142a0a143c3a15105
 struct/nested-nil	84a150c0a153c0a14dc0a151c0
 struct/unexported	81a14101
+struct/uintptr	81a150cd012c
 struct/iface	81a15683a14101a142a0a143c2
 struct/iface-nil	81a156c0
 struct/iface-ptr	81a15605

@@ -492,6 +492,7 @@ func miscCases() []encCase {
 		{name: "struct/nested", v: gNested{P: &gBasic{A: 1}, S: []gBasic{{B: "x"}}, M: map[string]gBasic{"k": {C: true}}, Q: &pfive}},
 		{name: "struct/nested-nil", v: gNested{}},
 		{name: "struct/unexported", v: gUnexported{A: 1, b: 2}},
+		{name: "struct/uintptr", v: gUintptr{P: 300}},
 		{name: "struct/iface", v: gIface{V: gBasic{A: 1}}},
 		{name: "struct/iface-nil", v: gIface{}},
 		{name: "struct/iface-ptr", v: gIface{V: &five}},

@@ -22,6 +22,7 @@ func init() {
 		reflect.Uint16:        encodeUint16CondValue,
 		reflect.Uint32:        encodeUint32CondValue,
 		reflect.Uint64:        encodeUint64CondValue,
+		reflect.Uintptr:       encodeUintValue,
 		reflect.Float32:       encodeFloat32Value,
 		reflect.Float64:       encodeFloat64Value,
 		reflect.Complex64:     encodeUnsupportedValue,
