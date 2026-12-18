@@ -195,3 +195,31 @@ func TestExtValueReceiverMap(t *testing.T) {
 		require.NoError(t, msgpack.Unmarshal(b, &m))
 	})
 }
+
+// extPtr is an ext with a pointer receiver.
+type extPtr struct{ N int }
+
+func (e *extPtr) MarshalMsgpack() ([]byte, error) { return []byte{byte(e.N)}, nil }
+func (e *extPtr) UnmarshalMsgpack(b []byte) error { e.N = int(b[0]); return nil }
+
+func TestExtPointerReceiverNonAddressable(t *testing.T) {
+	msgpack.RegisterExt(11, (*extPtr)(nil))
+	t.Cleanup(func() { msgpack.UnregisterExt(11) })
+
+	t.Run("value", func(t *testing.T) {
+		b, err := msgpack.Marshal(extPtr{N: 7})
+		require.NoError(t, err)
+
+		var v extPtr
+		require.NoError(t, msgpack.Unmarshal(b, &v))
+		require.Equal(t, extPtr{N: 7}, v)
+	})
+	t.Run("map", func(t *testing.T) {
+		b, err := msgpack.Marshal(map[string]extPtr{"a": {N: 7}})
+		require.NoError(t, err)
+
+		var m map[string]extPtr
+		require.NoError(t, msgpack.Unmarshal(b, &m))
+		require.Equal(t, map[string]extPtr{"a": {N: 7}}, m)
+	})
+}

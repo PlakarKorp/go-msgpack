@@ -81,7 +81,7 @@ func (m *structCache) Fields(typ reflect.Type, tag string) *fields {
 		return v.(*fields)
 	}
 
-	fs := getFields(typ, tag)
+	fs := getFields(typ, tag, make(map[reflect.Type]bool))
 	m.m.Store(key, fs)
 
 	return fs
@@ -179,7 +179,13 @@ func (fs *fields) OmitEmpty(e *Encoder, strct reflect.Value) []*field {
 	return fields
 }
 
-func getFields(typ reflect.Type, fallbackTag string) *fields {
+// getFields lists the fields of typ.  visiting holds the structs being
+// listed, so that a struct embedding a pointer to itself is not inlined
+// into itself forever.
+func getFields(typ reflect.Type, fallbackTag string, visiting map[reflect.Type]bool) *fields {
+	visiting[typ] = true
+	defer delete(visiting, typ)
+
 	fs := newFields(typ)
 
 	var omitEmpty bool
@@ -223,7 +229,8 @@ func getFields(typ reflect.Type, fallbackTag string) *fields {
 				field.decoder = decodeInternedStringValue
 			default:
 				err := fmt.Errorf("msgpack: intern strings are not supported on %s", f.Type)
-				panic(err)
+				field.encoder = func(*Encoder, reflect.Value) error { return err }
+				field.decoder = func(*Decoder, reflect.Value) error { return err }
 			}
 		} else {
 			field.encoder = getEncoder(f.Type)
@@ -249,9 +256,9 @@ func getFields(typ reflect.Type, fallbackTag string) *fields {
 		if f.Anonymous && !tag.HasOption("noinline") {
 			inline := tag.HasOption("inline")
 			if inline {
-				inlineFields(fs, f.Type, field, fallbackTag)
+				inline = inlineFields(fs, f.Type, field, fallbackTag, visiting)
 			} else {
-				inline = shouldInline(fs, f.Type, field, fallbackTag)
+				inline = shouldInline(fs, f.Type, field, fallbackTag, visiting)
 			}
 
 			if inline {
@@ -284,8 +291,15 @@ func init() {
 	decodeStructValuePtr = reflect.ValueOf(decodeStructValue).Pointer()
 }
 
-func inlineFields(fs *fields, typ reflect.Type, f *field, tag string) {
-	inlinedFields := getFields(typ, tag).List
+func inlineFields(fs *fields, typ reflect.Type, f *field, tag string, visiting map[reflect.Type]bool) bool {
+	if typ.Kind() == reflect.Ptr {
+		typ = typ.Elem()
+	}
+	if typ.Kind() != reflect.Struct || visiting[typ] {
+		return false
+	}
+
+	inlinedFields := getFields(typ, tag, visiting).List
 	for _, field := range inlinedFields {
 		if _, ok := fs.Map[field.name]; ok {
 			// Don't inline shadowed fields.
@@ -294,9 +308,10 @@ func inlineFields(fs *fields, typ reflect.Type, f *field, tag string) {
 		field.index = append(f.index, field.index...)
 		fs.Add(field)
 	}
+	return true
 }
 
-func shouldInline(fs *fields, typ reflect.Type, f *field, tag string) bool {
+func shouldInline(fs *fields, typ reflect.Type, f *field, tag string, visiting map[reflect.Type]bool) bool {
 	var encoder encoderFunc
 	var decoder decoderFunc
 
@@ -320,8 +335,11 @@ func shouldInline(fs *fields, typ reflect.Type, f *field, tag string) bool {
 	if reflect.ValueOf(decoder).Pointer() != decodeStructValuePtr {
 		return false
 	}
+	if visiting[typ] {
+		return false
+	}
 
-	inlinedFields := getFields(typ, tag).List
+	inlinedFields := getFields(typ, tag, visiting).List
 	for _, field := range inlinedFields {
 		if _, ok := fs.Map[field.name]; ok {
 			// Don't auto inline if there are shadowed fields.
@@ -351,8 +369,11 @@ func (e *Encoder) isEmptyValue(v reflect.Value) bool {
 		kind = v.Kind()
 	}
 
-	if z, ok := v.Interface().(isZeroer); ok {
-		return nilable(kind) && v.IsNil() || z.IsZero()
+	// reflect forbids Interface on values read thru an unexported embedded field.
+	if v.CanInterface() {
+		if z, ok := v.Interface().(isZeroer); ok {
+			return nilable(kind) && v.IsNil() || z.IsZero()
+		}
 	}
 
 	switch kind {
