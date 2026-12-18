@@ -526,7 +526,7 @@ func (d *Decoder) DecodeInterfaceLoose() (interface{}, error) {
 	case msgpcode.Float, msgpcode.Double:
 		return d.float64(c)
 	case msgpcode.Uint8, msgpcode.Uint16, msgpcode.Uint32, msgpcode.Uint64:
-		return d.uint(c)
+		return d.uint(c, "uint64")
 	case msgpcode.Int8, msgpcode.Int16, msgpcode.Int32, msgpcode.Int64:
 		return d.int(c)
 	case msgpcode.Str8, msgpcode.Str16, msgpcode.Str32,

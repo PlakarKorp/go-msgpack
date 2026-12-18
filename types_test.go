@@ -989,10 +989,13 @@ func TestInt64(t *testing.T) {
 
 		var out2 uint64
 		err = msgpack.Unmarshal(buf.Bytes(), &out2)
-		if err != nil {
+		if test.in < 0 {
+			if err == nil {
+				t.Fatalf("%d decoded into uint64 as %d", test.in, out2)
+			}
+		} else if err != nil {
 			t.Fatal(err)
-		}
-		if out2 != uint64(test.in) {
+		} else if out2 != uint64(test.in) {
 			t.Fatalf("%d != %d", out2, uint64(test.in))
 		}
 
@@ -1121,21 +1124,30 @@ func TestFloat64(t *testing.T) {
 			t.Fatalf("%f != %f", out, test.in)
 		}
 
+		// A finite float64 past float32 range is an error, not +-Inf.
+		overflows := math.Abs(test.in) > math.MaxFloat32 && !math.IsInf(test.in, 0)
+
 		var out2 float32
 		err = msgpack.Unmarshal(b, &out2)
-		if err != nil {
+		if overflows {
+			if err == nil {
+				t.Fatalf("%v decoded into float32 as %v", test.in, out2)
+			}
+		} else if err != nil {
 			t.Fatal(err)
-		}
-		if out2 != float32(test.in) {
+		} else if out2 != float32(test.in) {
 			t.Fatalf("%f != %f", out2, float32(test.in))
 		}
 
 		dec2 := msgpack.NewDecoder(bytes.NewReader(b))
 		f32, err := dec2.DecodeFloat32()
-		if err != nil {
+		if overflows {
+			if err == nil {
+				t.Fatalf("%v decoded into float32 as %v", test.in, f32)
+			}
+		} else if err != nil {
 			t.Fatal(err)
-		}
-		if f32 != float32(test.in) {
+		} else if f32 != float32(test.in) {
 			t.Fatalf("%f != %f", f32, float32(test.in))
 		}
 
