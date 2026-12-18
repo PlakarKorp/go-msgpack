@@ -17,9 +17,9 @@ const (
 	// bytesAllocLimit is not a limit but the chunk a []byte or string
 	// grows by while its data has not arrived yet.
 	bytesAllocLimit = 1 << 20 // 1mb
-	maxMapSize      = 1e6     // 1m elements
 
 	sliceInitCap = 16 // sliceInitCap is the initial capacity of the slice
+	mapInitSize  = 16 // mapInitSize is the initial size of the map
 )
 
 // maxDepth bounds the recursion of the decoder; follows encoding/json.
