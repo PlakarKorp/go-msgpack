@@ -20,14 +20,6 @@ func (d *Decoder) remainingLen() (int, bool) {
 	return -1, false
 }
 
-func (d *Decoder) sliceAllocLimit(n int) int {
-	limit := int(sliceAllocLimit)
-	if rem, ok := d.remainingLen(); ok && rem >= 0 && rem < limit {
-		limit = rem
-	}
-	return limit
-}
-
 // DecodeArrayLen decodes array length. Length is -1 when array is nil.
 func (d *Decoder) DecodeArrayLen() (int, error) {
 	c, err := d.readCode()
@@ -67,7 +59,10 @@ func (d *Decoder) decodeStringSlicePtr(ptr *[]string) error {
 		return nil
 	}
 
-	ss := d.makeStrings(*ptr, n, d.flags&disableAllocLimitFlag != 0)
+	ss := (*ptr)[:0]
+	if ss == nil {
+		ss = make([]string, 0, min(n, sliceInitCap))
+	}
 	for i := 0; i < n; i++ {
 		s, err := d.DecodeString()
 		if err != nil {
@@ -78,27 +73,6 @@ func (d *Decoder) decodeStringSlicePtr(ptr *[]string) error {
 	*ptr = ss
 
 	return nil
-}
-
-func (d *Decoder) makeStrings(s []string, n int, noLimit bool) []string {
-	if !noLimit {
-		limit := d.sliceAllocLimit(n)
-		if n > limit {
-			n = limit
-		}
-	}
-
-	if s == nil {
-		return make([]string, 0, n)
-	}
-
-	if cap(s) >= n {
-		return s[:0]
-	}
-
-	s = s[:cap(s)]
-	s = append(s, make([]string, n-len(s))...)
-	return s[:0]
 }
 
 func decodeSliceValue(d *Decoder, v reflect.Value) error {
@@ -122,15 +96,10 @@ func decodeSliceValue(d *Decoder, v reflect.Value) error {
 		v.Set(v.Slice(0, v.Cap()))
 	}
 
-	noLimit := d.flags&disableAllocLimitFlag != 0
-
-	if noLimit && n > v.Len() {
-		v.Set(d.growSliceValue(v, n, noLimit))
-	}
-
+	zero := reflect.Zero(v.Type().Elem())
 	for i := 0; i < n; i++ {
-		if !noLimit && i >= v.Len() {
-			v.Set(d.growSliceValue(v, n, noLimit))
+		if i >= v.Len() {
+			v.Set(reflect.Append(v, zero))
 		}
 
 		elem := v.Index(i)
@@ -140,21 +109,6 @@ func decodeSliceValue(d *Decoder, v reflect.Value) error {
 	}
 
 	return nil
-}
-
-func (d *Decoder) growSliceValue(v reflect.Value, n int, noLimit bool) reflect.Value {
-	diff := n - v.Len()
-	if !noLimit {
-		limit := d.sliceAllocLimit(n)
-		if limit < 1 {
-			limit = 1
-		}
-		if diff > limit {
-			diff = limit
-		}
-	}
-	v = reflect.AppendSlice(v, reflect.MakeSlice(v.Type(), diff, diff))
-	return v
 }
 
 func decodeArrayValue(d *Decoder, v reflect.Value) error {
@@ -197,15 +151,7 @@ func (d *Decoder) decodeSlice(c byte) ([]interface{}, error) {
 		return nil, nil
 	}
 
-	size := n
-	if d.flags&disableAllocLimitFlag == 0 {
-		limit := d.sliceAllocLimit(n)
-		if size > limit {
-			size = limit
-		}
-	}
-
-	s := make([]interface{}, 0, size)
+	s := make([]interface{}, 0, min(n, sliceInitCap))
 	for i := 0; i < n; i++ {
 		v, err := d.decodeInterfaceCond()
 		if err != nil {

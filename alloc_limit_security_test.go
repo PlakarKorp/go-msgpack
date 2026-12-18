@@ -38,62 +38,80 @@ func secMeasureAlloc(fn func()) uint64 {
 	return after.TotalAlloc - before.TotalAlloc
 }
 
-// A correctly-bounded decoder allocates around the library's own caps
-// (sliceAllocLimit / maxMapSize = 1e6 elements), far below the declared 10M.
+// A correctly-bounded decoder allocates far below the declared 10M elements.
 const secAllocCeiling = 32 << 20 // 32 MiB
 
 const secDeclared = 10_000_000 // declared by a 5-byte header
 
-// Typed-slice path (decodeSliceValue). Vulnerable: ~80 MiB for []int64.
-func TestSecAllocBounded_TypedSlice(t *testing.T) {
-	data := secHeader32(0xdd, secDeclared)
-	var dst []int64
+// secNested and secNestedMap contain themselves, so that typed values can nest.
+type (
+	secNested    []secNested
+	secNestedMap map[string]secNestedMap
+)
 
-	got := secMeasureAlloc(func() { _ = Unmarshal(data, &dst) })
-
-	t.Logf("declared=%d elems, allocated=%.1f MiB (cap=%d elems)",
-		secDeclared, float64(got)/(1<<20), int(sliceAllocLimit))
-	if got > secAllocCeiling {
-		t.Fatalf("typed slice allocation not bounded: a %d-byte header allocated %d bytes (> %d). "+
-			"sliceAllocLimit bypassed (CWE-789).", len(data), got, secAllocCeiling)
+// A slice or a map grows with the elements that arrive, not with the length
+// its header claims, even when headers nest and the reader hides its length.
+func TestSecAllocBounded_Collections(t *testing.T) {
+	array := secHeader32(0xdd, secDeclared)
+	nested := bytes.Repeat(array, 10)
+	map32 := secHeader32(0xdf, secDeclared)
+	// The final nil completes the first entry of each map, which DecodeTypedMap
+	// reads before it makes the map.
+	nestedMap := append(bytes.Repeat(append(secHeader32(0xdf, secDeclared), 0xa1, 'k'), 10), 0xc0)
+	untypedMaps := func(d *Decoder) {
+		d.SetMapDecoder(func(d *Decoder) (interface{}, error) { return d.DecodeUntypedMap() })
+	}
+	typedMaps := func(d *Decoder) {
+		d.SetMapDecoder(func(d *Decoder) (interface{}, error) { return d.DecodeTypedMap() })
+	}
+	tests := []struct {
+		name string
+		data []byte
+		dst  func() interface{}
+		opt  func(*Decoder)
+	}{
+		{"[]int64", array, func() interface{} { return new([]int64) }, nil},
+		{"[]string", array, func() interface{} { return new([]string) }, nil},
+		{"[]interface{}", array, func() interface{} { return new(interface{}) }, nil},
+		{"nested []interface{}", nested, func() interface{} { return new(interface{}) }, nil},
+		{"nested typed", nested, func() interface{} { return new(secNested) }, nil},
+		{"map[string]interface{}", map32, func() interface{} { return new(map[string]interface{}) }, nil},
+		{"map[string]string", map32, func() interface{} { return new(map[string]string) }, nil},
+		{"untyped map", map32, func() interface{} { return new(interface{}) }, untypedMaps},
+		{"nested map", nestedMap, func() interface{} { return new(interface{}) }, nil},
+		{"nested untyped map", nestedMap, func() interface{} { return new(interface{}) }, untypedMaps},
+		{"nested typed map", nestedMap, func() interface{} { return new(secNestedMap) }, nil},
+		{"nested DecodeTypedMap", nestedMap, func() interface{} { return new(interface{}) }, typedMaps},
+	}
+	for _, tt := range tests {
+		for _, src := range []struct {
+			name string
+			dec  func([]byte) *Decoder
+		}{
+			{"bytes", func(b []byte) *Decoder { return NewDecoder(bytes.NewReader(b)) }},
+			{"reader", func(b []byte) *Decoder { return NewDecoder(secPlainReader(b)) }},
+		} {
+			t.Run(tt.name+"/"+src.name, func(t *testing.T) {
+				var err error
+				d := src.dec(tt.data)
+				if tt.opt != nil {
+					tt.opt(d)
+				}
+				got := secMeasureAlloc(func() { err = d.Decode(tt.dst()) })
+				if err == nil {
+					t.Fatal("decoded a value missing its data")
+				}
+				if got > 1<<20 {
+					t.Fatalf("a claimed length allocated %d bytes", got)
+				}
+			})
+		}
 	}
 }
 
-// Interface{} path (decodeSlice). Vulnerable: ~160 MiB for []interface{}.
-func TestSecAllocBounded_InterfaceSlice(t *testing.T) {
-	data := secHeader32(0xdd, secDeclared)
-	var dst interface{}
-
-	got := secMeasureAlloc(func() { _ = Unmarshal(data, &dst) })
-
-	t.Logf("declared=%d elems, allocated=%.1f MiB", secDeclared, float64(got)/(1<<20))
-	if got > secAllocCeiling {
-		t.Fatalf("interface{} allocation not bounded: allocated %d bytes (> %d)", got, secAllocCeiling)
-	}
-}
-
-// Map path (DecodeMap). Bounded by maxMapSize after the fix. The ceiling here is
-// higher because Go pre-sizes map buckets (~70 MiB at the 1e6 cap), but that is
-// still an order of magnitude below the unbounded ~700 MiB for 10M entries.
-func TestSecAllocBounded_Map(t *testing.T) {
-	data := secHeader32(0xdf, secDeclared)
-	var dst map[string]interface{}
-
-	got := secMeasureAlloc(func() { _ = Unmarshal(data, &dst) })
-
-	const mapCeiling = 150 << 20 // 150 MiB
-	t.Logf("declared=%d entries, allocated=%.1f MiB (cap=%d)",
-		secDeclared, float64(got)/(1<<20), int(maxMapSize))
-	if got > mapCeiling {
-		t.Fatalf("map allocation not bounded: allocated %d bytes (> %d)", got, mapCeiling)
-	}
-}
-
-// Regression: an HONEST slice larger than the cap must still round-trip fully.
-// The cap limits only the initial allocation; growth as real elements arrive
-// must still produce every element.
+// An honest large slice still decodes whole.
 func TestSecHonestLargeSliceRoundTrips(t *testing.T) {
-	const n = 1_500_000 // > sliceAllocLimit (1e6)
+	const n = 1_500_000
 
 	in := make([]int64, n)
 	for i := range in {

@@ -17,8 +17,9 @@ const (
 	// bytesAllocLimit is not a limit but the chunk a []byte or string
 	// grows by while its data has not arrived yet.
 	bytesAllocLimit = 1 << 20 // 1mb
-	sliceAllocLimit = 1e6     // 1m elements
-	maxMapSize      = 1e6     // 1m elements
+
+	sliceInitCap = 16 // sliceInitCap is the initial capacity of the slice
+	mapInitSize  = 16 // mapInitSize is the initial size of the map
 )
 
 // maxDepth bounds the recursion of the decoder; follows encoding/json.
@@ -30,7 +31,6 @@ const (
 	looseInterfaceDecodingFlag uint32 = 1 << iota
 	disallowUnknownFieldsFlag
 	usePreallocateValues
-	disableAllocLimitFlag
 )
 
 type bufReader interface {
@@ -183,14 +183,9 @@ func (d *Decoder) UsePreallocateValues(on bool) {
 	}
 }
 
-// DisableAllocLimit enables fully allocating slices/maps when the size is known
-func (d *Decoder) DisableAllocLimit(on bool) {
-	if on {
-		d.flags |= disableAllocLimitFlag
-	} else {
-		d.flags &= ^disableAllocLimitFlag
-	}
-}
+// Deprecated: this was a bad idea, and DisableAllocLimit does nothing
+// now.
+func (d *Decoder) DisableAllocLimit(on bool) {}
 
 // Buffered returns a reader of the data remaining in the Decoder's buffer.
 // The reader is valid until the next call to Decode.
@@ -659,11 +654,7 @@ func (d *Decoder) readFull(b []byte) error {
 
 func (d *Decoder) readN(n int) ([]byte, error) {
 	var err error
-	if d.flags&disableAllocLimitFlag != 0 {
-		d.buf, err = readN(d.r, d.buf, n)
-	} else {
-		d.buf, err = readNGrow(d.r, d.buf, n)
-	}
+	d.buf, err = readNGrow(d.r, d.buf, n)
 	if err != nil {
 		return nil, err
 	}
@@ -686,9 +677,6 @@ func (d *Decoder) readNInto(b []byte, n int) ([]byte, error) {
 			}
 			return b, io.ErrUnexpectedEOF
 		}
-		return readN(d.r, b, n)
-	}
-	if d.flags&disableAllocLimitFlag != 0 {
 		return readN(d.r, b, n)
 	}
 	return readNGrow(d.r, b, n)
