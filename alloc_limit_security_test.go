@@ -43,24 +43,45 @@ const secAllocCeiling = 32 << 20 // 32 MiB
 
 const secDeclared = 10_000_000 // declared by a 5-byte header
 
-// secNested is a slice of itself, so that typed slices can nest.
-type secNested []secNested
+// secNested and secNestedMap contain themselves, so that typed values can nest.
+type (
+	secNested    []secNested
+	secNestedMap map[string]secNestedMap
+)
 
-// A slice grows with the elements that arrive, not with the length its
-// header claims, even when headers nest and the reader hides its length.
-func TestSecAllocBounded_Slices(t *testing.T) {
+// A slice or a map grows with the elements that arrive, not with the length
+// its header claims, even when headers nest and the reader hides its length.
+func TestSecAllocBounded_Collections(t *testing.T) {
 	array := secHeader32(0xdd, secDeclared)
 	nested := bytes.Repeat(array, 10)
+	map32 := secHeader32(0xdf, secDeclared)
+	// The final nil completes the first entry of each map, which DecodeTypedMap
+	// reads before it makes the map.
+	nestedMap := append(bytes.Repeat(append(secHeader32(0xdf, secDeclared), 0xa1, 'k'), 10), 0xc0)
+	untypedMaps := func(d *Decoder) {
+		d.SetMapDecoder(func(d *Decoder) (interface{}, error) { return d.DecodeUntypedMap() })
+	}
+	typedMaps := func(d *Decoder) {
+		d.SetMapDecoder(func(d *Decoder) (interface{}, error) { return d.DecodeTypedMap() })
+	}
 	tests := []struct {
 		name string
 		data []byte
 		dst  func() interface{}
+		opt  func(*Decoder)
 	}{
-		{"[]int64", array, func() interface{} { return new([]int64) }},
-		{"[]string", array, func() interface{} { return new([]string) }},
-		{"[]interface{}", array, func() interface{} { return new(interface{}) }},
-		{"nested []interface{}", nested, func() interface{} { return new(interface{}) }},
-		{"nested typed", nested, func() interface{} { return new(secNested) }},
+		{"[]int64", array, func() interface{} { return new([]int64) }, nil},
+		{"[]string", array, func() interface{} { return new([]string) }, nil},
+		{"[]interface{}", array, func() interface{} { return new(interface{}) }, nil},
+		{"nested []interface{}", nested, func() interface{} { return new(interface{}) }, nil},
+		{"nested typed", nested, func() interface{} { return new(secNested) }, nil},
+		{"map[string]interface{}", map32, func() interface{} { return new(map[string]interface{}) }, nil},
+		{"map[string]string", map32, func() interface{} { return new(map[string]string) }, nil},
+		{"untyped map", map32, func() interface{} { return new(interface{}) }, untypedMaps},
+		{"nested map", nestedMap, func() interface{} { return new(interface{}) }, nil},
+		{"nested untyped map", nestedMap, func() interface{} { return new(interface{}) }, untypedMaps},
+		{"nested typed map", nestedMap, func() interface{} { return new(secNestedMap) }, nil},
+		{"nested DecodeTypedMap", nestedMap, func() interface{} { return new(interface{}) }, typedMaps},
 	}
 	for _, tt := range tests {
 		for _, src := range []struct {
@@ -72,7 +93,11 @@ func TestSecAllocBounded_Slices(t *testing.T) {
 		} {
 			t.Run(tt.name+"/"+src.name, func(t *testing.T) {
 				var err error
-				got := secMeasureAlloc(func() { err = src.dec(tt.data).Decode(tt.dst()) })
+				d := src.dec(tt.data)
+				if tt.opt != nil {
+					tt.opt(d)
+				}
+				got := secMeasureAlloc(func() { err = d.Decode(tt.dst()) })
 				if err == nil {
 					t.Fatal("decoded a value missing its data")
 				}
@@ -81,23 +106,6 @@ func TestSecAllocBounded_Slices(t *testing.T) {
 				}
 			})
 		}
-	}
-}
-
-// Map path (DecodeMap). Bounded by maxMapSize after the fix. The ceiling here is
-// higher because Go pre-sizes map buckets (~70 MiB at the 1e6 cap), but that is
-// still an order of magnitude below the unbounded ~700 MiB for 10M entries.
-func TestSecAllocBounded_Map(t *testing.T) {
-	data := secHeader32(0xdf, secDeclared)
-	var dst map[string]interface{}
-
-	got := secMeasureAlloc(func() { _ = Unmarshal(data, &dst) })
-
-	const mapCeiling = 150 << 20 // 150 MiB
-	t.Logf("declared=%d entries, allocated=%.1f MiB (cap=%d)",
-		secDeclared, float64(got)/(1<<20), int(maxMapSize))
-	if got > mapCeiling {
-		t.Fatalf("map allocation not bounded: allocated %d bytes (> %d)", got, mapCeiling)
 	}
 }
 

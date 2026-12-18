@@ -35,7 +35,7 @@ func decodeMapValue(d *Decoder, v reflect.Value) error {
 	}
 
 	if v.IsNil() {
-		ln := min(n, maxMapSize)
+		ln := min(n, mapInitSize)
 		v.Set(reflect.MakeMapWithSize(typ, ln))
 	}
 	if n == 0 {
@@ -106,7 +106,7 @@ func (d *Decoder) decodeMapStringStringPtr(ptr *map[string]string) error {
 
 	m := *ptr
 	if m == nil {
-		ln := min(size, maxMapSize)
+		ln := min(size, mapInitSize)
 		*ptr = make(map[string]string, ln)
 		m = *ptr
 	}
@@ -150,7 +150,7 @@ func (d *Decoder) DecodeMap() (map[string]interface{}, error) {
 		return nil, nil
 	}
 
-	size := min(n, maxMapSize)
+	size := min(n, mapInitSize)
 
 	m := make(map[string]interface{}, size)
 
@@ -179,7 +179,7 @@ func (d *Decoder) DecodeUntypedMap() (map[interface{}]interface{}, error) {
 		return nil, nil
 	}
 
-	size := min(n, maxMapSize)
+	size := min(n, mapInitSize)
 
 	m := make(map[interface{}]interface{}, size)
 
@@ -242,7 +242,7 @@ func (d *Decoder) DecodeTypedMap() (interface{}, error) {
 
 	mapType := reflect.MapOf(keyType, valueType)
 
-	ln := min(n, maxMapSize)
+	ln := min(n, mapInitSize)
 
 	mapValue := reflect.MakeMapWithSize(mapType, ln)
 	mapValue.SetMapIndex(reflect.ValueOf(key), mv)
