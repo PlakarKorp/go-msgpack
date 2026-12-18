@@ -205,6 +205,13 @@ func (d *Decoder) DecodeUntypedMap() (map[interface{}]interface{}, error) {
 
 // DecodeTypedMap decodes a typed map. Typed map is a map that has a fixed type for keys and values.
 // Key and value types may be different.
+//
+// Deprecated: this is a fairly bad interface.  The reflect package
+// has to cache every type encountered, and this cache is never freed,
+// so an attacker can leak memory on your processes by just providing
+// different types of (nested) maps (e.g. map[string]map[int]bool...)
+// that will never be released.  Use DecodeUntypedMap instead, or
+// point the decoder at a concrete type.
 func (d *Decoder) DecodeTypedMap() (interface{}, error) {
 	n, err := d.DecodeMapLen()
 	if err != nil {
