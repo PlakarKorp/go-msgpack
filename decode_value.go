@@ -248,11 +248,12 @@ func unmarshalValue(d *Decoder, v reflect.Value) error {
 	var b []byte
 
 	d.rec = make([]byte, 0, 64)
-	if err := d.Skip(); err != nil {
-		return err
-	}
+	err := d.Skip()
 	b = d.rec
 	d.rec = nil
+	if err != nil {
+		return err
+	}
 
 	unmarshaler := v.Interface().(Unmarshaler)
 	return unmarshaler.UnmarshalMsgpack(b)

@@ -591,11 +591,12 @@ func (d *Decoder) Skip() error {
 
 func (d *Decoder) DecodeRaw() (RawMessage, error) {
 	d.rec = make([]byte, 0)
-	if err := d.Skip(); err != nil {
-		return nil, err
-	}
+	err := d.Skip()
 	msg := RawMessage(d.rec)
 	d.rec = nil
+	if err != nil {
+		return nil, err
+	}
 	return msg, nil
 }
 
