@@ -68,7 +68,7 @@ func (d *Decoder) decodeStringSlicePtr(ptr *[]string) error {
 		if err != nil {
 			return err
 		}
-		ss = append(ss, s)
+		ss = append(growSlice(ss, n), s)
 	}
 	*ptr = ss
 
@@ -96,10 +96,12 @@ func decodeSliceValue(d *Decoder, v reflect.Value) error {
 		v.Set(v.Slice(0, v.Cap()))
 	}
 
-	zero := reflect.Zero(v.Type().Elem())
 	for i := 0; i < n; i++ {
 		if i >= v.Len() {
-			v.Set(reflect.Append(v, zero))
+			if i == v.Cap() {
+				v.Set(growSliceValue(v, n))
+			}
+			v.SetLen(i + 1)
 		}
 
 		elem := v.Index(i)
@@ -157,7 +159,7 @@ func (d *Decoder) decodeSlice(c byte) ([]interface{}, error) {
 		if err != nil {
 			return nil, err
 		}
-		s = append(s, v)
+		s = append(growSlice(s, n), v)
 	}
 
 	return s, nil
@@ -180,4 +182,32 @@ func (d *Decoder) skipSlice(c byte) error {
 	}
 
 	return nil
+}
+
+// growSlice returns s with room for one more element, doubling its capacity
+// up to n when it is full; see growSliceValue.
+func growSlice[T any](s []T, n int) []T {
+	if len(s) < cap(s) {
+		return s
+	}
+	c := min(n, 2*cap(s))
+	if c < sliceInitCap {
+		c = min(n, sliceInitCap)
+	}
+	ns := make([]T, len(s), c)
+	copy(ns, s)
+	return ns
+}
+
+// growSliceValue returns a copy of v with twice its capacity, at most n: the
+// slice grows only as elements arrive, but without the copies of append,
+// which grows large slices by a quarter at a time.
+func growSliceValue(v reflect.Value, n int) reflect.Value {
+	c := min(n, 2*v.Cap())
+	if c < sliceInitCap {
+		c = min(n, sliceInitCap)
+	}
+	s := reflect.MakeSlice(v.Type(), v.Len(), c)
+	reflect.Copy(s, v)
+	return s
 }
