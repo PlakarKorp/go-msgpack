@@ -255,9 +255,9 @@ func (d *Decoder) decodeInterfaceExt(c byte) (interface{}, error) {
 		return nil, fmt.Errorf("msgpack: unknown ext id=%d", extID)
 	}
 
-	v := d.newValue(info.Type).Elem()
+	v := reflect.New(info.Type).Elem()
 	if v.Kind() == reflect.Ptr && v.IsNil() {
-		v.Set(d.newValue(info.Type.Elem()))
+		v.Set(reflect.New(info.Type.Elem()))
 	}
 
 	if err := info.Decoder(d, v, extLen); err != nil {

@@ -30,7 +30,6 @@ var errMaxDepth = errors.New("msgpack: exceeded max depth")
 const (
 	looseInterfaceDecodingFlag uint32 = 1 << iota
 	disallowUnknownFieldsFlag
-	usePreallocateValues
 )
 
 type bufReader interface {
@@ -62,7 +61,6 @@ func PutDecoder(dec *Decoder) {
 // in the value pointed to by v.
 func Unmarshal(data []byte, v interface{}) error {
 	dec := GetDecoder()
-	dec.UsePreallocateValues(true)
 	dec.Reset(bytes.NewReader(data))
 	err := dec.Decode(v)
 
@@ -174,14 +172,10 @@ func (d *Decoder) UseInternedStrings(on bool) {
 	}
 }
 
-// UsePreallocateValues enables preallocating values in chunks
-func (d *Decoder) UsePreallocateValues(on bool) {
-	if on {
-		d.flags |= usePreallocateValues
-	} else {
-		d.flags &= ^usePreallocateValues
-	}
-}
+// Deprecated: the values were not preallocated but just allocated one at
+// a time in an eternal goroutine per type, and makes the decoding slower
+// too.  It's a no-op now, and it will be removed in a future release.
+func (d *Decoder) UsePreallocateValues(on bool) {}
 
 // Deprecated: this was a bad idea, and DisableAllocLimit does nothing
 // now.

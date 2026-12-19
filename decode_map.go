@@ -269,7 +269,7 @@ func (d *Decoder) decodeTypedMapValue(v reflect.Value, n int) error {
 		valueType = typ.Elem()
 	)
 	for i := 0; i < n; i++ {
-		mk := d.newValue(keyType).Elem()
+		mk := reflect.New(keyType).Elem()
 		if err := d.DecodeValue(mk); err != nil {
 			return err
 		}
@@ -277,7 +277,7 @@ func (d *Decoder) decodeTypedMapValue(v reflect.Value, n int) error {
 			return fmt.Errorf("msgpack: unsupported map key: %s", mk.Elem().Type())
 		}
 
-		mv := d.newValue(valueType).Elem()
+		mv := reflect.New(valueType).Elem()
 		if err := d.DecodeValue(mv); err != nil {
 			return err
 		}

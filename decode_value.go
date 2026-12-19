@@ -129,12 +129,12 @@ func ptrValueDecoder(typ reflect.Type) decoderFunc {
 	return func(d *Decoder, v reflect.Value) error {
 		if d.hasNilCode() {
 			if !v.IsNil() {
-				v.Set(d.newValue(typ).Elem())
+				v.Set(reflect.New(typ).Elem())
 			}
 			return d.DecodeNil()
 		}
 		if v.IsNil() {
-			v.Set(d.newValue(typ.Elem()))
+			v.Set(reflect.New(typ.Elem()))
 		}
 		return decoder(d, v.Elem())
 	}
@@ -160,7 +160,7 @@ func nilAwareDecoder(typ reflect.Type, fn decoderFunc) decoderFunc {
 				// chan or func goes to a value receiver as is.
 				switch typ.Kind() {
 				case reflect.Ptr:
-					v.Set(d.newValue(typ.Elem()))
+					v.Set(reflect.New(typ.Elem()))
 				case reflect.Interface:
 					return fmt.Errorf("msgpack: cannot decode into nil %s", typ)
 				}
