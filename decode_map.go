@@ -35,10 +35,7 @@ func decodeMapValue(d *Decoder, v reflect.Value) error {
 	}
 
 	if v.IsNil() {
-		ln := n
-		if d.flags&disableAllocLimitFlag == 0 {
-			ln = min(ln, maxMapSize)
-		}
+		ln := min(n, mapInitSize)
 		v.Set(reflect.MakeMapWithSize(typ, ln))
 	}
 	if n == 0 {
@@ -109,10 +106,7 @@ func (d *Decoder) decodeMapStringStringPtr(ptr *map[string]string) error {
 
 	m := *ptr
 	if m == nil {
-		ln := size
-		if d.flags&disableAllocLimitFlag == 0 {
-			ln = min(size, maxMapSize)
-		}
+		ln := min(size, mapInitSize)
 		*ptr = make(map[string]string, ln)
 		m = *ptr
 	}
@@ -156,10 +150,7 @@ func (d *Decoder) DecodeMap() (map[string]interface{}, error) {
 		return nil, nil
 	}
 
-	size := n
-	if d.flags&disableAllocLimitFlag == 0 {
-		size = min(size, maxMapSize)
-	}
+	size := min(n, mapInitSize)
 
 	m := make(map[string]interface{}, size)
 
@@ -188,10 +179,7 @@ func (d *Decoder) DecodeUntypedMap() (map[interface{}]interface{}, error) {
 		return nil, nil
 	}
 
-	size := n
-	if d.flags&disableAllocLimitFlag == 0 {
-		size = min(size, maxMapSize)
-	}
+	size := min(n, mapInitSize)
 
 	m := make(map[interface{}]interface{}, size)
 
@@ -217,6 +205,13 @@ func (d *Decoder) DecodeUntypedMap() (map[interface{}]interface{}, error) {
 
 // DecodeTypedMap decodes a typed map. Typed map is a map that has a fixed type for keys and values.
 // Key and value types may be different.
+//
+// Deprecated: this is a fairly bad interface.  The reflect package
+// has to cache every type encountered, and this cache is never freed,
+// so an attacker can leak memory on your processes by just providing
+// different types of (nested) maps (e.g. map[string]map[int]bool...)
+// that will never be released.  Use DecodeUntypedMap instead, or
+// point the decoder at a concrete type.
 func (d *Decoder) DecodeTypedMap() (interface{}, error) {
 	n, err := d.DecodeMapLen()
 	if err != nil {
@@ -254,10 +249,7 @@ func (d *Decoder) DecodeTypedMap() (interface{}, error) {
 
 	mapType := reflect.MapOf(keyType, valueType)
 
-	ln := n
-	if d.flags&disableAllocLimitFlag == 0 {
-		ln = min(ln, maxMapSize)
-	}
+	ln := min(n, mapInitSize)
 
 	mapValue := reflect.MakeMapWithSize(mapType, ln)
 	mapValue.SetMapIndex(reflect.ValueOf(key), mv)
@@ -277,7 +269,7 @@ func (d *Decoder) decodeTypedMapValue(v reflect.Value, n int) error {
 		valueType = typ.Elem()
 	)
 	for i := 0; i < n; i++ {
-		mk := d.newValue(keyType).Elem()
+		mk := reflect.New(keyType).Elem()
 		if err := d.DecodeValue(mk); err != nil {
 			return err
 		}
@@ -285,7 +277,7 @@ func (d *Decoder) decodeTypedMapValue(v reflect.Value, n int) error {
 			return fmt.Errorf("msgpack: unsupported map key: %s", mk.Elem().Type())
 		}
 
-		mv := d.newValue(valueType).Elem()
+		mv := reflect.New(valueType).Elem()
 		if err := d.DecodeValue(mv); err != nil {
 			return err
 		}

@@ -14,11 +14,9 @@ import (
 )
 
 const (
-	// bytesAllocLimit is not a limit but the chunk a []byte or string
-	// grows by while its data has not arrived yet.
-	bytesAllocLimit = 1 << 20 // 1mb
-	sliceAllocLimit = 1e6     // 1m elements
-	maxMapSize      = 1e6     // 1m elements
+	bytesChunkSize = 1 << 20 // grow []byte or strings by at least 1mb
+	sliceInitCap   = 16      // sliceInitCap is the initial capacity of the slice
+	mapInitSize    = 16      // mapInitSize is the initial size of the map
 )
 
 // maxDepth bounds the recursion of the decoder; follows encoding/json.
@@ -29,8 +27,6 @@ var errMaxDepth = errors.New("msgpack: exceeded max depth")
 const (
 	looseInterfaceDecodingFlag uint32 = 1 << iota
 	disallowUnknownFieldsFlag
-	usePreallocateValues
-	disableAllocLimitFlag
 )
 
 type bufReader interface {
@@ -62,7 +58,6 @@ func PutDecoder(dec *Decoder) {
 // in the value pointed to by v.
 func Unmarshal(data []byte, v interface{}) error {
 	dec := GetDecoder()
-	dec.UsePreallocateValues(true)
 	dec.Reset(bytes.NewReader(data))
 	err := dec.Decode(v)
 
@@ -174,23 +169,14 @@ func (d *Decoder) UseInternedStrings(on bool) {
 	}
 }
 
-// UsePreallocateValues enables preallocating values in chunks
-func (d *Decoder) UsePreallocateValues(on bool) {
-	if on {
-		d.flags |= usePreallocateValues
-	} else {
-		d.flags &= ^usePreallocateValues
-	}
-}
+// Deprecated: the values were not preallocated but just allocated one at
+// a time in an eternal goroutine per type, and makes the decoding slower
+// too.  It's a no-op now, and it will be removed in a future release.
+func (d *Decoder) UsePreallocateValues(on bool) {}
 
-// DisableAllocLimit enables fully allocating slices/maps when the size is known
-func (d *Decoder) DisableAllocLimit(on bool) {
-	if on {
-		d.flags |= disableAllocLimitFlag
-	} else {
-		d.flags &= ^disableAllocLimitFlag
-	}
-}
+// Deprecated: this was a bad idea, and DisableAllocLimit does nothing
+// now.
+func (d *Decoder) DisableAllocLimit(on bool) {}
 
 // Buffered returns a reader of the data remaining in the Decoder's buffer.
 // The reader is valid until the next call to Decode.
@@ -659,11 +645,7 @@ func (d *Decoder) readFull(b []byte) error {
 
 func (d *Decoder) readN(n int) ([]byte, error) {
 	var err error
-	if d.flags&disableAllocLimitFlag != 0 {
-		d.buf, err = readN(d.r, d.buf, n)
-	} else {
-		d.buf, err = readNGrow(d.r, d.buf, n)
-	}
+	d.buf, err = readNGrow(d.r, d.buf, n)
 	if err != nil {
 		return nil, err
 	}
@@ -686,9 +668,6 @@ func (d *Decoder) readNInto(b []byte, n int) ([]byte, error) {
 			}
 			return b, io.ErrUnexpectedEOF
 		}
-		return readN(d.r, b, n)
-	}
-	if d.flags&disableAllocLimitFlag != 0 {
 		return readN(d.r, b, n)
 	}
 	return readNGrow(d.r, b, n)
@@ -719,10 +698,10 @@ func readNGrow(r io.Reader, b []byte, n int) ([]byte, error) {
 		switch {
 		case n < 64:
 			b = make([]byte, 0, 64)
-		case n <= bytesAllocLimit:
+		case n <= bytesChunkSize:
 			b = make([]byte, 0, n)
 		default:
-			b = make([]byte, 0, bytesAllocLimit)
+			b = make([]byte, 0, bytesChunkSize)
 		}
 	}
 
@@ -732,8 +711,8 @@ func readNGrow(r io.Reader, b []byte, n int) ([]byte, error) {
 		return b, err
 	}
 	// Fill the capacity we have, then grow to twice what was read, or
-	// by bytesAllocLimit if that is more, but never past n: allocation
-	// stays within max(read, bytesAllocLimit) of the data received.
+	// by bytesChunkSize if that is more, but never past n: allocation
+	// stays within max(read, bytesChunkSize) of the data received.
 	b = b[:cap(b)]
 	pos := len(b)
 	if pos > 0 {
@@ -742,7 +721,7 @@ func readNGrow(r io.Reader, b []byte, n int) ([]byte, error) {
 		}
 	}
 	for pos < n {
-		size := pos + bytesAllocLimit
+		size := pos + bytesChunkSize
 		if 2*pos > size {
 			size = 2 * pos
 		}
