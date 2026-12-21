@@ -14,12 +14,9 @@ import (
 )
 
 const (
-	// bytesAllocLimit is not a limit but the chunk a []byte or string
-	// grows by while its data has not arrived yet.
-	bytesAllocLimit = 1 << 20 // 1mb
-
-	sliceInitCap = 16 // sliceInitCap is the initial capacity of the slice
-	mapInitSize  = 16 // mapInitSize is the initial size of the map
+	bytesChunkSize = 1 << 20 // grow []byte or strings by at least 1mb
+	sliceInitCap   = 16      // sliceInitCap is the initial capacity of the slice
+	mapInitSize    = 16      // mapInitSize is the initial size of the map
 )
 
 // maxDepth bounds the recursion of the decoder; follows encoding/json.
@@ -701,10 +698,10 @@ func readNGrow(r io.Reader, b []byte, n int) ([]byte, error) {
 		switch {
 		case n < 64:
 			b = make([]byte, 0, 64)
-		case n <= bytesAllocLimit:
+		case n <= bytesChunkSize:
 			b = make([]byte, 0, n)
 		default:
-			b = make([]byte, 0, bytesAllocLimit)
+			b = make([]byte, 0, bytesChunkSize)
 		}
 	}
 
@@ -714,8 +711,8 @@ func readNGrow(r io.Reader, b []byte, n int) ([]byte, error) {
 		return b, err
 	}
 	// Fill the capacity we have, then grow to twice what was read, or
-	// by bytesAllocLimit if that is more, but never past n: allocation
-	// stays within max(read, bytesAllocLimit) of the data received.
+	// by bytesChunkSize if that is more, but never past n: allocation
+	// stays within max(read, bytesChunkSize) of the data received.
 	b = b[:cap(b)]
 	pos := len(b)
 	if pos > 0 {
@@ -724,7 +721,7 @@ func readNGrow(r io.Reader, b []byte, n int) ([]byte, error) {
 		}
 	}
 	for pos < n {
-		size := pos + bytesAllocLimit
+		size := pos + bytesChunkSize
 		if 2*pos > size {
 			size = 2 * pos
 		}
