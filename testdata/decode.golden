@@ -55,8 +55,8 @@ scalar/negfixint/-1/bool	ff => error: msgpack: invalid code=ff decoding bool
 scalar/negfixint/-1/int32	ff => int32(-1)
 scalar/negfixint/-1/int8	ff => int8(-1)
 scalar/negfixint/-1/int64	ff => int64(-1)
-scalar/negfixint/-1/uint8	ff => uint8(255)
-scalar/negfixint/-1/uint64	ff => uint64(18446744073709551615)
+scalar/negfixint/-1/uint8	ff => error: msgpack: number -1 overflows uint8
+scalar/negfixint/-1/uint64	ff => error: msgpack: number -1 overflows uint64
 scalar/negfixint/-1/float32	ff => float32(-1)
 scalar/negfixint/-1/float64	ff => float64(-1)
 scalar/negfixint/-1/string	ff => error: msgpack: invalid code=ff decoding string/bytes length
@@ -68,8 +68,8 @@ scalar/negfixint/-32/bool	e0 => error: msgpack: invalid code=e0 decoding bool
 scalar/negfixint/-32/int32	e0 => int32(-32)
 scalar/negfixint/-32/int8	e0 => int8(-32)
 scalar/negfixint/-32/int64	e0 => int64(-32)
-scalar/negfixint/-32/uint8	e0 => uint8(224)
-scalar/negfixint/-32/uint64	e0 => uint64(18446744073709551584)
+scalar/negfixint/-32/uint8	e0 => error: msgpack: number -32 overflows uint8
+scalar/negfixint/-32/uint64	e0 => error: msgpack: number -32 overflows uint64
 scalar/negfixint/-32/float32	e0 => float32(-32)
 scalar/negfixint/-32/float64	e0 => float64(-32)
 scalar/negfixint/-32/string	e0 => error: msgpack: invalid code=e0 decoding string/bytes length
@@ -79,7 +79,7 @@ scalar/negfixint/-32/ptr-int64	e0 => &int64(-32)
 scalar/uint8/200/any	ccc8 => uint8(200)
 scalar/uint8/200/bool	ccc8 => error: msgpack: invalid code=cc decoding bool
 scalar/uint8/200/int32	ccc8 => int32(200)
-scalar/uint8/200/int8	ccc8 => int8(-56)
+scalar/uint8/200/int8	ccc8 => error: msgpack: number 200 overflows int8
 scalar/uint8/200/int64	ccc8 => int64(200)
 scalar/uint8/200/uint8	ccc8 => uint8(200)
 scalar/uint8/200/uint64	ccc8 => uint64(200)
@@ -92,9 +92,9 @@ scalar/uint8/200/ptr-int64	ccc8 => &int64(200)
 scalar/uint16/65535/any	cdffff => uint16(65535)
 scalar/uint16/65535/bool	cdffff => error: msgpack: invalid code=cd decoding bool
 scalar/uint16/65535/int32	cdffff => int32(65535)
-scalar/uint16/65535/int8	cdffff => int8(-1)
+scalar/uint16/65535/int8	cdffff => error: msgpack: number 65535 overflows int8
 scalar/uint16/65535/int64	cdffff => int64(65535)
-scalar/uint16/65535/uint8	cdffff => uint8(255)
+scalar/uint16/65535/uint8	cdffff => error: msgpack: number 65535 overflows uint8
 scalar/uint16/65535/uint64	cdffff => uint64(65535)
 scalar/uint16/65535/float32	cdffff => float32(65535)
 scalar/uint16/65535/float64	cdffff => float64(65535)
@@ -104,10 +104,10 @@ scalar/uint16/65535/duration	cdffff => time.Duration(65535)
 scalar/uint16/65535/ptr-int64	cdffff => &int64(65535)
 scalar/uint32/max/any	ceffffffff => uint32(4294967295)
 scalar/uint32/max/bool	ceffffffff => error: msgpack: invalid code=ce decoding bool
-scalar/uint32/max/int32	ceffffffff => int32(-1)
-scalar/uint32/max/int8	ceffffffff => int8(-1)
+scalar/uint32/max/int32	ceffffffff => error: msgpack: number 4294967295 overflows int32
+scalar/uint32/max/int8	ceffffffff => error: msgpack: number 4294967295 overflows int8
 scalar/uint32/max/int64	ceffffffff => int64(4294967295)
-scalar/uint32/max/uint8	ceffffffff => uint8(255)
+scalar/uint32/max/uint8	ceffffffff => error: msgpack: number 4294967295 overflows uint8
 scalar/uint32/max/uint64	ceffffffff => uint64(4294967295)
 scalar/uint32/max/float32	ceffffffff => float32(4.2949673e+09)
 scalar/uint32/max/float64	ceffffffff => float64(4.294967295e+09)
@@ -117,37 +117,37 @@ scalar/uint32/max/duration	ceffffffff => time.Duration(4294967295)
 scalar/uint32/max/ptr-int64	ceffffffff => &int64(4294967295)
 scalar/uint64/2^63/any	cf8000000000000000 => uint64(9223372036854775808)
 scalar/uint64/2^63/bool	cf8000000000000000 => error: msgpack: invalid code=cf decoding bool
-scalar/uint64/2^63/int32	cf8000000000000000 => int32(0)
-scalar/uint64/2^63/int8	cf8000000000000000 => int8(0)
-scalar/uint64/2^63/int64	cf8000000000000000 => int64(-9223372036854775808)
-scalar/uint64/2^63/uint8	cf8000000000000000 => uint8(0)
+scalar/uint64/2^63/int32	cf8000000000000000 => error: msgpack: number 9223372036854775808 overflows int64
+scalar/uint64/2^63/int8	cf8000000000000000 => error: msgpack: number 9223372036854775808 overflows int64
+scalar/uint64/2^63/int64	cf8000000000000000 => error: msgpack: number 9223372036854775808 overflows int64
+scalar/uint64/2^63/uint8	cf8000000000000000 => error: msgpack: number 9223372036854775808 overflows uint8
 scalar/uint64/2^63/uint64	cf8000000000000000 => uint64(9223372036854775808)
 scalar/uint64/2^63/float32	cf8000000000000000 => float32(9.223372e+18)
 scalar/uint64/2^63/float64	cf8000000000000000 => float64(9.223372036854776e+18)
 scalar/uint64/2^63/string	cf8000000000000000 => error: msgpack: invalid code=cf decoding string/bytes length
 scalar/uint64/2^63/bytes	cf8000000000000000 => error: msgpack: invalid code=cf decoding string/bytes length
-scalar/uint64/2^63/duration	cf8000000000000000 => time.Duration(-9223372036854775808)
-scalar/uint64/2^63/ptr-int64	cf8000000000000000 => &int64(-9223372036854775808)
+scalar/uint64/2^63/duration	cf8000000000000000 => error: msgpack: number 9223372036854775808 overflows int64
+scalar/uint64/2^63/ptr-int64	cf8000000000000000 => error: msgpack: number 9223372036854775808 overflows int64
 scalar/uint64/max/any	cfffffffffffffffff => uint64(18446744073709551615)
 scalar/uint64/max/bool	cfffffffffffffffff => error: msgpack: invalid code=cf decoding bool
-scalar/uint64/max/int32	cfffffffffffffffff => int32(-1)
-scalar/uint64/max/int8	cfffffffffffffffff => int8(-1)
-scalar/uint64/max/int64	cfffffffffffffffff => int64(-1)
-scalar/uint64/max/uint8	cfffffffffffffffff => uint8(255)
+scalar/uint64/max/int32	cfffffffffffffffff => error: msgpack: number 18446744073709551615 overflows int64
+scalar/uint64/max/int8	cfffffffffffffffff => error: msgpack: number 18446744073709551615 overflows int64
+scalar/uint64/max/int64	cfffffffffffffffff => error: msgpack: number 18446744073709551615 overflows int64
+scalar/uint64/max/uint8	cfffffffffffffffff => error: msgpack: number 18446744073709551615 overflows uint8
 scalar/uint64/max/uint64	cfffffffffffffffff => uint64(18446744073709551615)
 scalar/uint64/max/float32	cfffffffffffffffff => float32(1.8446744e+19)
 scalar/uint64/max/float64	cfffffffffffffffff => float64(1.8446744073709552e+19)
 scalar/uint64/max/string	cfffffffffffffffff => error: msgpack: invalid code=cf decoding string/bytes length
 scalar/uint64/max/bytes	cfffffffffffffffff => error: msgpack: invalid code=cf decoding string/bytes length
-scalar/uint64/max/duration	cfffffffffffffffff => time.Duration(-1)
-scalar/uint64/max/ptr-int64	cfffffffffffffffff => &int64(-1)
+scalar/uint64/max/duration	cfffffffffffffffff => error: msgpack: number 18446744073709551615 overflows int64
+scalar/uint64/max/ptr-int64	cfffffffffffffffff => error: msgpack: number 18446744073709551615 overflows int64
 scalar/int8/-128/any	d080 => int8(-128)
 scalar/int8/-128/bool	d080 => error: msgpack: invalid code=d0 decoding bool
 scalar/int8/-128/int32	d080 => int32(-128)
 scalar/int8/-128/int8	d080 => int8(-128)
 scalar/int8/-128/int64	d080 => int64(-128)
-scalar/int8/-128/uint8	d080 => uint8(128)
-scalar/int8/-128/uint64	d080 => uint64(18446744073709551488)
+scalar/int8/-128/uint8	d080 => error: msgpack: number -128 overflows uint8
+scalar/int8/-128/uint64	d080 => error: msgpack: number -128 overflows uint64
 scalar/int8/-128/float32	d080 => float32(-128)
 scalar/int8/-128/float64	d080 => float64(-128)
 scalar/int8/-128/string	d080 => error: msgpack: invalid code=d0 decoding string/bytes length
@@ -157,10 +157,10 @@ scalar/int8/-128/ptr-int64	d080 => &int64(-128)
 scalar/int16/-32768/any	d18000 => int16(-32768)
 scalar/int16/-32768/bool	d18000 => error: msgpack: invalid code=d1 decoding bool
 scalar/int16/-32768/int32	d18000 => int32(-32768)
-scalar/int16/-32768/int8	d18000 => int8(0)
+scalar/int16/-32768/int8	d18000 => error: msgpack: number -32768 overflows int8
 scalar/int16/-32768/int64	d18000 => int64(-32768)
-scalar/int16/-32768/uint8	d18000 => uint8(0)
-scalar/int16/-32768/uint64	d18000 => uint64(18446744073709518848)
+scalar/int16/-32768/uint8	d18000 => error: msgpack: number -32768 overflows uint8
+scalar/int16/-32768/uint64	d18000 => error: msgpack: number -32768 overflows uint64
 scalar/int16/-32768/float32	d18000 => float32(-32768)
 scalar/int16/-32768/float64	d18000 => float64(-32768)
 scalar/int16/-32768/string	d18000 => error: msgpack: invalid code=d1 decoding string/bytes length
@@ -170,10 +170,10 @@ scalar/int16/-32768/ptr-int64	d18000 => &int64(-32768)
 scalar/int32/min/any	d280000000 => int32(-2147483648)
 scalar/int32/min/bool	d280000000 => error: msgpack: invalid code=d2 decoding bool
 scalar/int32/min/int32	d280000000 => int32(-2147483648)
-scalar/int32/min/int8	d280000000 => int8(0)
+scalar/int32/min/int8	d280000000 => error: msgpack: number -2147483648 overflows int8
 scalar/int32/min/int64	d280000000 => int64(-2147483648)
-scalar/int32/min/uint8	d280000000 => uint8(0)
-scalar/int32/min/uint64	d280000000 => uint64(18446744071562067968)
+scalar/int32/min/uint8	d280000000 => error: msgpack: number -2147483648 overflows uint8
+scalar/int32/min/uint64	d280000000 => error: msgpack: number -2147483648 overflows uint64
 scalar/int32/min/float32	d280000000 => float32(-2.1474836e+09)
 scalar/int32/min/float64	d280000000 => float64(-2.147483648e+09)
 scalar/int32/min/string	d280000000 => error: msgpack: invalid code=d2 decoding string/bytes length
@@ -182,11 +182,11 @@ scalar/int32/min/duration	d280000000 => time.Duration(-2147483648)
 scalar/int32/min/ptr-int64	d280000000 => &int64(-2147483648)
 scalar/int64/min/any	d38000000000000000 => int64(-9223372036854775808)
 scalar/int64/min/bool	d38000000000000000 => error: msgpack: invalid code=d3 decoding bool
-scalar/int64/min/int32	d38000000000000000 => int32(0)
-scalar/int64/min/int8	d38000000000000000 => int8(0)
+scalar/int64/min/int32	d38000000000000000 => error: msgpack: number -9223372036854775808 overflows int32
+scalar/int64/min/int8	d38000000000000000 => error: msgpack: number -9223372036854775808 overflows int8
 scalar/int64/min/int64	d38000000000000000 => int64(-9223372036854775808)
-scalar/int64/min/uint8	d38000000000000000 => uint8(0)
-scalar/int64/min/uint64	d38000000000000000 => uint64(9223372036854775808)
+scalar/int64/min/uint8	d38000000000000000 => error: msgpack: number -9223372036854775808 overflows uint8
+scalar/int64/min/uint64	d38000000000000000 => error: msgpack: number -9223372036854775808 overflows uint64
 scalar/int64/min/float32	d38000000000000000 => float32(-9.223372e+18)
 scalar/int64/min/float64	d38000000000000000 => float64(-9.223372036854776e+18)
 scalar/int64/min/string	d38000000000000000 => error: msgpack: invalid code=d3 decoding string/bytes length
@@ -252,7 +252,7 @@ scalar/float64/1e300/int8	cb7e37e43c8800759c => error: msgpack: invalid code=cb 
 scalar/float64/1e300/int64	cb7e37e43c8800759c => error: msgpack: invalid code=cb decoding int64
 scalar/float64/1e300/uint8	cb7e37e43c8800759c => error: msgpack: invalid code=cb decoding uint64
 scalar/float64/1e300/uint64	cb7e37e43c8800759c => error: msgpack: invalid code=cb decoding uint64
-scalar/float64/1e300/float32	cb7e37e43c8800759c => float32(+Inf)
+scalar/float64/1e300/float32	cb7e37e43c8800759c => error: msgpack: number 1e+300 overflows float32
 scalar/float64/1e300/float64	cb7e37e43c8800759c => float64(1e+300)
 scalar/float64/1e300/string	cb7e37e43c8800759c => error: msgpack: invalid code=cb decoding string/bytes length
 scalar/float64/1e300/bytes	cb7e37e43c8800759c => error: msgpack: invalid code=cb decoding string/bytes length
@@ -986,7 +986,7 @@ type/embedded/by-name-empty-array	81a667426173696390 => msgpack_test.gEmbedded{g
 type/uintptr	81a15001 => msgpack_test.gUintptr{P:uintptr(1)}
 type/named-bytes/slice	c403010203 => []msgpack_test.gByte(010203)
 type/named-bytes/array	c403010203 => [3]msgpack_test.gByte(010203)
-type/typed/overflow	82a24938cd012ca3553634ff => msgpack_test.gTyped{I8:int8(44), I16:int16(0), I32:int32(0), I64:int64(0), U8:uint8(0), U16:uint16(0), U32:uint32(0), U64:uint64(18446744073709551615), I:int(0), U:uint(0), F32:float32(0), F64:float64(0), Dur:time.Duration(0), Time:time(0001-01-01T00:00:00Z UTC), TP:*time.Time(nil)}
+type/typed/overflow	82a24938cd012ca3553634ff => error: msgpack: number 300 overflows int8
 type/iface/nil-over-int	c0 => nil
 type/iface/nil-over-ptr	c0 => nil
 type/iface/field-nil-over-int	81a156c0 => msgpack_test.gIface{V:nil}
