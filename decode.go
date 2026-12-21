@@ -14,9 +14,10 @@ import (
 )
 
 const (
-	bytesChunkSize = 1 << 20 // grow []byte or strings by at least 1mb
-	sliceInitCap   = 16      // sliceInitCap is the initial capacity of the slice
-	mapInitSize    = 16      // mapInitSize is the initial size of the map
+	bytesChunkSize   = 1 << 20  // grow []byte or strings by at least 1mb
+	sliceInitCap     = 16       // sliceInitCap is the initial capacity of the slice
+	mapInitSize      = 16       // mapInitSize is the initial size of the map
+	maxPooledBufSize = 64 << 10 // PutDecoder drops larger read buffers
 )
 
 // maxDepth bounds the recursion of the decoder; follows encoding/json.
@@ -47,8 +48,12 @@ func GetDecoder() *Decoder {
 }
 
 func PutDecoder(dec *Decoder) {
-	dec.r = nil
-	dec.s = nil
+	dec.Reset(nil)
+	// d.buf grows to the largest string or bin read: drop a large one
+	// rather than keep it alive in the pool, as fmt does.
+	if cap(dec.buf) > maxPooledBufSize {
+		dec.buf = nil
+	}
 	decPool.Put(dec)
 }
 
@@ -592,11 +597,12 @@ func (d *Decoder) Skip() error {
 
 func (d *Decoder) DecodeRaw() (RawMessage, error) {
 	d.rec = make([]byte, 0)
-	if err := d.Skip(); err != nil {
-		return nil, err
-	}
+	err := d.Skip()
 	msg := RawMessage(d.rec)
 	d.rec = nil
+	if err != nil {
+		return nil, err
+	}
 	return msg, nil
 }
 
